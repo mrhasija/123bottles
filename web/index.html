@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>123bottles — ¿Qué número le pones?</title>
+<meta name="description" content="Tienda de vino, destilados y cerveza con diario de catas: cada botella que abres, con tu nota del 1 al 10 y el momento en que la bebiste.">
+<meta property="og:title" content="123bottles — ¿Qué número le pones?">
+<meta property="og:description" content="Compra la botella. La nota la pones tú.">
+<meta name="theme-color" content="#E6EEEA">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="wrap top">
+  <a href="/" class="logo" aria-label="123bottles, inicio"><span>123</span>bottles</a>
+  <nav aria-label="Principal" class="nav">
+    <a href="#tienda">Tienda</a>
+    <a href="#como">Cómo funciona</a>
+    <a href="#catas">Catas</a>
+    <a href="#unete" class="pill dark">Crear mi diario</a>
+  </nav>
+</header>
+
+<main id="contenido">
+<section class="wrap hero">
+  <h1>¿Qué número le pones?</h1>
+  <p class="lead">Compra vino, destilados y cerveza. Cada botella que abres entra en tu diario con tu nota del 1 al 10, lo que te pareció y el momento en que la bebiste.</p>
+
+  <div class="picker">
+    <p id="picker-label" class="small">Pruébalo: ponle nota a la última botella que abriste.</p>
+    <div class="nums" role="group" aria-labelledby="picker-label"></div>
+    <p class="result" aria-live="polite">Aquí nadie te enseña la media antes de que puntúes.</p>
+  </div>
+
+  <div class="ctas">
+    <a href="#unete" class="pill wax">Empezar mi diario</a>
+    <a href="#tienda" class="pill outline">Ver qué habrá en la tienda</a>
+  </div>
+</section>
+
+<section id="tienda" class="band light">
+  <div class="wrap">
+    <div class="head-row">
+      <h2>En la estantería</h2>
+      <p class="muted">La tienda abre muy pronto. Apúntate y te avisamos el primer día.</p>
+    </div>
+    <ul class="shelf" aria-label="Categorías de la tienda"></ul>
+  </div>
+</section>
+
+<section id="como" class="wrap section">
+  <h2 class="narrow">Compra, bebe, puntúa. Por ese orden.</h2>
+  <ol class="steps">
+    <li><span class="step-n" aria-hidden="true">1</span><h3>Compra la botella</h3><p>Aquí o donde sea. Si te la bebes en un restaurante o te la regalan, también la puedes añadir: una foto y cuatro datos.</p></li>
+    <li><span class="step-n" aria-hidden="true">2</span><h3>Bébela con alguien</h3><p>Apunta con quién, dónde, qué celebrabais y qué comisteis. Dentro de cinco años es lo que harás por recordar.</p></li>
+    <li><span class="step-n" aria-hidden="true">3</span><h3>Ponle tu número</h3><p>Del 1 al 10, antes de ver ninguna media. Lo que opinan los demás aparece después, como contexto.</p></li>
+  </ol>
+</section>
+
+<section class="rule">
+  <div class="wrap section split">
+    <h2>Tu diario es tuyo</h2>
+    <div class="points">
+      <div><h3>Te lo llevas cuando quieras</h3><p>Descarga todo tu historial: notas, comentarios, fechas, con quién y dónde. En un archivo que puedes abrir en cualquier sitio.</p></div>
+      <div><h3>Tráete lo que ya tenías</h3><p>¿Llevas años puntuando en otra app? Te ayudamos a pedir tus datos y a importarlos, para que no empieces de cero.</p></div>
+      <div><h3>No vendemos lo que escribes</h3><p>Ganamos dinero vendiendo botellas, catas y la membresía del club. Tu historial no se comparte con marcas ni con bodegas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="catas" class="band glass">
+  <div class="wrap section split">
+    <div>
+      <h2 class="narrow">Catas que se quedan en tu diario</h2>
+      <p class="on-glass">Vienes a una cata y cada copa entra en tu diario con tu nota. Al día siguiente sabes exactamente qué te gustó y dónde comprarlo.</p>
+    </div>
+    <div class="catas-side">
+      <p class="on-glass">Estamos preparando las primeras. Si te apuntas, eres de los primeros en saber fechas y sitio.</p>
+      <a href="#unete" class="pill paper">Avisadme de las catas</a>
+    </div>
+  </div>
+</section>
+
+<section id="unete" class="wrap section">
+  <h2 class="big">La próxima botella, apúntala.</h2>
+  <form class="signup" name="registro" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+    <input type="hidden" name="form-name" value="registro">
+    <p hidden><label>No rellenar: <input name="bot-field"></label></p>
+    <div class="field">
+      <label for="email">Tu correo</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="nombre@correo.com" required>
+    </div>
+    <button type="submit" class="pill wax">Apuntarme</button>
+    <label class="check"><input type="checkbox" name="mayor" value="si" required> Tengo 18 años o más y acepto la <a href="/privacidad.html">política de privacidad</a>.</label>
+    <p class="form-msg" aria-live="polite"></p>
+  </form>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <span class="logo light"><span>123</span>bottles</span>
+      <p>Venta de bebidas alcohólicas solo a mayores de 18 años. Bebe con moderación.</p>
+    </div>
+    <nav aria-label="Legal" class="legal">
+      <a href="/aviso-legal.html">Aviso legal</a>
+      <a href="/privacidad.html">Privacidad</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t" hidden>
+  <div class="gate-box">
+    <span class="logo"><span>123</span>bottles</span>
+    <h2 id="gate-t">¿Tienes 18 años o más?</h2>
+    <p>Para entrar en una web de bebidas alcohólicas tienes que ser mayor de edad.</p>
+    <div class="gate-btns">
+      <button type="button" class="pill wax" data-gate="yes">Sí, tengo 18 o más</button>
+      <button type="button" class="pill outline" data-gate="no">No</button>
+    </div>
+    <p class="gate-no small" hidden>Vuelve cuando cumplas 18. Mientras tanto, aquí no podemos enseñarte nada.</p>
+  </div>
+</div>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
