@@ -1,5 +1,6 @@
 // 123bottles — portada
-// Registro de correos: Netlify Forms (formulario "registro").
+// Registro de correos: se guardan en Google Sheets (ver google-sheets/registro.gs).
+// La dirección del script va en el atributo data-sheet del formulario (index.html).
 
 (function () {
   // Verificación de edad
@@ -71,8 +72,10 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Escribe un correo válido, por ejemplo nombre@correo.com.'; msg.classList.add('err'); form.email.focus(); return; }
     if (!form.mayor.checked) { msg.textContent = 'Marca la casilla para confirmar que tienes 18 años o más.'; msg.classList.add('err'); return; }
     try {
-      const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
-      if (!r.ok) throw new Error();
+      const url = form.dataset.sheet;
+      if (!url) throw new Error('sin dirección de Google Sheets');
+      // Google Apps Script no permite leer la respuesta desde otra web (no-cors): si la petición sale, se da por enviada.
+      await fetch(url, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) });
       form.reset();
       msg.textContent = 'Apuntado. Te escribimos cuando abra la tienda.'; msg.classList.add('ok');
     } catch (err) {

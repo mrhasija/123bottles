@@ -7,23 +7,20 @@
 - `aviso-legal.html`, `privacidad.html` — páginas legales.
 - `fonts/` — tipografías (no tocar).
 
-## Ver los cambios en tu Mac
-1. Abre esta carpeta (`123bottles`) en Visual Studio Code.
-2. Acepta instalar la extensión recomendada **Live Server**.
-3. Pulsa **Go Live** (abajo a la derecha). Se abre la web y se recarga sola al guardar.
-
 ## Publicar en 123bottles.com
-**Opción fácil:** Netlify → proyecto 123bottles → **Drop new files** → elige la carpeta **`web`** (no la carpeta entera).
+La web se publica sola con **GitHub Pages**: cada cambio que se sube a GitHub (rama `main`) sale en 123bottles.com en 1–2 minutos.
+Lo hace el archivo `.github/workflows/pages.yml`. Para ver si ha ido bien: GitHub → repositorio → pestaña **Actions**.
 
-**Desde el terminal de VS Code** (Terminal → Nuevo terminal):
-- Solo la primera vez:
-  - `npx netlify-cli login`
-  - `npx netlify-cli link` → elige el proyecto **123bottles**
-- Cada vez que publiques:
-  - `npx netlify-cli deploy --prod`
-
-Si algo sale mal: Netlify → **Activity** → vuelve a la versión anterior.
+## Formulario (Google Sheets)
+Los correos de la gente que se apunta se guardan en una hoja de Google Sheets, y te llega un email con cada registro.
+Instalación (una sola vez):
+1. Crea una hoja nueva en Google Sheets (por ejemplo «123bottles registros»).
+2. Menú **Extensiones → Apps Script**. Borra lo que haya y pega el contenido de `google-sheets/registro.gs`. Guarda.
+3. **Implementar → Nueva implementación** → tipo **Aplicación web** → Ejecutar como: **Yo** → Quién tiene acceso: **Cualquier usuario** → Implementar → acepta los permisos.
+4. Copia la **URL de la aplicación web** (termina en `/exec`) y ponla en `web/index.html`, en el formulario: `data-sheet="AQUÍ_LA_URL"`.
 
 ## Datos
-- Dominio en Spaceship: A @ 75.2.60.5 · CNAME www → 123bottles.netlify.app
-- Registros del formulario: Netlify → Manage → Forms (aviso a mrhasija@gmail.com)
+- Dominio en Spaceship. DNS para GitHub Pages:
+  - A @ → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
+  - CNAME www → mrhasija.github.io
+- Si algo sale mal: GitHub → Actions → abre una publicación anterior → **Re-run jobs**, o deshaz el último cambio.

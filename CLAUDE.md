@@ -1,7 +1,8 @@
 # 123bottles.com — instrucciones para Claude
 
-- La web está en la carpeta `web/` (HTML, CSS y JS sin compilar). Netlify publica `web/`.
-- Netlify está conectado a este repositorio: cada push a `main` sale publicado en 123bottles.com en ~1 minuto.
+- La web está en la carpeta `web/` (HTML, CSS y JS sin compilar).
+- Se publica con **GitHub Pages** mediante `.github/workflows/pages.yml`: cada push a `main` sale en 123bottles.com en 1–2 minutos. **No usar Netlify** (el dueño no quiere gastar créditos de Netlify).
+- El formulario de registro envía a Google Sheets (Apps Script, ver `google-sheets/registro.gs` y `data-sheet` en `web/index.html`).
 
 ## Cómo trabajar (lo pide el dueño)
 - Cada cambio que pida va **directo a la web en vivo**: haz el cambio, `git pull`, commit y `git push` a `main` sin pedir confirmación ni enseñar vistas previas.
