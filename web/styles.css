@@ -25,10 +25,12 @@ a{color:var(--glass)} a:hover{color:var(--ink)}
 
 /* header */
 .top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding-block:22px}
-.logo{font-family:var(--display);font-weight:900;font-size:34px;line-height:1;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
-.logo span{color:var(--wax)}
-.logo.light{color:var(--water);font-size:30px}
-.logo.light span{color:#D46A78}
+.logo{display:inline-flex;align-items:center;gap:.14em;font-family:var(--display);font-weight:900;font-size:clamp(36px,4vw,48px);line-height:.9;color:var(--ink);text-decoration:none;text-transform:uppercase;letter-spacing:-.035em}
+.logo span{display:inline-block;background:var(--wax);color:#fff;padding:.1em .16em .04em;border-radius:6px;transform:rotate(-6deg);box-shadow:4px 4px 0 var(--ink);letter-spacing:-.03em;transition:transform 200ms var(--ease-out)}
+a.logo:hover{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){a.logo:hover span{transform:rotate(-2deg) scale(1.06)}}
+.logo.light{color:var(--water);font-size:clamp(32px,3.4vw,42px)}
+.logo.light span{background:#D46A78;color:var(--ink);box-shadow:4px 4px 0 var(--water)}
 .nav{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-weight:500}
 .nav a{color:var(--ink);text-decoration:none}
 .nav a:not(.pill):hover{text-decoration:underline;text-underline-offset:4px}
