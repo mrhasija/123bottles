@@ -99,10 +99,9 @@ h3{font-size:20px;font-weight:600;margin-bottom:6px}
 .intro .hero{padding:0}
 .intro h1{font-size:clamp(56px,8vw,128px)}
 .intro .steps{grid-template-columns:1fr;gap:28px;margin-top:32px}
-.intro .step-n{font-size:72px}
 .step-row{display:flex;align-items:baseline;gap:16px;margin-bottom:14px}
 .step-row .step-n{margin:0}
-.step-w{font-family:var(--display);font-weight:900;font-size:clamp(44px,4.4vw,64px);line-height:.85;color:var(--ink);text-transform:none}
+.step-w{font-family:var(--display);font-weight:800;font-size:clamp(40px,5vw,64px);line-height:.95;color:var(--ink)}
 .intro .num{font-size:clamp(30px,3.8vw,64px);height:clamp(56px,6.5vw,104px)}
 @media (max-width:860px){
   .intro{grid-template-columns:1fr}
