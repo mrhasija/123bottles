@@ -25,23 +25,10 @@ a{color:var(--glass)} a:hover{color:var(--ink)}
 
 /* header */
 .top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding-block:22px}
-.logo{display:inline-flex;align-items:center;gap:.14em;font-family:var(--display);font-weight:900;font-size:clamp(36px,4vw,48px);line-height:.9;color:var(--ink);text-decoration:none;text-transform:uppercase;letter-spacing:-.035em}
-.logo .bm{height:1.6em;width:auto;margin-right:.12em;overflow:visible}
-.logo .bm path{stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
-.logo .bm rect{fill:#F4F7F5}
-.logo .bm text{font-family:var(--display);font-weight:900;font-size:50px;text-anchor:middle;fill:var(--wax)}
-.logo .bm g{transition:transform 220ms var(--ease-out)}
-.logo .bm g:nth-child(1){transform:translate(-13px,1px)}
-.logo .bm g:nth-child(2){transform:translate(47px,1px)}
-.logo .bm g:nth-child(3){transform:translate(103px,1px)}
-a.logo:hover{color:var(--ink)}
-@media (hover:hover) and (pointer:fine){
-  a.logo:hover .bm g:nth-child(1){transform:translate(-13px,-6px)}
-  a.logo:hover .bm g:nth-child(2){transform:translate(47px,-6px);transition-delay:60ms}
-  a.logo:hover .bm g:nth-child(3){transform:translate(103px,-6px);transition-delay:120ms}
-}
-.logo.light{color:var(--water);font-size:clamp(32px,3.4vw,42px)}
-.logo.light .bm path{stroke:var(--water)}
+.logo{font-family:var(--display);font-weight:900;font-size:34px;line-height:1;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--wax)}
+.logo.light{color:var(--water);font-size:30px}
+.logo.light span{color:#D46A78}
 .nav{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-weight:500}
 .nav a{color:var(--ink);text-decoration:none}
 .nav a:not(.pill):hover{text-decoration:underline;text-underline-offset:4px}
