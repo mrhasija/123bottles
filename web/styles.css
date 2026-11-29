@@ -25,9 +25,9 @@ a{color:var(--glass)} a:hover{color:var(--ink)}
 
 /* header */
 .top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding-block:22px}
-.logo{font-family:var(--display);font-weight:900;font-size:34px;line-height:1;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.logo{font-family:var(--display);font-weight:900;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
 .logo span{color:var(--wax)}
-.logo.light{color:var(--water);font-size:30px}
+.logo.light{color:var(--water);font-size:clamp(38px,4vw,52px)}
 .logo.light span{color:#D46A78}
 .nav{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-weight:500}
 .nav a{color:var(--ink);text-decoration:none}
