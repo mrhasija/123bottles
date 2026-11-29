@@ -94,6 +94,17 @@ h3{font-size:20px;font-weight:600;margin-bottom:6px}
 .steps h3{font-size:21px;margin-bottom:8px}
 .steps p{color:var(--ink-2);max-width:36ch}
 
+/* arriba: pasos a la izquierda, «¿Qué número le pones?» a la derecha */
+.intro{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:start;padding-block:clamp(32px,5vw,72px) clamp(48px,7vw,88px)}
+.intro .hero{padding:0}
+.intro h1{font-size:clamp(56px,8vw,128px)}
+.intro .steps{grid-template-columns:1fr;gap:28px;margin-top:32px}
+.intro .step-n{font-size:72px}
+.intro .num{font-size:clamp(30px,3.8vw,64px);height:clamp(56px,6.5vw,104px)}
+@media (max-width:860px){
+  .intro{grid-template-columns:1fr}
+}
+
 /* points */
 .points > div{padding:24px 0;border-bottom:1px solid var(--line-2)}
 .points > div:first-child{padding-top:0}
