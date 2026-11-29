@@ -1,0 +1,99 @@
+-- 123bottles — base de datos de usuarios, diario y ranking (Supabase / Postgres)
+-- Cómo usarlo: Supabase → SQL Editor → New query → pega todo este archivo → Run.
+-- Se puede ejecutar más de una vez sin romper nada.
+
+-- ───────────── Perfiles (uno por usuario) ─────────────
+create table if not exists public.profiles (
+  id           uuid primary key references auth.users(id) on delete cascade,
+  username     text not null unique check (username ~ '^[a-z0-9_]{3,20}$'),
+  display_name text check (char_length(display_name) <= 60),
+  bio          text check (char_length(bio) <= 280),
+  is_public    boolean not null default true,
+  created_at   timestamptz not null default now()
+);
+
+alter table public.profiles enable row level security;
+
+drop policy if exists "perfil: ver públicos o el mío" on public.profiles;
+create policy "perfil: ver públicos o el mío" on public.profiles
+  for select using (is_public or id = auth.uid());
+
+drop policy if exists "perfil: editar el mío" on public.profiles;
+create policy "perfil: editar el mío" on public.profiles
+  for update using (id = auth.uid()) with check (id = auth.uid());
+
+-- El perfil se crea solo al registrarse (con el nombre de usuario elegido, si está libre).
+create or replace function public.crear_perfil()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare
+  wanted text := lower(coalesce(new.raw_user_meta_data->>'username', ''));
+  final  text;
+begin
+  if wanted ~ '^[a-z0-9_]{3,20}$' and not exists (select 1 from public.profiles where username = wanted) then
+    final := wanted;
+  else
+    final := 'user_' || substr(replace(new.id::text, '-', ''), 1, 10);
+  end if;
+  insert into public.profiles (id, username, display_name)
+  values (new.id, final, left(coalesce(new.raw_user_meta_data->>'display_name', ''), 60));
+  return new;
+end $$;
+
+drop trigger if exists al_registrarse on auth.users;
+create trigger al_registrarse after insert on auth.users
+  for each row execute function public.crear_perfil();
+
+-- ¿Está libre un nombre de usuario? (para avisar en el registro)
+create or replace function public.usuario_libre(nombre text)
+returns boolean language sql stable security definer set search_path = public as $$
+  select lower(nombre) ~ '^[a-z0-9_]{3,20}$'
+     and not exists (select 1 from public.profiles where username = lower(nombre));
+$$;
+grant execute on function public.usuario_libre(text) to anon, authenticated;
+
+-- ───────────── Diario de botellas ─────────────
+create table if not exists public.bottles (
+  id         bigint generated always as identity primary key,
+  user_id    uuid not null default auth.uid() references public.profiles(id) on delete cascade,
+  name       text not null check (char_length(name) between 1 and 120),
+  kind       text not null default 'otro'
+             check (kind in ('vino tinto','vino blanco','rosado','espumoso','whisky','ron','ginebra','cerveza','otro')),
+  score      smallint not null check (score between 1 and 10),
+  drunk_on   date not null default current_date,
+  with_whom  text check (char_length(with_whom) <= 120),
+  place      text check (char_length(place) <= 120),
+  notes      text check (char_length(notes) <= 1000),
+  created_at timestamptz not null default now()
+);
+create index if not exists bottles_user_idx on public.bottles (user_id, drunk_on desc);
+
+alter table public.bottles enable row level security;
+
+-- Cada usuario solo ve y toca SUS botellas. Con quién, dónde y comentarios nunca son públicos.
+drop policy if exists "diario: solo el mío" on public.bottles;
+create policy "diario: solo el mío" on public.bottles
+  for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- ───────────── Lo que se ve en un perfil público ─────────────
+-- Solo nombre de la botella, tipo, nota y fecha; y solo si el perfil es público.
+create or replace view public.diario_publico as
+  select b.id, p.username, b.name, b.kind, b.score, b.drunk_on
+  from public.bottles b join public.profiles p on p.id = b.user_id
+  where p.is_public;
+
+-- ───────────── Ranking de la comunidad ─────────────
+-- Puesto según el número de botellas puntuadas (empate: quien llegó antes).
+create or replace view public.ranking as
+  select p.username,
+         nullif(p.display_name, '') as display_name,
+         count(b.id)::int                     as botellas,
+         round(avg(b.score)::numeric, 1)      as nota_media,
+         rank() over (order by count(b.id) desc) as puesto
+  from public.profiles p
+  left join public.bottles b on b.user_id = p.id
+  where p.is_public
+  group by p.id
+  order by botellas desc, p.created_at asc;
+
+revoke all on public.diario_publico, public.ranking from anon, authenticated;
+grant select on public.diario_publico, public.ranking to anon, authenticated;

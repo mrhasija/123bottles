@@ -1,0 +1,49 @@
+// 123bottles — perfil público de un usuario (perfil.html?u=nombre)
+(async function () {
+  const main = document.querySelector('main');
+  if (!sb) return sinCuentas(main);
+
+  const username = (new URLSearchParams(location.search).get('u') || '').toLowerCase();
+  const noExiste = () => main.replaceChildren(
+    el('h1', {}, 'Perfil no encontrado'),
+    el('p', { class: 'lead' }, 'Este perfil no existe o es privado.'),
+    el('p', { class: 'ctas' }, el('a', { class: 'pill wax', href: '/ranking.html' }, 'Ver el ranking'))
+  );
+  if (!/^[a-z0-9_]{3,20}$/.test(username)) return noExiste();
+
+  const [{ data: p }, { data: r }, { data: botellas }] = await Promise.all([
+    sb.from('profiles').select('username,display_name,bio,is_public').eq('username', username).maybeSingle(),
+    sb.from('ranking').select('puesto,botellas,nota_media').eq('username', username).maybeSingle(),
+    sb.from('diario_publico').select('name,kind,score,drunk_on').eq('username', username).order('drunk_on', { ascending: false }).limit(100)
+  ]);
+  if (!p || !p.is_public) return noExiste();
+
+  const nombre = p.display_name || p.username;
+  document.title = nombre + ' — 123bottles';
+
+  main.replaceChildren(
+    el('section', { class: 'me' },
+      el('p', { class: 'small' }, '@' + p.username),
+      el('h1', {}, nombre),
+      p.bio && el('p', { class: 'lead' }, p.bio),
+      r && el('p', { class: 'stats' },
+        el('strong', {}, 'Puesto #' + r.puesto), ' en la comunidad · ',
+        el('strong', {}, String(r.botellas)), r.botellas === 1 ? ' botella' : ' botellas',
+        r.nota_media != null ? ' · nota media ' + r.nota_media : '')
+    ),
+    el('section', {},
+      el('h2', {}, 'Su diario'),
+      botellas && botellas.length
+        ? el('ol', { class: 'diary' }, botellas.map(b => el('li', {},
+            el('span', { class: 'sc', 'aria-label': 'Nota ' + b.score }, String(b.score)),
+            el('div', { class: 'bd' }, el('h3', {}, b.name), el('p', { class: 'meta' }, b.kind + ' · ' + fecha(b.drunk_on)))
+          )))
+        : el('p', { class: 'small' }, 'Todavía no ha puntuado ninguna botella.')
+    ),
+    el('section', { class: 'card cta-card' },
+      el('h2', {}, '¿Qué número le pones tú?'),
+      el('p', {}, 'Crea tu diario y entra en el ranking de 123bottles.'),
+      el('p', { class: 'ctas' }, el('a', { class: 'pill wax', href: '/entrar.html#registro' }, 'Crear mi diario'))
+    )
+  );
+})();

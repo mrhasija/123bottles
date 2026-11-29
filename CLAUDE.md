@@ -3,6 +3,7 @@
 - La web está en la carpeta `web/` (HTML, CSS y JS sin compilar).
 - Se publica con **GitHub Pages** mediante `.github/workflows/pages.yml`: cada push a `main` sale en 123bottles.com en 1–2 minutos. **No usar Netlify** (el dueño no quiere gastar créditos de Netlify).
 - El formulario de registro envía a Google Sheets (Apps Script, ver `google-sheets/registro.gs` y `data-sheet` en `web/index.html`).
+- Cuentas de usuario con Supabase (proyecto en la UE): `web/cuenta.js` (cliente, sin HTML de usuario: usar `el()`), `supabase/esquema.sql` (tablas + RLS; cambios de base de datos se aplican pegándolo en el SQL Editor de Supabase). Páginas: entrar, panel, perfil, ranking.
 
 ## Cómo trabajar (lo pide el dueño)
 - Cada cambio que pida va **directo a la web en vivo**: haz el cambio, `git pull`, commit y `git push` a `main` sin pedir confirmación ni enseñar vistas previas.

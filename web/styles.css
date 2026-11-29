@@ -148,3 +148,58 @@ h3{font-size:20px;font-weight:600;margin-bottom:6px}
   .num,.pill{transition:none}
   .result.on,.gate-box{animation:none}
 }
+
+/* cuentas: entrar, panel, perfil y ranking */
+.acc{padding-block:clamp(24px,4vw,56px) clamp(64px,8vw,112px);max-width:960px}
+.acc h1{font-size:clamp(48px,7vw,96px)}
+.acc h2{font-size:clamp(32px,4vw,44px)}
+.acc .lead{margin-top:16px}
+.acc section + section{margin-top:clamp(40px,6vw,72px)}
+.tabs{display:flex;gap:6px;margin-bottom:32px;border-bottom:2px solid var(--ink)}
+.tabs button{font:inherit;font-weight:600;background:none;border:0;padding:12px 18px;margin-bottom:-2px;border-bottom:4px solid transparent;cursor:pointer;color:var(--muted)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--wax)}
+.acc-form{display:flex;flex-direction:column;gap:18px;max-width:480px}
+.acc-form h1{margin-bottom:4px}
+.acc-form .pill{align-self:flex-start}
+.field small{font-size:13.5px;color:var(--muted)}
+.field select,.field textarea{min-height:50px;padding:12px 16px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);font:inherit;color:var(--ink)}
+.field textarea{resize:vertical}
+fieldset.field{border:0;padding:0;margin:0}
+fieldset.field legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0}
+.linkish{align-self:flex-start;background:none;border:0;padding:0;font:inherit;font-size:15px;color:var(--glass);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.nav .pill{min-height:44px;padding:0 18px}
+.me .stats{margin-top:14px;font-size:18px;color:var(--ink-2)}
+.me .stats strong{color:var(--wax)}
+.me .ctas{margin-top:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,40px)}
+.grid-form{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+.grid-form .wide{grid-column:1/-1}
+.grid-form .row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.grid-form .row .form-msg{flex-basis:auto;flex:1 1 200px}
+@media (max-width:640px){.grid-form{grid-template-columns:1fr}}
+.score-pick [data-scores]{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.score-pick label{position:relative}
+.score-pick input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.score-pick span{display:flex;align-items:center;justify-content:center;height:52px;border:2px solid var(--ink);border-radius:10px;font-family:var(--display);font-weight:900;font-size:26px;background:var(--water)}
+.score-pick input:checked + span{background:var(--wax);border-color:var(--wax);color:#fff}
+.score-pick input:focus-visible + span{outline:3px solid var(--wax);outline-offset:2px}
+.diary{list-style:none;margin:20px 0 0;padding:0}
+.diary li{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:start;padding:18px 0;border-top:1px solid var(--line-2)}
+.diary li.empty{display:block;color:var(--muted)}
+.diary .sc{font-family:var(--display);font-weight:900;font-size:52px;line-height:.9;color:var(--wax);text-align:center}
+.diary h3{font-size:19px}
+.diary .meta{font-size:15px;color:var(--muted);margin-top:4px}
+.diary .nt{margin-top:8px;color:var(--ink-2);max-width:60ch}
+.diary .del{background:none;border:0;font:inherit;font-size:14px;color:var(--muted);text-decoration:underline;cursor:pointer;padding:4px}
+.diary .del:hover{color:var(--wax)}
+.cta-card .ctas{margin-top:16px}
+.rank{list-style:none;margin:32px 0 0;padding:0}
+.rank li{display:grid;grid-template-columns:72px 1fr auto auto;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line-2)}
+.rank li.empty{display:block;color:var(--muted)}
+.rank li:nth-child(-n+3) .pos{color:var(--wax)}
+.rank .pos{font-family:var(--display);font-weight:900;font-size:36px;line-height:1}
+.rank .who{color:var(--ink);text-decoration:none;font-size:18px}
+.rank .who:hover strong{text-decoration:underline}
+.rank .num-b{font-weight:600}
+.rank .avg{color:var(--muted);font-size:15px;min-width:70px;text-align:right}
+@media (max-width:640px){.rank li{grid-template-columns:52px 1fr;row-gap:2px}.rank .num-b,.rank .avg{grid-column:2;text-align:left}.rank .pos{font-size:28px}}

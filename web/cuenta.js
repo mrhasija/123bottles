@@ -1,0 +1,53 @@
+// 123bottles — cuentas de usuario (Supabase). Lo usan entrar, panel, perfil y ranking.
+// Rellena estos dos datos con los de tu proyecto: Supabase → Project Settings → API.
+// La clave «anon / publishable» es pública a propósito: la seguridad la ponen las reglas de supabase/esquema.sql.
+const SUPABASE_URL = '';
+const SUPABASE_KEY = '';
+
+const KINDS = ['vino tinto', 'vino blanco', 'rosado', 'espumoso', 'whisky', 'ron', 'ginebra', 'cerveza', 'otro'];
+
+// Supabase borra del enlace los datos de acceso al cargar; guardamos cómo llegó el usuario.
+const HASH_AL_CARGAR = location.hash;
+
+const sb = (SUPABASE_URL && SUPABASE_KEY && window.supabase)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+  : null;
+
+// Crea un elemento con texto (nunca HTML), para que lo que escriben los usuarios no pueda romper la página.
+function el(tag, attrs, ...children) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of children.flat()) if (c != null && c !== false) n.append(c);
+  return n;
+}
+
+function say(box, text, kind) {
+  box.textContent = text || '';
+  box.className = 'form-msg' + (kind ? ' ' + kind : '');
+}
+
+function fecha(iso) {
+  return new Date(iso + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function sinCuentas(main) {
+  main.replaceChildren(
+    el('h1', {}, 'Muy pronto'),
+    el('p', { class: 'lead' }, 'Las cuentas de 123bottles abren en breve. Mientras tanto, apúntate en la portada y te avisamos.'),
+    el('p', { class: 'ctas' }, el('a', { class: 'pill wax', href: '/#unete' }, 'Avisadme'))
+  );
+}
+
+// Enlace «Entrar» / «Mi panel» en la cabecera según haya sesión.
+async function marcarCabecera() {
+  const link = document.querySelector('[data-cuenta]');
+  if (!link || !sb) return;
+  const { data } = await sb.auth.getSession();
+  if (data.session) { link.textContent = 'Mi panel'; link.href = '/panel.html'; }
+}
+document.addEventListener('DOMContentLoaded', marcarCabecera);

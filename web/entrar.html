@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar — 123bottles</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/cuenta.js"></script>
+<script src="/entrar.js" defer></script>
+</head>
+<body>
+<header class="wrap top">
+  <a href="/" class="logo logo-img" aria-label="123bottles, inicio"><img src="/logo-123bottles.png" alt="123bottles" width="1000" height="406"></a>
+  <nav aria-label="Principal" class="nav">
+    <a href="/#como">Cómo funciona</a>
+    <a href="/ranking.html">Ranking</a>
+  </nav>
+</header>
+
+<main id="contenido" class="wrap acc">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="entrar" aria-selected="true">Entrar</button>
+    <button type="button" role="tab" data-tab="registro" aria-selected="false">Crear cuenta</button>
+  </div>
+
+  <form id="f-entrar" class="acc-form" data-panel="entrar" novalidate>
+    <h1>Hola de nuevo</h1>
+    <div class="field"><label for="e-email">Correo</label><input id="e-email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="e-pass">Contraseña</label><input id="e-pass" name="password" type="password" autocomplete="current-password" required></div>
+    <button type="submit" class="pill wax">Entrar</button>
+    <button type="button" class="linkish" data-olvido>¿Has olvidado la contraseña?</button>
+    <p class="form-msg" aria-live="polite"></p>
+  </form>
+
+  <form id="f-registro" class="acc-form" data-panel="registro" hidden novalidate>
+    <h1>Crea tu diario</h1>
+    <div class="field"><label for="r-user">Nombre de usuario</label><input id="r-user" name="username" autocomplete="username" required minlength="3" maxlength="20" pattern="[a-z0-9_]{3,20}" placeholder="ej. ana_tinto"><small>3–20 letras minúsculas, números o _. Será tu enlace: 123bottles.com/perfil.html?u=…</small></div>
+    <div class="field"><label for="r-email">Correo</label><input id="r-email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="r-pass">Contraseña</label><input id="r-pass" name="password" type="password" autocomplete="new-password" required minlength="8"><small>Mínimo 8 caracteres.</small></div>
+    <label class="check"><input type="checkbox" name="mayor" required> Tengo 18 años o más y acepto la <a href="/privacidad.html">política de privacidad</a>.</label>
+    <button type="submit" class="pill wax">Crear cuenta</button>
+    <p class="form-msg" aria-live="polite"></p>
+  </form>
+
+  <form id="f-nueva" class="acc-form" hidden novalidate>
+    <h1>Nueva contraseña</h1>
+    <div class="field"><label for="n-pass">Contraseña nueva</label><input id="n-pass" name="password" type="password" autocomplete="new-password" required minlength="8"></div>
+    <button type="submit" class="pill wax">Guardar</button>
+    <p class="form-msg" aria-live="polite"></p>
+  </form>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><span class="logo light"><span>123</span>bottles</span><p>Venta de bebidas alcohólicas solo a mayores de 18 años. Bebe con moderación.</p></div>
+    <nav aria-label="Legal" class="legal"><a href="/aviso-legal.html">Aviso legal</a> <a href="/privacidad.html">Privacidad</a></nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi panel — 123bottles</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/cuenta.js"></script>
+<script src="/panel.js" defer></script>
+</head>
+<body>
+<header class="wrap top">
+  <a href="/" class="logo logo-img" aria-label="123bottles, inicio"><img src="/logo-123bottles.png" alt="123bottles" width="1000" height="406"></a>
+  <nav aria-label="Principal" class="nav">
+    <a href="/ranking.html">Ranking</a>
+    <button type="button" class="pill outline" data-salir>Salir</button>
+  </nav>
+</header>
+
+<main id="contenido" class="wrap acc panel" hidden>
+  <section class="me">
+    <p class="small" data-handle></p>
+    <h1 data-nombre></h1>
+    <p class="stats" data-stats></p>
+    <div class="ctas">
+      <a class="pill outline" data-ver-perfil href="#">Ver mi perfil público</a>
+      <button type="button" class="pill dark" data-compartir>Compartir mi perfil</button>
+    </div>
+    <p class="form-msg" data-share-msg aria-live="polite"></p>
+  </section>
+
+  <section class="card">
+    <h2>Añadir botella</h2>
+    <form id="f-botella" class="grid-form" novalidate>
+      <div class="field wide"><label for="b-name">Botella</label><input id="b-name" name="name" maxlength="120" required placeholder="ej. Viña Tondonia Reserva 2012"></div>
+      <div class="field"><label for="b-kind">Tipo</label><select id="b-kind" name="kind"></select></div>
+      <div class="field"><label for="b-date">Cuándo</label><input id="b-date" name="drunk_on" type="date" required></div>
+      <fieldset class="field wide score-pick"><legend>Tu nota</legend><div data-scores></div></fieldset>
+      <div class="field"><label for="b-with">Con quién</label><input id="b-with" name="with_whom" maxlength="120" placeholder="Solo, con Ana…"></div>
+      <div class="field"><label for="b-place">Dónde</label><input id="b-place" name="place" maxlength="120" placeholder="Casa, restaurante…"></div>
+      <div class="field wide"><label for="b-notes">Qué te pareció</label><textarea id="b-notes" name="notes" maxlength="1000" rows="3"></textarea></div>
+      <div class="wide row"><button type="submit" class="pill wax">Guardar en mi diario</button><p class="form-msg" aria-live="polite"></p></div>
+    </form>
+  </section>
+
+  <section>
+    <div class="head-row"><h2>Mi diario</h2><button type="button" class="pill outline" data-descargar>Descargar mi diario</button></div>
+    <p class="small">Con quién, dónde y lo que escribes es solo para ti. En tu perfil público solo se ve la botella, el tipo, la nota y la fecha.</p>
+    <ol class="diary" data-diario></ol>
+  </section>
+
+  <section class="card">
+    <h2>Mi perfil</h2>
+    <form id="f-perfil" class="grid-form" novalidate>
+      <div class="field"><label for="p-name">Nombre</label><input id="p-name" name="display_name" maxlength="60"></div>
+      <div class="field"><label for="p-user">Nombre de usuario</label><input id="p-user" name="username" maxlength="20" pattern="[a-z0-9_]{3,20}" required></div>
+      <div class="field wide"><label for="p-bio">Sobre ti</label><textarea id="p-bio" name="bio" maxlength="280" rows="2" placeholder="Lo que más te gusta beber…"></textarea></div>
+      <label class="check wide"><input type="checkbox" name="is_public"> Perfil público: aparezco en el ranking y cualquiera con mi enlace puede ver mis botellas y notas.</label>
+      <div class="wide row"><button type="submit" class="pill wax">Guardar perfil</button><p class="form-msg" aria-live="polite"></p></div>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><span class="logo light"><span>123</span>bottles</span><p>Venta de bebidas alcohólicas solo a mayores de 18 años. Bebe con moderación.</p></div>
+    <nav aria-label="Legal" class="legal"><a href="/aviso-legal.html">Aviso legal</a> <a href="/privacidad.html">Privacidad</a></nav>
+  </div>
+</footer>
+</body>
+</html>

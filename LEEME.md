@@ -19,6 +19,16 @@ Instalación (una sola vez):
 3. **Implementar → Nueva implementación** → tipo **Aplicación web** → Ejecutar como: **Yo** → Quién tiene acceso: **Cualquier usuario** → Implementar → acepta los permisos.
 4. Copia la **URL de la aplicación web** (termina en `/exec`) y ponla en `web/index.html`, en el formulario: `data-sheet="AQUÍ_LA_URL"`.
 
+## Cuentas de usuario (Supabase)
+Páginas: `entrar.html` (entrar / crear cuenta), `panel.html` (diario, perfil, compartir), `perfil.html?u=usuario` (perfil público), `ranking.html`.
+Código compartido en `web/cuenta.js`; la base de datos y sus reglas de seguridad en `supabase/esquema.sql`.
+Puesta en marcha (una sola vez):
+1. supabase.com → New project → región **Central EU (Frankfurt)**.
+2. **SQL Editor** → New query → pega `supabase/esquema.sql` → Run.
+3. **Authentication → URL Configuration**: Site URL `https://123bottles.com`; Redirect URLs `https://123bottles.com/**`.
+4. **Project Settings → API**: copia *Project URL* y la clave *anon / publishable* en `web/cuenta.js` (SUPABASE_URL y SUPABASE_KEY).
+Ranking: puesto según número de botellas puntuadas (vista `ranking` en el esquema).
+
 ## Datos
 - Dominio en Spaceship. DNS para GitHub Pages:
   - A @ → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
