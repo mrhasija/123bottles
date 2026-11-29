@@ -88,11 +88,18 @@ h3{font-size:20px;font-weight:600;margin-bottom:6px}
 .shelf .soon{font-size:14px;color:var(--muted);padding-bottom:36px}
 
 /* steps */
-.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px}
+.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,40px)}
 .steps li{border-top:2px solid var(--ink);padding-top:20px}
 .step-n{display:block;font-family:var(--display);font-weight:900;font-size:96px;line-height:.85;color:var(--wax);margin-bottom:16px}
 .steps h3{font-size:21px;margin-bottom:8px}
 .steps p{color:var(--ink-2);max-width:36ch}
+@media (max-width:640px){
+  .steps{margin-top:32px}
+  .steps li{padding-top:14px}
+  .step-n{font-size:56px;margin-bottom:10px}
+  .steps h3{font-size:16px;line-height:1.25;margin-bottom:6px}
+  .steps p{font-size:13.5px;line-height:1.45;hyphens:auto;-webkit-hyphens:auto}
+}
 
 /* points */
 .points > div{padding:24px 0;border-bottom:1px solid var(--line-2)}
