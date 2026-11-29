@@ -41,27 +41,6 @@
     nums.appendChild(b);
   }
 
-  // Estantería
-  const shelf = [
-    ['Vino tinto', '#4A1F2A', 'M33 0h14v8h-2v42c0 14 20 22 20 46v118c0 4-3 6-6 6H21c-3 0-6-2-6-6V96c0-24 20-32 20-46V8h-2z'],
-    ['Vino blanco', '#C9CC8E', 'M34 0h12v8h-2v50c0 12 18 20 18 40v116c0 4-3 6-6 6H24c-3 0-6-2-6-6V98c0-20 18-28 18-40V8h-2z'],
-    ['Whisky', '#A8662A', 'M32 60h16v8h-1v20c0 4 23 6 23 18v108c0 4-3 6-6 6H16c-3 0-6-2-6-6V106c0-12 23-14 23-18V68h-1z'],
-    ['Ron', '#6B3A1E', 'M34 30h12v8h-1v30c0 10 22 14 22 30v116c0 4-3 6-6 6H17c-3 0-6-2-6-6V98c0-16 22-20 22-30V38h-1z'],
-    ['Ginebra', '#BFD6D0', 'M31 50h18v10h-2v14c0 4 21 4 21 14v126c0 4-3 6-6 6H18c-3 0-6-2-6-6V88c0-10 21-10 21-14V60h-2z'],
-    ['Cerveza', '#7A5A1C', 'M35 40h10v6h-1v40c0 10 16 14 16 28v100c0 4-3 6-6 6H26c-3 0-6-2-6-6V114c0-14 16-18 16-28V46h-1z']
-  ];
-  const ul = document.querySelector('.shelf');
-  shelf.forEach(([name, fill, d]) => {
-    const li = document.createElement('li');
-    li.innerHTML =
-      '<div class="slot"><svg width="88" height="236" viewBox="0 0 80 220" aria-hidden="true">' +
-      '<path d="' + d + '" fill="' + fill + '" stroke="#13201E" stroke-width="1.2"/>' +
-      '<rect x="18" y="140" width="44" height="46" rx="2" fill="#F4F7F5" opacity=".92"/>' +
-      '<text x="40" y="170" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="22" fill="#9E2B3A">?</text></svg></div>' +
-      '<p class="cat">' + name + '</p><p class="soon">Muy pronto</p>';
-    ul.appendChild(li);
-  });
-
   // Registro
   const form = document.querySelector('.signup');
   const msg = form.querySelector('.form-msg');
