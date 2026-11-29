@@ -30,7 +30,7 @@ a{color:var(--glass)} a:hover{color:var(--ink)}
 .top .logo{font-size:clamp(56px,8vw,128px);line-height:.9;letter-spacing:-.02em}
 .logo-img{display:inline-block;line-height:0}
 .logo-img img{display:block;width:auto;height:clamp(48px,6vw,72px)}
-.top .logo-img img{height:clamp(64px,9vw,120px)}
+.top .logo-img img{height:clamp(44px,5.5vw,76px)}
 .logo.light{color:var(--water);font-size:clamp(38px,4vw,52px)}
 .logo.light span{color:#D46A78}
 .nav{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-weight:500}
