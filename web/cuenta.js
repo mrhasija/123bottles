@@ -1,8 +1,8 @@
 // 123bottles — cuentas de usuario (Supabase). Lo usan entrar, panel, perfil y ranking.
 // Rellena estos dos datos con los de tu proyecto: Supabase → Project Settings → API.
 // La clave «anon / publishable» es pública a propósito: la seguridad la ponen las reglas de supabase/esquema.sql.
-const SUPABASE_URL = '';
-const SUPABASE_KEY = '';
+const SUPABASE_URL = 'https://prhboimgezaplrnaglkq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_XbyMQ_Zcb6Uee_TlZZpAPA_kkal2jc8';
 
 const KINDS = ['vino tinto', 'vino blanco', 'rosado', 'espumoso', 'whisky', 'ron', 'ginebra', 'cerveza', 'otro'];
 

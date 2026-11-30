@@ -97,3 +97,10 @@ create or replace view public.ranking as
 
 revoke all on public.diario_publico, public.ranking from anon, authenticated;
 grant select on public.diario_publico, public.ranking to anon, authenticated;
+
+-- ───────────── Permisos de acceso desde la web ─────────────
+-- Los proyectos nuevos de Supabase no los dan solos. Las reglas de arriba (RLS) siguen
+-- decidiendo QUÉ filas ve cada uno: aquí solo se abre la puerta a la tabla.
+grant select on public.profiles to anon, authenticated;
+grant update (display_name, username, bio, is_public) on public.profiles to authenticated;
+grant select, insert, update, delete on public.bottles to authenticated;
