@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Ilustración de Glenfiddich 12">
+<rect width="400" height="500" fill="#E3E7DE"/>
+<ellipse cx="200.0" cy="464" rx="112" ry="10" fill="#13201E" opacity=".12"/>
+<path d="M125.0,446 Q125.0,460 139.0,460 L261.0,460 Q275.0,460 275.0,446 L275.0,210 Q275.0,176 255.0,176 L220.0,176 L220.0,120 Q220.0,114 214.0,114 L186.0,114 Q180.0,114 180.0,120 L180.0,176 L145.0,176 Q125.0,176 125.0,210 Z" fill="#2F5A3A"/>
+<rect x="178.0" y="112" width="44" height="44" rx="5" fill="#C9A13B"/>
+<rect x="135.0" y="263" width="130" height="84" rx="6" fill="#F3EBD3"/>
+<rect x="142.0" y="270" width="116" height="70" rx="3" fill="none" stroke="#1F3A28" stroke-width="1.5" opacity=".45"/>
+<text x="200.0" y="304" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="19" fill="#1F3A28" textLength="110" lengthAdjust="spacingAndGlyphs">GLENFIDDICH</text><text x="200.0" y="331" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="19" fill="#1F3A28">12</text>
+<path d="M139.0,218 L139.0,438" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".2"/>
+</svg>

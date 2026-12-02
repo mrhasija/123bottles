@@ -5,9 +5,7 @@
   "tipo": "vino tinto",
   "origen": "Rioja · López de Heredia",
   "texto": "Rioja clásico de largas crianzas. De los que hay que probar al menos una vez.",
-  "imagen": "/carta/vina-tondonia-reserva.jpg",
-  "credito": "Foto: Zarateman · CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Vinos_de_Bodegas_L%C3%B3pez_de_Heredia_Vi%C3%B1a_Tondonia_(Haro,_Rioja_DOCa).jpg"
+  "imagen": "/carta/vina-tondonia-reserva.svg"
  },
  {
   "id": "pago-de-carraovejas",
@@ -15,9 +13,7 @@
   "tipo": "vino tinto",
   "origen": "Ribera del Duero",
   "texto": "Tempranillo con cuerpo, fruta madura y madera bien integrada.",
-  "imagen": "/carta/pago-de-carraovejas.jpg",
-  "credito": "Foto: Zarateman · CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Vino_Pago_de_Carraovejas.jpg"
+  "imagen": "/carta/pago-de-carraovejas.svg"
  },
  {
   "id": "marques-de-riscal-reserva",
@@ -25,9 +21,7 @@
   "tipo": "vino tinto",
   "origen": "Rioja",
   "texto": "Un reserva de los de siempre, fácil de encontrar y de compartir.",
-  "imagen": "/carta/marques-de-riscal-reserva.jpg",
-  "credito": "Foto: Roderich Kahn · CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Elciego_-_Marqu%C3%A9s_de_Riscal_Bottles_RK01.jpg"
+  "imagen": "/carta/marques-de-riscal-reserva.svg"
  },
  {
   "id": "pazo-de-senorans",
@@ -35,8 +29,7 @@
   "tipo": "vino blanco",
   "origen": "Rías Baixas",
   "texto": "Albariño fresco y aromático. Perfecto con marisco.",
-  "imagen": "/carta/pazo-de-senorans.svg",
-  "credito": "Ilustración"
+  "imagen": "/carta/pazo-de-senorans.svg"
  },
  {
   "id": "jose-pariente-verdejo",
@@ -44,9 +37,7 @@
   "tipo": "vino blanco",
   "origen": "Rueda",
   "texto": "Verdejo limpio y directo, de aperitivo o de terraza.",
-  "imagen": "/carta/jose-pariente-verdejo.jpg",
-  "credito": "Foto: Luca Sbardella · CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Verdejo_wine.jpg"
+  "imagen": "/carta/jose-pariente-verdejo.svg"
  },
  {
   "id": "muga-rosado",
@@ -54,8 +45,7 @@
   "tipo": "rosado",
   "origen": "Rioja",
   "texto": "Rosado pálido y seco, para el verano o para cualquier día.",
-  "imagen": "/carta/muga-rosado.svg",
-  "credito": "Ilustración"
+  "imagen": "/carta/muga-rosado.svg"
  },
  {
   "id": "gramona-iii-lustros",
@@ -63,8 +53,7 @@
   "tipo": "espumoso",
   "origen": "Penedès · Corpinnat",
   "texto": "Espumoso de larga crianza, serio y gastronómico.",
-  "imagen": "/carta/gramona-iii-lustros.svg",
-  "credito": "Ilustración"
+  "imagen": "/carta/gramona-iii-lustros.svg"
  },
  {
   "id": "recaredo-terrers",
@@ -72,8 +61,7 @@
   "tipo": "espumoso",
   "origen": "Penedès · Corpinnat",
   "texto": "Brut nature con años en rima. Para descorchar con calma.",
-  "imagen": "/carta/recaredo-terrers.svg",
-  "credito": "Ilustración"
+  "imagen": "/carta/recaredo-terrers.svg"
  },
  {
   "id": "lagavulin-16",
@@ -81,9 +69,7 @@
   "tipo": "whisky",
   "origen": "Islay · Escocia",
   "texto": "Ahumado e intenso. O te enamora o no lo repites.",
-  "imagen": "/carta/lagavulin-16.jpg",
-  "credito": "Foto: Amitbalani · CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Lagavulin_Single_Malt_Scotch_Whisky_Aged_16_Years.jpg"
+  "imagen": "/carta/lagavulin-16.svg"
  },
  {
   "id": "glenfiddich-12",
@@ -91,9 +77,7 @@
   "tipo": "whisky",
   "origen": "Speyside · Escocia",
   "texto": "Single malt amable y afrutado, buena puerta de entrada.",
-  "imagen": "/carta/glenfiddich-12.jpg",
-  "credito": "Foto: Pbrundel at Dutch Wikipedia · CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:GlenfiddichSpecialReserve12Years.jpg"
+  "imagen": "/carta/glenfiddich-12.svg"
  },
  {
   "id": "ron-zacapa-23",
@@ -101,9 +85,7 @@
   "tipo": "ron",
   "origen": "Guatemala",
   "texto": "Ron dulce y redondo, para tomar solo.",
-  "imagen": "/carta/ron-zacapa-23.jpg",
-  "credito": "Foto: George Arriola · CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Ron_Zacapa_Centenario_23_anos.jpg"
+  "imagen": "/carta/ron-zacapa-23.svg"
  },
  {
   "id": "gin-mare",
@@ -111,8 +93,7 @@
   "tipo": "ginebra",
   "origen": "España",
   "texto": "Ginebra mediterránea con aceituna, romero y albahaca.",
-  "imagen": "/carta/gin-mare.svg",
-  "credito": "Ilustración"
+  "imagen": "/carta/gin-mare.svg"
  },
  {
   "id": "alhambra-reserva-1925",
@@ -120,9 +101,7 @@
   "tipo": "cerveza",
   "origen": "Granada",
   "texto": "Lager con cuerpo, de botella verde y sin vaso.",
-  "imagen": "/carta/alhambra-reserva-1925.jpg",
-  "credito": "Foto: Pansebert · CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Alhambra_Reserva_1925_(Cervezas_Alhambra).jpg"
+  "imagen": "/carta/alhambra-reserva-1925.svg"
  },
  {
   "id": "estrella-galicia-1906",
@@ -130,8 +109,6 @@
   "tipo": "cerveza",
   "origen": "A Coruña",
   "texto": "Cerveza tostada y con más intensidad que una lager normal.",
-  "imagen": "/carta/estrella-galicia-1906.jpg",
-  "credito": "Foto: Brenden Brain · CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Estrella_Galicia_1906_Reserva_Especial.jpg"
+  "imagen": "/carta/estrella-galicia-1906.svg"
  }
 ]

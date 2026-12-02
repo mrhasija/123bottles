@@ -1,11 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Ilustración de Gin Mare">
 <rect width="400" height="500" fill="#D6E6E3"/>
-<ellipse cx="200.0" cy="464" rx="112.5" ry="10" fill="#13201E" opacity=".12"/>
-<path d="M125.0,446 Q125.0,460 139.0,460 L261.0,460 Q275.0,460 275.0,446 L275.0,240 C275.0,216.0 226.0,222.0 226.0,200 L226.0,146 Q226.0,140 220.0,140 L180.0,140 Q174.0,140 174.0,146 L174.0,200 C174.0,222.0 125.0,216.0 125.0,240 Z" fill="#B9D8D2"/>
-<rect x="172.0" y="138" width="56" height="36" rx="5" fill="#1E5A52"/>
-<rect x="136.0" y="280" width="128" height="70" rx="6" fill="#F4F7F5"/>
-<rect x="144.0" y="288" width="112" height="54" rx="3" fill="none" stroke="#1E5A52" stroke-width="1.5" opacity=".5"/>
-<text x="200.0" y="314" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="19" fill="#1E5A52">GIN MARE</text>
-<text x="200.0" y="376" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" letter-spacing="2" fill="#F4F7F5" opacity=".85">GINEBRA</text>
-<path d="M141.0,250 L141.0,436" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".18"/>
+<ellipse cx="200.0" cy="464" rx="118" ry="10" fill="#13201E" opacity=".12"/>
+<path d="M121.0,446 Q121.0,460 135.0,460 L265.0,460 Q279.0,460 279.0,446 L279.0,238 C279.0,222.0 228.0,212.0 228.0,198 L228.0,148 Q228.0,142 222.0,142 L178.0,142 Q172.0,142 172.0,148 L172.0,198 C172.0,212.0 121.0,222.0 121.0,238 Z" fill="#B9D8D2"/>
+<rect x="170.0" y="140" width="60" height="40" rx="5" fill="#1E5A52"/>
+<rect x="131.0" y="291" width="138" height="57" rx="6" fill="#F4F7F5"/>
+<rect x="138.0" y="298" width="124" height="43" rx="3" fill="none" stroke="#1E5A52" stroke-width="1.5" opacity=".45"/>
+<text x="200.0" y="332" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="19" fill="#1E5A52">GIN MARE</text>
+<path d="M135.0,246 L135.0,438" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".2"/>
 </svg>
