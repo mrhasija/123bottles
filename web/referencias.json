@@ -21,15 +21,25 @@
    "12 meses en barrica de roble francés y americano"
   ],
   "ficha": "https://www.pagodecarraovejas.com/wp-content/uploads/2024/10/Pago-de-Carraovejas-2022-ES-ENG.pdf",
-  "foto": true
+  "foto": true,
+  "credito": "Imagen: Pago de Carraovejas"
  },
  {
   "id": "marques-de-riscal-reserva",
   "nombre": "Marqués de Riscal Reserva",
   "tipo": "vino tinto",
-  "origen": "Rioja",
-  "texto": "Un reserva de los de siempre, fácil de encontrar y de compartir.",
-  "imagen": "/carta/marques-de-riscal-reserva.svg"
+  "origen": "Rioja Alavesa · D.O.Ca. Rioja",
+  "texto": "Color cereza intenso; regaliz, canela y pimienta negra. Fresco, de taninos pulidos y final largo con recuerdos balsámicos.",
+  "imagen": "/carta/marques-de-riscal-reserva.jpg",
+  "datos": [
+   "Añada 2020",
+   "Tempranillo y graciano",
+   "22 meses en barrica de roble americano",
+   "14,5% vol. · servir a 16–18 ºC"
+  ],
+  "ficha": "https://marquesderiscal.com/public/Attachment/2025/3/marqusderiscalreserva2020esp.pdf",
+  "credito": "Imagen: Marqués de Riscal",
+  "foto": true
  },
  {
   "id": "pazo-de-senorans",
@@ -43,41 +53,86 @@
   "id": "jose-pariente-verdejo",
   "nombre": "José Pariente Verdejo",
   "tipo": "vino blanco",
-  "origen": "Rueda",
-  "texto": "Verdejo limpio y directo, de aperitivo o de terraza.",
-  "imagen": "/carta/jose-pariente-verdejo.svg"
+  "origen": "D.O. Rueda · La Seca (Valladolid)",
+  "texto": "Fresco y elegante: fruta blanca, cítricos, hinojo y monte bajo. Untuoso, con el leve amargor final del verdejo.",
+  "imagen": "/carta/jose-pariente-verdejo.jpg",
+  "datos": [
+   "Añada 2019",
+   "100% verdejo, de viñas plantadas entre 1962 y 1991",
+   "4 meses sobre lías",
+   "13% vol. · servir a 8 ºC"
+  ],
+  "ficha": "https://cdn.shopify.com/s/files/1/0402/7161/0019/files/Jose_Pariente_Verdejo_2019.pdf",
+  "credito": "Imagen: Bodegas José Pariente",
+  "foto": true
  },
  {
   "id": "muga-rosado",
   "nombre": "Muga Rosado",
   "tipo": "rosado",
-  "origen": "Rioja",
-  "texto": "Rosado pálido y seco, para el verano o para cualquier día.",
-  "imagen": "/carta/muga-rosado.svg"
+  "origen": "Rioja · valles del Oja y del Najerilla",
+  "texto": "Rosa pálido; piel de melocotón, fruta de hueso y flor blanca. Acidez viva y final largo con notas cítricas.",
+  "imagen": "/carta/muga-rosado.jpg",
+  "datos": [
+   "Añada 2024",
+   "Garnacha y viura",
+   "16 semanas sobre lías finas"
+  ],
+  "ficha": "https://www.bodegasmuga.com/esp/los_vinos/pdfs/muga-rosado-2024-esp.pdf",
+  "credito": "Imagen: Bodegas Muga",
+  "foto": true
  },
  {
   "id": "gramona-iii-lustros",
   "nombre": "Gramona III Lustros",
   "tipo": "espumoso",
-  "origen": "Penedès · Corpinnat",
-  "texto": "Espumoso de larga crianza, serio y gastronómico.",
-  "imagen": "/carta/gramona-iii-lustros.svg"
+  "origen": "Corpinnat · Finca Font de Jui (Penedès)",
+  "texto": "Pajizo con ribetes dorados; fruta de hueso, hierbas mediterráneas, frutos secos y pan tostado. Burbuja finísima y final mineral.",
+  "imagen": "/carta/gramona-iii-lustros.jpg",
+  "datos": [
+   "Añada 2013 · Brut Nature",
+   "70% xarel·lo · 30% macabeo",
+   "Más de 80 meses de crianza con tapón de corcho",
+   "12,5% vol. · servir a 8–10 ºC"
+  ],
+  "ficha": "https://cdn.shopify.com/s/files/1/0534/5358/6604/files/gramona_IIIlustros_esp.pdf",
+  "credito": "Imagen: Gramona",
+  "foto": true
  },
  {
   "id": "recaredo-terrers",
   "nombre": "Recaredo Terrers",
   "tipo": "espumoso",
-  "origen": "Penedès · Corpinnat",
-  "texto": "Brut nature con años en rima. Para descorchar con calma.",
-  "imagen": "/carta/recaredo-terrers.svg"
+  "origen": "Corpinnat · Sant Sadurní d’Anoia (Penedès)",
+  "texto": "Profundidad y transparencia, luminosidad y frescura: la expresión más mediterránea de su paisaje.",
+  "imagen": "/carta/recaredo-terrers.jpg",
+  "datos": [
+   "Añada 2021 · Brut Nature",
+   "76% xarel·lo · 16% macabeo · 8% parellada",
+   "Mínimo 50 meses de crianza con tapón de corcho",
+   "11,5% vol. · servir a 8–10 ºC"
+  ],
+  "ficha": "https://www.recaredo.com/recaredo-terrers/",
+  "fichaTexto": "Ficha oficial",
+  "credito": "Imagen: Recaredo",
+  "foto": true
  },
  {
   "id": "lagavulin-16",
   "nombre": "Lagavulin 16",
   "tipo": "whisky",
   "origen": "Islay · Escocia",
-  "texto": "Ahumado e intenso. O te enamora o no lo repites.",
-  "imagen": "/carta/lagavulin-16.svg"
+  "texto": "Humo de turba intenso con yodo y algas, sobre un fondo dulce y profundo. El clásico de Islay.",
+  "imagen": "/carta/lagavulin-16.jpg",
+  "datos": [
+   "Single malt de Islay",
+   "16 años en barrica de roble",
+   "43% vol."
+  ],
+  "ficha": "https://www.malts.com/en-gb/products/lagavulin-16-year-old-single-malt-scotch-whisky-70cl",
+  "fichaTexto": "Ficha oficial",
+  "credito": "Imagen: Lagavulin",
+  "foto": true
  },
  {
   "id": "glenfiddich-12",
@@ -93,30 +148,60 @@
   "tipo": "ron",
   "origen": "Guatemala",
   "texto": "Ron dulce y redondo, para tomar solo.",
-  "imagen": "/carta/ron-zacapa-23.svg"
+  "imagen": "/carta/ron-zacapa-23.jpg",
+  "datos": [
+   "Sistema Solera",
+   "Banda de petate tejida a mano en Guatemala"
+  ],
+  "ficha": "https://www.zacaparum.com/",
+  "fichaTexto": "Web oficial",
+  "credito": "Imagen: Ron Zacapa",
+  "foto": true
  },
  {
   "id": "gin-mare",
   "nombre": "Gin Mare",
   "tipo": "ginebra",
   "origen": "España",
-  "texto": "Ginebra mediterránea con aceituna, romero y albahaca.",
-  "imagen": "/carta/gin-mare.svg"
+  "texto": "Ginebra mediterránea con aceituna arbequina, romero, tomillo y albahaca, macerados y destilados por separado.",
+  "imagen": "/carta/gin-mare.jpg",
+  "datos": [
+   "42,7% vol."
+  ],
+  "ficha": "https://www.ginmare.com/",
+  "fichaTexto": "Web oficial",
+  "credito": "Imagen: Gin Mare",
+  "foto": true
  },
  {
   "id": "alhambra-reserva-1925",
   "nombre": "Alhambra Reserva 1925",
   "tipo": "cerveza",
   "origen": "Granada",
-  "texto": "Lager con cuerpo, de botella verde y sin vaso.",
-  "imagen": "/carta/alhambra-reserva-1925.svg"
+  "texto": "Reinterpretación del estilo Pilsen bohemio, de fermentación lenta y con lúpulo Saaz.",
+  "imagen": "/carta/alhambra-reserva-1925.jpg",
+  "datos": [
+   "Extra Lager",
+   "6,4% vol. · servir a 6–8 ºC"
+  ],
+  "ficha": "https://www.cervezasalhambra.com/nuestras-cervezas/alhambra-reserva-1925",
+  "fichaTexto": "Web oficial",
+  "credito": "Imagen: Cervezas Alhambra",
+  "foto": true
  },
  {
   "id": "estrella-galicia-1906",
   "nombre": "Estrella Galicia 1906",
   "tipo": "cerveza",
   "origen": "A Coruña",
-  "texto": "Cerveza tostada y con más intensidad que una lager normal.",
-  "imagen": "/carta/estrella-galicia-1906.svg"
+  "texto": "Lager de más cuerpo, con maltas seleccionadas, lúpulo Perle Hallertau y una de las maduraciones más largas de España.",
+  "imagen": "/carta/estrella-galicia-1906.jpg",
+  "datos": [
+   "6,5% vol."
+  ],
+  "ficha": "https://estrellagalicia.com/gb/?p=745",
+  "fichaTexto": "Web oficial",
+  "credito": "Imagen: Estrella Galicia",
+  "foto": true
  }
 ]

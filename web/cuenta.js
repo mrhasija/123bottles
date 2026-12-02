@@ -74,7 +74,7 @@ function fichaRef(ref, ...acciones) {
     ref.origen && el('p', { class: 'ref-origen' }, ref.origen),
     ref.texto && el('p', { class: 'ref-texto' }, ref.texto),
     ref.datos && ref.datos.length && el('ul', { class: 'ref-datos' }, ref.datos.map(d => el('li', {}, d))),
-    ref.ficha && el('a', { class: 'ref-ficha', href: ref.ficha, target: '_blank', rel: 'noopener' }, 'Ficha de cata ↗'),
+    ref.ficha && el('a', { class: 'ref-ficha', href: ref.ficha, target: '_blank', rel: 'noopener' }, (ref.fichaTexto || 'Ficha de cata') + ' ↗'),
     acciones.length ? el('div', { class: 'ref-acc' }, acciones) : null
   );
 }
