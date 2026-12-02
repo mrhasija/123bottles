@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ranking — 123bottles</title>
+<title>Socios — 123bottles</title>
 <meta name="description" content="Ranking de la comunidad 123bottles: quién ha puntuado más botellas.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
@@ -21,7 +21,17 @@
 </header>
 
 <main id="contenido" class="wrap acc">
-  <h1>Ranking</h1>
+  <h1>Socios</h1>
+  <form class="search" role="search" data-buscar novalidate>
+    <label for="q">Buscar un socio</label>
+    <div class="search-row">
+      <input id="q" name="q" type="search" autocomplete="off" placeholder="Nombre de usuario o nº de socio" maxlength="20">
+      <button type="submit" class="pill dark">Buscar</button>
+    </div>
+    <ol class="rank found" data-resultados hidden></ol>
+    <p class="form-msg" aria-live="polite"></p>
+  </form>
+  <h2 class="rank-h">Ranking</h2>
   <p class="lead">La comunidad 123bottles, ordenada por botellas puntuadas.</p>
   <ol class="rank" data-ranking><li class="empty">Cargando…</li></ol>
 </main>
