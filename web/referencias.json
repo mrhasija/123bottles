@@ -12,9 +12,16 @@
   "id": "pago-de-carraovejas",
   "nombre": "Pago de Carraovejas",
   "tipo": "vino tinto",
-  "origen": "Ribera del Duero",
-  "texto": "Tempranillo con cuerpo, fruta madura y madera bien integrada.",
-  "imagen": "/carta/pago-de-carraovejas.svg"
+  "origen": "Ribera del Duero · Valle de Carraovejas",
+  "texto": "Fresco y equilibrado, con cuerpo y ágil. Fruta con matices florales sutiles, elegancia y estructura.",
+  "imagen": "/carta/pago-de-carraovejas.jpg",
+  "datos": [
+   "Añada 2022",
+   "93% tempranillo · 4% cabernet sauvignon · 3% merlot",
+   "12 meses en barrica de roble francés y americano"
+  ],
+  "ficha": "https://www.pagodecarraovejas.com/wp-content/uploads/2024/10/Pago-de-Carraovejas-2022-ES-ENG.pdf",
+  "foto": true
  },
  {
   "id": "marques-de-riscal-reserva",
