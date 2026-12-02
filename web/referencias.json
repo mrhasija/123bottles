@@ -5,7 +5,8 @@
   "tipo": "vino tinto",
   "origen": "Rioja · López de Heredia",
   "texto": "Rioja clásico de largas crianzas. De los que hay que probar al menos una vez.",
-  "imagen": "/carta/vina-tondonia-reserva.svg"
+  "imagen": "/carta/vina-tondonia-reserva.jpg",
+  "foto": true
  },
  {
   "id": "pago-de-carraovejas",
