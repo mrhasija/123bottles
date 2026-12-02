@@ -56,7 +56,7 @@
       // Google Apps Script no permite leer la respuesta desde otra web (no-cors): si la petición sale, se da por enviada.
       await fetch(url, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) });
       form.reset();
-      msg.textContent = 'Apuntado. Te escribimos cuando abra la tienda.'; msg.classList.add('ok');
+      msg.textContent = 'Apuntado. Te escribiremos con las novedades de 123bottles.'; msg.classList.add('ok');
     } catch (err) {
       msg.textContent = 'No se ha podido enviar. Revisa tu conexión y vuelve a intentarlo.'; msg.classList.add('err');
     }
