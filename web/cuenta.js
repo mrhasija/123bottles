@@ -52,7 +52,7 @@ async function marcarCabecera() {
 }
 document.addEventListener('DOMContentLoaded', marcarCabecera);
 
-// ── La Carta y «Por descorchar» ──
+// ── La Carta y «Quiero probar» ──
 // El catálogo vive en /referencias.json (lo editamos nosotros). Devuelve [lista, mapa por id].
 async function cargarCarta() {
   try {

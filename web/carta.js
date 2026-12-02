@@ -1,4 +1,4 @@
-// 123bottles — La Carta: catálogo por tipos, con «+ Por descorchar» en cada botella
+// 123bottles — La Carta: catálogo por tipos, con «+ Quiero probar» en cada botella
 (async function () {
   const box = document.querySelector('[data-carta]');
   const msg = document.querySelector('[data-msg]');
@@ -16,11 +16,11 @@
   }
 
   function boton(ref) {
-    if (!sesion) return el('a', { class: 'pill outline mini', href: '/entrar.html' }, '+ Por descorchar');
+    if (!sesion) return el('a', { class: 'pill outline mini', href: '/entrar.html' }, '+ Quiero probar');
     const b = el('button', { type: 'button', class: 'pill mini' }, '');
     const pintar = () => {
       const esta = mias.has(ref.id);
-      b.textContent = esta ? '✓ En tu lista' : '+ Por descorchar';
+      b.textContent = esta ? '✓ En mi lista' : '+ Quiero probar';
       b.classList.toggle('wax', esta); b.classList.toggle('outline', !esta);
       b.setAttribute('aria-pressed', esta);
     };
@@ -33,7 +33,7 @@
       b.disabled = false;
       if (error) return say(msg, 'No se ha podido guardar. Inténtalo de nuevo en un momento.', 'err');
       esta ? mias.delete(ref.id) : mias.add(ref.id);
-      say(msg, esta ? '«' + ref.nombre + '» fuera de tu lista.' : '«' + ref.nombre + '» guardada en Por descorchar.', 'ok');
+      say(msg, esta ? '«' + ref.nombre + '» fuera de tu lista.' : '«' + ref.nombre + '» guardada en tu lista «Quiero probar».', 'ok');
       pintar();
     });
     pintar();
