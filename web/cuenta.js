@@ -51,3 +51,24 @@ async function marcarCabecera() {
   if (data.session) { link.textContent = 'Mi panel'; link.href = '/panel.html'; }
 }
 document.addEventListener('DOMContentLoaded', marcarCabecera);
+
+// ── La Carta y «Por descorchar» ──
+// El catálogo vive en /referencias.json (lo editamos nosotros). Devuelve [lista, mapa por id].
+async function cargarCarta() {
+  try {
+    const r = await fetch('/referencias.json', { cache: 'no-cache' });
+    const lista = await r.json();
+    return [lista, new Map(lista.map(x => [x.id, x]))];
+  } catch { return [[], new Map()]; }
+}
+
+// Ficha de una botella de La Carta, con los botones que se le pasen.
+function fichaRef(ref, ...acciones) {
+  return el('article', { class: 'ref', 'data-tipo': ref.tipo },
+    el('p', { class: 'ref-tipo' }, ref.tipo),
+    el('h3', {}, ref.nombre),
+    ref.origen && el('p', { class: 'ref-origen' }, ref.origen),
+    ref.texto && el('p', { class: 'ref-texto' }, ref.texto),
+    acciones.length ? el('div', { class: 'ref-acc' }, acciones) : null
+  );
+}

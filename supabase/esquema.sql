@@ -118,3 +118,28 @@ grant select on public.diario_publico, public.ranking to anon, authenticated;
 grant select on public.profiles to anon, authenticated;
 grant update (display_name, username, bio, is_public) on public.profiles to authenticated;
 grant select, insert, update, delete on public.bottles to authenticated;
+
+-- ───────────── Por descorchar (la «Mi lista» de cada socio) ─────────────
+-- Botellas de La Carta (web/referencias.json) que el socio quiere probar. ref_id = el «id» de esa ficha.
+create table if not exists public.por_descorchar (
+  user_id    uuid not null default auth.uid() references public.profiles(id) on delete cascade,
+  ref_id     text not null check (ref_id ~ '^[a-z0-9-]{1,60}$'),
+  created_at timestamptz not null default now(),
+  primary key (user_id, ref_id)
+);
+
+alter table public.por_descorchar enable row level security;
+
+drop policy if exists "por descorchar: solo la mía" on public.por_descorchar;
+create policy "por descorchar: solo la mía" on public.por_descorchar
+  for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- Lo que se ve en un perfil público: qué botellas tiene en su lista.
+create or replace view public.por_descorchar_publico as
+  select p.username, d.ref_id, d.created_at
+  from public.por_descorchar d join public.profiles p on p.id = d.user_id
+  where p.is_public;
+
+revoke all on public.por_descorchar_publico from anon, authenticated;
+grant select on public.por_descorchar_publico to anon, authenticated;
+grant select, insert, delete on public.por_descorchar to authenticated;

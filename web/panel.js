@@ -83,10 +83,46 @@
     };
     const { error } = await sb.from('bottles').insert(fila);
     if (error) return say(msg, 'No se ha podido guardar: ' + error.message, 'err');
+    // Si venía de «Por descorchar», ya está descorchada: sale de la lista.
+    const deLista = fb.dataset.ref;
+    if (deLista) { await sb.from('por_descorchar').delete().eq('ref_id', deLista).eq('user_id', uid); delete fb.dataset.ref; }
     fb.reset(); fb.drunk_on.value = new Date().toISOString().slice(0, 10);
-    say(msg, 'Guardada en tu diario.', 'ok');
-    await Promise.all([cargarDiario(), cargarStats()]);
+    say(msg, deLista ? 'Descorchada y guardada en tu diario.' : 'Guardada en tu diario.', 'ok');
+    await Promise.all([cargarDiario(), cargarStats(), deLista && cargarLista()]);
   });
+
+  // ── Por descorchar ──
+  let carta = new Map();
+  async function cargarLista() {
+    const box = $('[data-lista]');
+    if (!carta.size) carta = (await cargarCarta())[1];
+    const { data, error } = await sb.from('por_descorchar').select('ref_id').order('created_at', { ascending: false });
+    if (error) { box.replaceChildren(el('p', { class: 'small' }, 'Tu lista estará disponible muy pronto.')); return; }
+    const refs = data.map(x => carta.get(x.ref_id)).filter(Boolean);
+    if (!refs.length) {
+      box.replaceChildren(el('p', { class: 'small vacia' }, 'Tu lista está vacía. Entra en ', el('a', { href: '/carta.html' }, 'La Carta'), ' y pulsa «+ Por descorchar» en las que te apetezcan.'));
+      return;
+    }
+    box.replaceChildren(...refs.map(r => fichaRef(r,
+      el('button', { type: 'button', class: 'pill wax mini', onclick: () => probada(r) }, '¡Ya la he probado!'),
+      el('button', { type: 'button', class: 'linkish', onclick: () => quitar(r) }, 'Quitar')
+    )));
+  }
+
+  function probada(r) {
+    fb.name.value = r.nombre;
+    if (KINDS.includes(r.tipo)) fb.kind.value = r.tipo;
+    fb.dataset.ref = r.id;
+    say(fb.querySelector('.form-msg'), 'Ponle tu nota a «' + r.nombre + '» y guárdala.');
+    $('#anadir').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    fb.querySelector('input[name=score]').focus({ preventScroll: true });
+  }
+
+  async function quitar(r) {
+    const { error } = await sb.from('por_descorchar').delete().eq('ref_id', r.id).eq('user_id', uid);
+    if (error) return alert('No se ha podido quitar: ' + error.message);
+    await cargarLista();
+  }
 
   // ── Mi diario ──
   let diario = [];
@@ -144,5 +180,5 @@
     await cargarPerfil();
   });
 
-  await Promise.all([cargarPerfil(), cargarDiario()]);
+  await Promise.all([cargarPerfil(), cargarDiario(), cargarLista()]);
 })();

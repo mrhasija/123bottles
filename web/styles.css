@@ -213,3 +213,22 @@ fieldset.field legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0
 .rank.found{margin-top:12px}
 .rank.found li{grid-template-columns:72px 1fr}
 .rank-h{margin-top:clamp(40px,6vw,72px)}
+
+/* La Carta y «Por descorchar» */
+.pill.mini{min-height:40px;padding:0 16px;font-size:15px}
+.carta .fila{margin-top:clamp(32px,5vw,56px)}
+.carta .fila h2{border-bottom:2px solid var(--ink);padding-bottom:8px}
+.refs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,280px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 2px 12px;margin-top:4px}
+.refs:has(.vacia){display:block}
+.ref{scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--glass);border-radius:14px;padding:18px 18px 16px}
+.ref[data-tipo="vino tinto"]{border-top-color:var(--wax)}
+.ref[data-tipo="vino blanco"],.ref[data-tipo="cerveza"]{border-top-color:#C9A13B}
+.ref[data-tipo="rosado"]{border-top-color:#D46A78}
+.ref[data-tipo="espumoso"]{border-top-color:var(--cork)}
+.ref[data-tipo="whisky"],.ref[data-tipo="ron"]{border-top-color:#8A5A2B}
+.ref-tipo{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ref h3{font-family:var(--display);font-weight:800;font-size:28px;line-height:1}
+.ref-origen{font-size:15px;color:var(--ink-2)}
+.ref-texto{font-size:15px;color:var(--ink-2);flex:1}
+.ref-acc{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px}
+.carta [data-msg]{margin-top:14px}

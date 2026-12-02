@@ -11,11 +11,14 @@
   );
   if (!/^[a-z0-9_]{3,20}$/.test(username)) return noExiste();
 
-  const [{ data: p }, { data: r }, { data: botellas }] = await Promise.all([
+  const [{ data: p }, { data: r }, { data: botellas }, { data: lista }, [, carta]] = await Promise.all([
     sb.from('profiles').select('*').eq('username', username).maybeSingle(),
     sb.from('ranking').select('puesto,botellas,nota_media').eq('username', username).maybeSingle(),
-    sb.from('diario_publico').select('name,kind,score,drunk_on').eq('username', username).order('drunk_on', { ascending: false }).limit(100)
+    sb.from('diario_publico').select('name,kind,score,drunk_on').eq('username', username).order('drunk_on', { ascending: false }).limit(100),
+    sb.from('por_descorchar_publico').select('ref_id').eq('username', username).order('created_at', { ascending: false }),
+    cargarCarta()
   ]);
+  const pendientes = (lista || []).map(x => carta.get(x.ref_id)).filter(Boolean);
   if (!p || !p.is_public) return noExiste();
 
   const nombre = p.display_name || p.username;
@@ -40,6 +43,11 @@
           )))
         : el('p', { class: 'small' }, 'Todavía no ha puntuado ninguna botella.')
     ),
+    pendientes.length ? el('section', {},
+      el('h2', {}, 'Por descorchar'),
+      el('p', { class: 'small' }, 'Lo que tiene pendiente de probar. ¿Le regalas una?'),
+      el('div', { class: 'refs' }, pendientes.map(x => fichaRef(x)))
+    ) : null,
     el('section', { class: 'card cta-card' },
       el('h2', {}, '¿Qué número le pones tú?'),
       el('p', {}, 'Crea tu diario y entra en el ranking de 123bottles.'),

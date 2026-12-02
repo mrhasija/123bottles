@@ -1,0 +1,16 @@
+[
+  { "id": "vina-tondonia-reserva", "nombre": "Viña Tondonia Reserva", "tipo": "vino tinto", "origen": "Rioja · López de Heredia", "texto": "Rioja clásico de largas crianzas. De los que hay que probar al menos una vez." },
+  { "id": "pago-de-carraovejas", "nombre": "Pago de Carraovejas", "tipo": "vino tinto", "origen": "Ribera del Duero", "texto": "Tempranillo con cuerpo, fruta madura y madera bien integrada." },
+  { "id": "marques-de-riscal-reserva", "nombre": "Marqués de Riscal Reserva", "tipo": "vino tinto", "origen": "Rioja", "texto": "Un reserva de los de siempre, fácil de encontrar y de compartir." },
+  { "id": "pazo-de-senorans", "nombre": "Pazo de Señorans", "tipo": "vino blanco", "origen": "Rías Baixas", "texto": "Albariño fresco y aromático. Perfecto con marisco." },
+  { "id": "jose-pariente-verdejo", "nombre": "José Pariente Verdejo", "tipo": "vino blanco", "origen": "Rueda", "texto": "Verdejo limpio y directo, de aperitivo o de terraza." },
+  { "id": "muga-rosado", "nombre": "Muga Rosado", "tipo": "rosado", "origen": "Rioja", "texto": "Rosado pálido y seco, para el verano o para cualquier día." },
+  { "id": "gramona-iii-lustros", "nombre": "Gramona III Lustros", "tipo": "espumoso", "origen": "Penedès · Corpinnat", "texto": "Espumoso de larga crianza, serio y gastronómico." },
+  { "id": "recaredo-terrers", "nombre": "Recaredo Terrers", "tipo": "espumoso", "origen": "Penedès · Corpinnat", "texto": "Brut nature con años en rima. Para descorchar con calma." },
+  { "id": "lagavulin-16", "nombre": "Lagavulin 16", "tipo": "whisky", "origen": "Islay · Escocia", "texto": "Ahumado e intenso. O te enamora o no lo repites." },
+  { "id": "glenfiddich-12", "nombre": "Glenfiddich 12", "tipo": "whisky", "origen": "Speyside · Escocia", "texto": "Single malt amable y afrutado, buena puerta de entrada." },
+  { "id": "ron-zacapa-23", "nombre": "Ron Zacapa 23", "tipo": "ron", "origen": "Guatemala", "texto": "Ron dulce y redondo, para tomar solo." },
+  { "id": "gin-mare", "nombre": "Gin Mare", "tipo": "ginebra", "origen": "España", "texto": "Ginebra mediterránea con aceituna, romero y albahaca." },
+  { "id": "alhambra-reserva-1925", "nombre": "Alhambra Reserva 1925", "tipo": "cerveza", "origen": "Granada", "texto": "Lager con cuerpo, de botella verde y sin vaso." },
+  { "id": "estrella-galicia-1906", "nombre": "Estrella Galicia 1906", "tipo": "cerveza", "origen": "A Coruña", "texto": "Cerveza tostada y con más intensidad que una lager normal." }
+]
