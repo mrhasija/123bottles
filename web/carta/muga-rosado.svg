@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Ilustración de Muga Rosado">
+<rect width="400" height="500" fill="#F3DCDD"/>
+<ellipse cx="200.0" cy="464" rx="96.0" ry="10" fill="#13201E" opacity=".12"/>
+<path d="M136.0,446 Q136.0,460 150.0,460 L250.0,460 Q264.0,460 264.0,446 L264.0,220 C264.0,187.0 218.0,195.25 218.0,165 L218.0,76 Q218.0,70 212.0,70 L188.0,70 Q182.0,70 182.0,76 L182.0,165 C182.0,195.25 136.0,187.0 136.0,220 Z" fill="#E79AA0"/>
+<rect x="180.0" y="68" width="40" height="36" rx="5" fill="#9E2B3A"/>
+<rect x="147.0" y="260" width="106" height="70" rx="6" fill="#FFF8F4"/>
+<rect x="155.0" y="268" width="90" height="54" rx="3" fill="none" stroke="#6B1E2A" stroke-width="1.5" opacity=".5"/>
+<text x="200.0" y="294" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="19" fill="#6B1E2A" textLength="84" lengthAdjust="spacingAndGlyphs">MUGA ROSADO</text>
+<text x="200.0" y="356" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" letter-spacing="2" fill="#FFF8F4" opacity=".85">ROSADO</text>
+<path d="M152.0,230 L152.0,436" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".18"/>
+</svg>

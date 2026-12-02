@@ -65,6 +65,10 @@ async function cargarCarta() {
 // Ficha de una botella de La Carta, con los botones que se le pasen.
 function fichaRef(ref, ...acciones) {
   return el('article', { class: 'ref', 'data-tipo': ref.tipo },
+    ref.imagen && el('figure', { class: 'ref-img' },
+      el('img', { src: ref.imagen, alt: ref.nombre, loading: 'lazy', width: 400, height: 500 }),
+      ref.credito && el('figcaption', {}, ref.fuente ? el('a', { href: ref.fuente, target: '_blank', rel: 'noopener' }, ref.credito) : ref.credito)
+    ),
     el('p', { class: 'ref-tipo' }, ref.tipo),
     el('h3', {}, ref.nombre),
     ref.origen && el('p', { class: 'ref-origen' }, ref.origen),

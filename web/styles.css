@@ -220,7 +220,7 @@ fieldset.field legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0
 .carta .fila h2{border-bottom:2px solid var(--ink);padding-bottom:8px}
 .refs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,280px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 2px 12px;margin-top:4px}
 .refs:has(.vacia){display:block}
-.ref{scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--glass);border-radius:14px;padding:18px 18px 16px}
+.ref{scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--glass);border-radius:14px;padding:18px 18px 16px}
 .ref[data-tipo="vino tinto"]{border-top-color:var(--wax)}
 .ref[data-tipo="vino blanco"],.ref[data-tipo="cerveza"]{border-top-color:#C9A13B}
 .ref[data-tipo="rosado"]{border-top-color:#D46A78}
@@ -232,3 +232,7 @@ fieldset.field legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0
 .ref-texto{font-size:15px;color:var(--ink-2);flex:1}
 .ref-acc{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px}
 .carta [data-msg]{margin-top:14px}
+.ref-img{position:relative;flex:0 0 auto;margin:-18px -18px 8px;aspect-ratio:4/5;overflow:hidden;background:var(--water)}
+.ref-img img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.ref-img figcaption{position:absolute;right:6px;bottom:6px;max-width:calc(100% - 12px);font-size:11px;line-height:1.3;padding:2px 6px;border-radius:4px;background:rgba(19,32,30,.6);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ref-img figcaption a{color:#fff;text-decoration:none}

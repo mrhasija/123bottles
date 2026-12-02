@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Ilustración de Pazo de Señorans">
+<rect width="400" height="500" fill="#E9E4CF"/>
+<ellipse cx="200.0" cy="464" rx="88.5" ry="10" fill="#13201E" opacity=".12"/>
+<path d="M141.0,446 Q141.0,460 155.0,460 L245.0,460 Q259.0,460 259.0,446 L259.0,210 C259.0,168.0 217.0,178.5 217.0,140 L217.0,51 Q217.0,45 211.0,45 L189.0,45 Q183.0,45 183.0,51 L183.0,140 C183.0,178.5 141.0,168.0 141.0,210 Z" fill="#6F8F4E"/>
+<rect x="181.0" y="43" width="38" height="36" rx="5" fill="#C9A13B"/>
+<rect x="152.0" y="250" width="96" height="100" rx="6" fill="#F7F3E6"/>
+<rect x="160.0" y="258" width="80" height="84" rx="3" fill="none" stroke="#2E3B1F" stroke-width="1.5" opacity=".5"/>
+<text x="200.0" y="284" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="19" fill="#2E3B1F" textLength="74" lengthAdjust="spacingAndGlyphs">PAZO DE</text><text x="200.0" y="314" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="19" fill="#2E3B1F" textLength="74" lengthAdjust="spacingAndGlyphs">SEÑORANS</text>
+<text x="200.0" y="376" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" letter-spacing="2" fill="#F7F3E6" opacity=".85">VINO BLANCO</text>
+<path d="M157.0,220 L157.0,436" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".18"/>
+</svg>
