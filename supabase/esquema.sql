@@ -12,6 +12,19 @@ create table if not exists public.profiles (
   created_at   timestamptz not null default now()
 );
 
+-- Número de socio: fijo, por orden de registro (1, 2, 3…). Nadie puede cambiarlo desde la web.
+create sequence if not exists public.socio_seq;
+alter table public.profiles add column if not exists member_no bigint unique;
+update public.profiles p set member_no = o.n
+  from (select id, (select coalesce(max(member_no), 0) from public.profiles)
+                   + row_number() over (order by created_at) as n
+        from public.profiles where member_no is null) o
+  where p.id = o.id;
+select setval('public.socio_seq', greatest((select coalesce(max(member_no), 0) from public.profiles), 1),
+              (select count(*) > 0 from public.profiles where member_no is not null));
+alter table public.profiles alter column member_no set default nextval('public.socio_seq');
+alter table public.profiles alter column member_no set not null;
+
 alter table public.profiles enable row level security;
 
 drop policy if exists "perfil: ver públicos o el mío" on public.profiles;
@@ -88,7 +101,8 @@ create or replace view public.ranking as
          nullif(p.display_name, '') as display_name,
          count(b.id)::int                     as botellas,
          round(avg(b.score)::numeric, 1)      as nota_media,
-         rank() over (order by count(b.id) desc) as puesto
+         rank() over (order by count(b.id) desc) as puesto,
+         p.member_no
   from public.profiles p
   left join public.bottles b on b.user_id = p.id
   where p.is_public

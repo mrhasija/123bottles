@@ -12,7 +12,7 @@
   if (!/^[a-z0-9_]{3,20}$/.test(username)) return noExiste();
 
   const [{ data: p }, { data: r }, { data: botellas }] = await Promise.all([
-    sb.from('profiles').select('username,display_name,bio,is_public').eq('username', username).maybeSingle(),
+    sb.from('profiles').select('*').eq('username', username).maybeSingle(),
     sb.from('ranking').select('puesto,botellas,nota_media').eq('username', username).maybeSingle(),
     sb.from('diario_publico').select('name,kind,score,drunk_on').eq('username', username).order('drunk_on', { ascending: false }).limit(100)
   ]);
@@ -23,7 +23,7 @@
 
   main.replaceChildren(
     el('section', { class: 'me' },
-      el('p', { class: 'small' }, '@' + p.username),
+      el('p', { class: 'small' }, '@' + p.username + (p.member_no ? ' · Socio nº ' + p.member_no : '')),
       el('h1', {}, nombre),
       p.bio && el('p', { class: 'lead' }, p.bio),
       r && el('p', { class: 'stats' },

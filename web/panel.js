@@ -22,7 +22,7 @@
     if (error) { $('[data-nombre]').textContent = 'No se ha podido cargar tu perfil.'; return; }
     perfil = data;
     const url = location.origin + '/perfil.html?u=' + encodeURIComponent(perfil.username);
-    $('[data-handle]').textContent = '@' + perfil.username;
+    $('[data-handle]').textContent = '@' + perfil.username + (perfil.member_no ? ' · Socio nº ' + perfil.member_no : '');
     $('[data-nombre]').textContent = perfil.display_name || perfil.username;
     $('[data-ver-perfil]').href = url;
     const f = $('#f-perfil');
