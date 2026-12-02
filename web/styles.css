@@ -242,3 +242,6 @@ fieldset.field legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0
 /* logo de texto (pie): cada número con su color, como en el logo de la cabecera */
 .logo .n2{color:#B7791F} .logo .n3{color:var(--glass)}
 .logo.light .n1{color:#E07A88} .logo.light .n2{color:#E8B04B} .logo.light .n3{color:#6FB8A9}
+/* pasos 1, 2, 3 con los colores del logo */
+.steps li:nth-child(2) .step-n{color:#B7791F}
+.steps li:nth-child(3) .step-n{color:var(--glass)}
