@@ -253,3 +253,8 @@ fieldset.field legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0
 .logo-app .la-b{font-weight:800;font-size:calc(var(--s)*.235);color:#F4F7F5;letter-spacing:.01em}
 .logo-app .n1{color:#F7A1A8} .logo-app .n2{color:#EF4B55} .logo-app .n3{color:#C8203A}
 .gate-box .logo-app{--s:110px}
+
+/* socios: @usuario en negrita y espaciado; el nombre al lado, fino y en cursiva */
+.rank .who{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.rank .who .usr{font-weight:600;letter-spacing:.06em}
+.rank .who .real{font-weight:400;font-style:italic;color:var(--muted);font-size:16px}
