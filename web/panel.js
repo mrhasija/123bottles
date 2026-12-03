@@ -245,6 +245,56 @@
     else if (e.key === 'Escape') cerrar();
   });
 
+  // ── Etiquetar socios en «Con quién»: escribe @ y elige; les llega una invitación para puntuarla ──
+  const conQuien = fb.with_whom;
+  const etiquetadosBox = $('[data-etiquetados]');
+  const etiquetados = new Map(); // id → username
+  const cajaU = el('ul', { class: 'sugerencias', id: 'w-sug', role: 'listbox', hidden: true });
+  conQuien.closest('.field').append(cajaU);
+  conQuien.setAttribute('role', 'combobox'); conQuien.setAttribute('aria-autocomplete', 'list');
+  conQuien.setAttribute('aria-controls', 'w-sug'); conQuien.setAttribute('aria-expanded', 'false');
+  let socios = [], activoU = -1, pedidoU = 0, esperaU = null;
+  function pintarEtiquetados() {
+    etiquetadosBox.replaceChildren(...[...etiquetados].map(([id, u]) => el('li', {}, '@' + u,
+      el('button', { type: 'button', class: 'quitar', 'aria-label': 'Quitar a @' + u, onclick: () => { etiquetados.delete(id); pintarEtiquetados(); } }, '✕'))));
+  }
+  function cerrarU() { cajaU.hidden = true; activoU = -1; conQuien.setAttribute('aria-expanded', 'false'); conQuien.removeAttribute('aria-activedescendant'); }
+  function elegirU(i) {
+    const p = socios[i]; if (!p) return;
+    conQuien.value = conQuien.value.replace(/@([a-z0-9_]*)$/i, '@' + p.username + ' ');
+    if (etiquetados.size < 5) etiquetados.set(p.id, p.username);
+    pintarEtiquetados(); cerrarU(); conQuien.focus();
+  }
+  function marcarU(i) {
+    activoU = (i + socios.length) % socios.length;
+    [...cajaU.children].forEach((li, j) => li.setAttribute('aria-selected', String(j === activoU)));
+    conQuien.setAttribute('aria-activedescendant', 'w-sug-' + activoU);
+  }
+  conQuien.addEventListener('input', () => {
+    clearTimeout(esperaU);
+    const m = conQuien.value.match(/@([a-z0-9_]{1,20})$/i);
+    if (!m) return cerrarU();
+    const n = ++pedidoU;
+    esperaU = setTimeout(async () => {
+      const { data } = await sb.from('profiles').select('id,username,display_name').ilike('username', m[1].toLowerCase() + '%').neq('id', uid).limit(6);
+      if (n !== pedidoU) return;
+      socios = data || [];
+      if (!socios.length) return cerrarU();
+      cajaU.replaceChildren(...socios.map((p, i) => el('li', { role: 'option', id: 'w-sug-' + i, 'aria-selected': 'false', onmousedown: e => { e.preventDefault(); elegirU(i); } },
+        el('span', { class: 'sug-ico', 'aria-hidden': 'true' }, '👤'),
+        el('span', { class: 'sug-t' }, el('strong', {}, '@' + p.username), p.display_name ? el('small', {}, p.display_name) : null))));
+      activoU = -1; cajaU.hidden = false; conQuien.setAttribute('aria-expanded', 'true');
+    }, 180);
+  });
+  conQuien.addEventListener('blur', cerrarU);
+  conQuien.addEventListener('keydown', e => {
+    if (cajaU.hidden) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); marcarU(activoU + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); marcarU(activoU - 1); }
+    else if (e.key === 'Enter' && activoU >= 0) { e.preventDefault(); elegirU(activoU); }
+    else if (e.key === 'Escape') cerrarU();
+  });
+
   fb.addEventListener('submit', async e => {
     e.preventDefault();
     const msg = fb.querySelector('.form-msg');
@@ -272,20 +322,31 @@
       fila.photo_path = ruta;
       say(msg, 'Guardando…');
     }
-    let { error } = await sb.from('bottles').insert({ ...fila, ...extra });
+    let { data: nueva, error } = await sb.from('bottles').insert({ ...fila, ...extra }).select('id').single();
     // Si la base de datos todavía no tiene las columnas nuevas, se guarda sin ellas.
-    if (error && (error.code === 'PGRST204' || error.code === '42703')) ({ error } = await sb.from('bottles').insert(fila));
+    if (error && (error.code === 'PGRST204' || error.code === '42703')) ({ data: nueva, error } = await sb.from('bottles').insert(fila).select('id').single());
     if (error) {
       if (fila.photo_path) await sb.storage.from('fotos').remove([fila.photo_path]);
       return say(msg, 'No se ha podido guardar: ' + error.message, 'err');
     }
+    // Avisar a los socios etiquetados en «Con quién»
+    let avisados = [];
+    if (etiquetados.size && nueva) {
+      const filas = [...etiquetados.keys()].map(para => ({ para, bottle_id: nueva.id, name: fila.name, kind: fila.kind, ref_id: extra.ref_id, drunk_on: fila.drunk_on }));
+      const { error: ei } = await sb.from('invitaciones').insert(filas);
+      if (!ei) avisados = [...etiquetados.values()];
+    }
+    etiquetados.clear(); pintarEtiquetados();
+    // Si venía de una invitación, ya está respondida
+    if (fb.dataset.invitacion) { await sb.from('invitaciones').delete().eq('id', fb.dataset.invitacion); delete fb.dataset.invitacion; cargarInvitaciones(); }
     // Si venía de «Mi bar», ya la ha abierto: sale del bar.
     const deLista = fb.dataset.ref;
     if (deLista) { await sb.from('por_descorchar').delete().eq('ref_id', deLista).eq('user_id', uid); delete fb.dataset.ref; }
     fb.reset(); quitarFoto(); $('[data-sabor]').open = false;
     aromasBox.querySelectorAll('input').forEach(i => { i.disabled = false; });
     fb.drunk_on.value = new Date().toISOString().slice(0, 10);
-    say(msg, deLista ? 'Probada y guardada en tu diario.' : 'Guardada en tu diario.', 'ok');
+    say(msg, (deLista ? 'Probada y guardada en tu diario.' : 'Guardada en tu diario.') +
+      (avisados.length ? ' Hemos avisado a ' + avisados.map(u => '@' + u).join(', ') + ' para que la puntúe.' : ''), 'ok');
     await Promise.all([cargarDiario(), cargarStats(), deLista && cargarLista()]);
   });
 
@@ -350,6 +411,36 @@
       ),
       el('button', { type: 'button', class: 'del', 'aria-label': 'Borrar ' + b.name, onclick: () => borrar(b) }, 'Borrar')
     )));
+  }
+
+  // ── Te han etiquetado: botellas que otros socios han bebido contigo ──
+  async function cargarInvitaciones() {
+    const sec = $('[data-inv-sec]'), list = $('[data-invitaciones]');
+    const { data, error } = await sb.from('invitaciones_mias').select('*').order('created_at', { ascending: false });
+    if (error || !data.length) { sec.hidden = true; return; }
+    list.replaceChildren(...data.map(inv => el('li', {},
+      el('span', { class: 'sc', 'aria-hidden': 'true' }, '?'),
+      el('div', { class: 'bd' },
+        el('p', { class: 'quien' }, el('a', { href: '/perfil.html?u=' + encodeURIComponent(inv.de_usuario) }, '@' + inv.de_usuario), ' te ha etiquetado en'),
+        el('h3', {}, inv.name),
+        el('p', { class: 'meta' }, inv.kind + ' · ' + fecha(inv.drunk_on)),
+        el('div', { class: 'ref-acc' },
+          el('button', { type: 'button', class: 'pill wax mini', onclick: () => puntuarInvitacion(inv) }, 'Ponerle nota'),
+          el('button', { type: 'button', class: 'linkish', onclick: async () => { await sb.from('invitaciones').delete().eq('id', inv.id); cargarInvitaciones(); } }, 'Descartar')))
+    )));
+    sec.hidden = false;
+  }
+
+  function puntuarInvitacion(inv) {
+    fb.name.value = inv.name;
+    if (KINDS.includes(inv.kind)) fb.kind.value = inv.kind;
+    fb.drunk_on.value = inv.drunk_on;
+    fb.with_whom.value = '@' + inv.de_usuario;
+    if (inv.ref_id) fb.dataset.ref = inv.ref_id;
+    fb.dataset.invitacion = inv.id;
+    say(fb.querySelector('.form-msg'), 'Ponle tu nota a «' + inv.name + '» y guárdala.');
+    $('#anadir').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    fb.querySelector('input[name=score]').focus({ preventScroll: true });
   }
 
   // ── Tus gustos: resumen de tu diario ──
@@ -448,7 +539,7 @@
     await cargarPerfil();
   });
 
-  await Promise.all([cargarPerfil(), cargarDiario(), cargarLista(), cargarMuro()]);
+  await Promise.all([cargarPerfil(), cargarDiario(), cargarLista(), cargarMuro(), cargarInvitaciones()]);
 
   // Viene de «¡La he probado!» en la ficha de una botella
   const refURL = new URLSearchParams(location.search).get('ref');

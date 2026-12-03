@@ -383,3 +383,18 @@ fieldset.field legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0
 .field .check input{min-height:0;padding:0;border:0}
 .escala{grid-template-columns:90px max-content 90px;justify-content:start}
 .etiquetas.elegir input,.escala .puntos input{min-height:0;padding:0;border:0}
+
+/* Etiquetar socios en «Con quién» */
+#f-botella .field.con-quien{position:relative}
+.etiquetados{margin-top:6px}
+.etiquetados:empty{display:none}
+.etiquetados li{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--water);border-color:var(--ink);font-weight:600}
+.etiquetados .quitar{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0 2px;line-height:1}
+.invitaciones .sc{color:var(--muted)}
+.invitaciones .quien{font-size:14px;color:var(--muted)}
+.invitaciones .quien a{color:var(--ink);font-weight:600}
+
+/* «Cómo funciona» al lado del logo */
+.marca{display:flex;align-items:center;gap:clamp(16px,2.5vw,28px)}
+.marca .como{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid var(--wax);padding-bottom:2px}
+.marca .como:hover{color:var(--wax)}
