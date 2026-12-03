@@ -32,11 +32,14 @@
     const palabra = medidor.querySelector('.med-palabra');
     const vino = medidor.querySelector('.vino');
     const marcas = medidor.querySelector('.med-marcas');
+    const nivel = medidor.querySelector('.nivel');
     const result = document.querySelector('.result');
     const pintar = (v, anunciar) => {
       medidor.classList.add('tocado');
       range.style.setProperty('--p', ((v - 1) / 9 * 100) + '%');
-      vino.style.transform = 'translateY(' + ((1 - v / 10) * 84) + 'px)';
+      vino.style.transform = 'translateY(' + ((1 - v / 10) * 184) + 'px)';
+      nivel.textContent = v;
+      nivel.style.top = ((10 + (1 - v / 10) * 184) / 200 * 100) + '%';
       n.textContent = v;
       palabra.textContent = PALABRAS[v];
       range.setAttribute('aria-valuetext', v + ', ' + PALABRAS[v]);

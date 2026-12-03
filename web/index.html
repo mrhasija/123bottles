@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/icono-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=202612031811">
+<link rel="stylesheet" href="/styles.css?v=202612031816">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -47,12 +47,16 @@
   <div class="picker">
     <p id="picker-label" class="small">Pruébalo: ponle nota a la última botella que abriste.</p>
     <div class="medidor">
-      <svg class="copa" viewBox="0 0 100 160" aria-hidden="true">
-        <defs><clipPath id="copa-clip"><path d="M18 8H82C84 52 76 84 50 92C24 84 16 52 18 8Z"/></clipPath></defs>
-        <g clip-path="url(#copa-clip)"><rect class="vino" x="0" y="8" width="100" height="86"/></g>
-        <path d="M18 8H82C84 52 76 84 50 92C24 84 16 52 18 8Z" class="cristal"/>
-        <path d="M50 92V140M28 146C36 140 64 140 72 146Z" class="cristal"/>
-      </svg>
+      <div class="botella-med">
+        <svg class="copa" viewBox="0 0 80 200" aria-hidden="true">
+          <defs><clipPath id="copa-clip"><path d="M30 10H50V58C50 72 66 78 66 96V186C66 191 62 194 57 194H23C18 194 14 191 14 186V96C14 78 30 72 30 58Z"/></clipPath></defs>
+          <g clip-path="url(#copa-clip)"><rect class="vino" x="0" y="6" width="80" height="190"/></g>
+          <path d="M30 10H50V58C50 72 66 78 66 96V186C66 191 62 194 57 194H23C18 194 14 191 14 186V96C14 78 30 72 30 58Z" class="cristal"/>
+          <path d="M28 4H52V14H28Z" class="cristal tapon"/>
+          <path d="M14 122H66M14 162H66" class="cristal etiqueta"/>
+        </svg>
+        <span class="nivel" aria-hidden="true"></span>
+      </div>
       <div class="med-cuerpo">
         <p class="med-lectura"><span class="med-n">?</span> <span class="med-palabra">Arrastra para puntuar</span></p>
         <input type="range" class="med-range" min="1" max="10" step="1" value="5" aria-labelledby="picker-label">
