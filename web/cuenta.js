@@ -31,6 +31,11 @@ function say(box, text, kind) {
   box.className = 'form-msg' + (kind ? ' ' + kind : '');
 }
 
+// «Socio nº 1 (fundador)»: el número 1 es el fundador de 123bottles.
+function socioTxt(n) {
+  return n ? 'Socio nº ' + n + (n === 1 ? ' (fundador)' : '') : '';
+}
+
 function fecha(iso) {
   return new Date(iso + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
 }

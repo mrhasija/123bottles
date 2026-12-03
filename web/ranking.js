@@ -10,7 +10,7 @@
   const fila = p => el('li', {},
     el('span', { class: 'pos' }, p.member_no ? 'nº ' + p.member_no : ''),
     el('a', { class: 'who', href: '/perfil.html?u=' + encodeURIComponent(p.username) },
-      el('strong', { class: 'usr' }, '@' + p.username), p.display_name && el('span', { class: 'real' }, p.display_name)));
+      el('strong', { class: 'usr' }, '@' + p.username), p.display_name && el('span', { class: 'real' }, p.display_name), p.member_no === 1 && el('span', { class: 'fund' }, '(fundador)')));
   fs.addEventListener('submit', async e => {
     e.preventDefault();
     const q = fs.q.value.trim().toLowerCase().replace(/^(?:@|#|n[º°]\s*)/, '');
@@ -42,7 +42,7 @@
   list.replaceChildren(...data.map(r => el('li', {},
     el('span', { class: 'pos' }, '#' + r.puesto),
     el('a', { class: 'who', href: '/perfil.html?u=' + encodeURIComponent(r.username) },
-      el('strong', { class: 'usr' }, '@' + r.username), r.display_name && el('span', { class: 'real' }, r.display_name)),
+      el('strong', { class: 'usr' }, '@' + r.username), r.display_name && el('span', { class: 'real' }, r.display_name), r.member_no === 1 && el('span', { class: 'fund' }, '(fundador)')),
     el('span', { class: 'num-b' }, r.botellas + (r.botellas === 1 ? ' botella' : ' botellas')),
     el('span', { class: 'avg' }, r.nota_media != null ? 'media ' + r.nota_media : '—')
   )));

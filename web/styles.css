@@ -257,6 +257,7 @@ fieldset.field legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0
 /* socios: @usuario en negrita y espaciado; el nombre al lado, fino y en cursiva */
 .rank .who{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px}
 .rank .who .usr{font-weight:600;letter-spacing:.06em}
+.rank .who .fund{font-size:14px;font-weight:600;color:var(--wax);letter-spacing:.04em}
 .rank .who .real{font-weight:400;font-style:italic;color:var(--muted);font-size:16px}
 /* buscador al escribir el nombre de la botella */
 #f-botella .field.wide:has(.sugerencias){position:relative}

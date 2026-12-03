@@ -26,7 +26,7 @@
 
   main.replaceChildren(
     el('section', { class: 'me' },
-      el('p', { class: 'small' }, '@' + p.username + (p.member_no ? ' · Socio nº ' + p.member_no : '')),
+      el('p', { class: 'small' }, '@' + p.username + (p.member_no ? ' · ' + socioTxt(p.member_no) : '')),
       el('h1', {}, nombre),
       p.bio && el('p', { class: 'lead' }, p.bio),
       r && el('p', { class: 'stats' },
