@@ -8,5 +8,6 @@
 ## Cómo trabajar (lo pide el dueño)
 - Cada cambio que pida va **directo a la web en vivo**: haz el cambio, `git pull`, commit y `git push` a `main` sin pedir confirmación ni enseñar vistas previas.
 - Después del push, comprueba que 123bottles.com ya muestra el cambio.
+- Si cambias `web/styles.css`, cambia también el número `?v=` de `styles.css` en todas las páginas `web/*.html` (si no, los navegadores siguen usando los estilos viejos hasta 10 minutos).
 - Trabaja desde varios dispositivos: haz siempre `git pull` antes de editar y nunca dejes cambios sin subir.
 - Explica las cosas en lenguaje sencillo y en español; no es programador.
