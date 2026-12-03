@@ -23,22 +23,38 @@
     });
   }
 
-  // Selector de número
-  const nums = document.querySelector('.nums');
-  const result = document.querySelector('.result');
-  for (let v = 1; v <= 10; v++) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'num';
-    b.textContent = v;
-    b.setAttribute('aria-pressed', 'false');
-    b.addEventListener('click', () => {
-      nums.querySelectorAll('.num').forEach((x) => x.setAttribute('aria-pressed', 'false'));
-      b.setAttribute('aria-pressed', 'true');
-      result.classList.remove('on'); void result.offsetWidth; result.classList.add('on');
-      result.innerHTML = 'Le has puesto un <strong>' + v + '</strong>. Esa es la nota que cuenta. Cuando abramos, podrás ver después qué le han puesto los demás.';
-    });
-    nums.appendChild(b);
+  // Medidor de nota: una copa que se llena del 1 al 10
+  const PALABRAS = ['', 'Ni regalada', 'Mala', 'Floja', 'Regular', 'Aprobada', 'Correcta', 'Buena', 'Muy buena', 'Excelente', 'Inolvidable'];
+  const medidor = document.querySelector('.medidor');
+  if (medidor) {
+    const range = medidor.querySelector('.med-range');
+    const n = medidor.querySelector('.med-n');
+    const palabra = medidor.querySelector('.med-palabra');
+    const vino = medidor.querySelector('.vino');
+    const marcas = medidor.querySelector('.med-marcas');
+    const result = document.querySelector('.result');
+    const pintar = (v, anunciar) => {
+      medidor.classList.add('tocado');
+      range.style.setProperty('--p', ((v - 1) / 9 * 100) + '%');
+      vino.style.transform = 'translateY(' + ((1 - v / 10) * 84) + 'px)';
+      n.textContent = v;
+      palabra.textContent = PALABRAS[v];
+      range.setAttribute('aria-valuetext', v + ', ' + PALABRAS[v]);
+      marcas.querySelectorAll('button').forEach((x, i) => x.classList.toggle('on', i + 1 === v));
+      if (anunciar) {
+        result.classList.remove('on'); void result.offsetWidth; result.classList.add('on');
+        result.replaceChildren('Le has puesto un ', Object.assign(document.createElement('strong'), { textContent: v }),
+          '. Esa es la nota que cuenta. Cuando abramos, podrás ver después qué le han puesto los demás.');
+      }
+    };
+    for (let v = 1; v <= 10; v++) {
+      const m = document.createElement('button');
+      m.type = 'button'; m.tabIndex = -1; m.textContent = v;
+      m.addEventListener('click', () => { range.value = v; pintar(v, true); });
+      marcas.appendChild(m);
+    }
+    range.addEventListener('input', () => pintar(+range.value, false));
+    range.addEventListener('change', () => pintar(+range.value, true));
   }
 
   // Registro
