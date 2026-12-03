@@ -73,11 +73,43 @@ async function cargarCarta() {
 }
 
 // ── Comunidad ──
-// Aromas que se pueden marcar al puntuar (la base de datos solo acepta estos).
-const AROMAS = ['fruta roja', 'fruta negra', 'fruta blanca', 'cítricos', 'fruta tropical', 'frutos secos', 'flores', 'hierbas', 'especias',
-  'madera', 'vainilla', 'tostado', 'café', 'chocolate', 'caramelo', 'miel', 'ahumado', 'turba', 'mineral', 'pan', 'lúpulo', 'malta'];
-// Las tres barras del perfil de sabor: [campo, extremo bajo, extremo alto].
-const SABOR = [['cuerpo', 'Ligero', 'Con cuerpo'], ['dulzor', 'Seco', 'Dulce'], ['acidez', 'Suave', 'Ácido']];
+// Perfil de sabor y aromas según el tipo de bebida. Las tres barras se guardan siempre en las mismas
+// columnas (cuerpo, dulzor, acidez); lo que cambia es cómo se llaman en cada bebida.
+// Los aromas se guardan como texto: la base de datos acepta cualquier palabra en minúsculas.
+const SABORES = {
+  vino: [['cuerpo', 'Ligero', 'Con cuerpo'], ['dulzor', 'Seco', 'Dulce'], ['acidez', 'Suave', 'Ácido']],
+  cerveza: [['cuerpo', 'Ligera', 'Con cuerpo'], ['dulzor', 'Seca', 'Maltosa'], ['acidez', 'Poco amarga', 'Amarga']],
+  destilado: [['cuerpo', 'Ligero', 'Untuoso'], ['dulzor', 'Seco', 'Dulce'], ['acidez', 'Suave', 'Intenso']]
+};
+const AROMAS_POR = {
+  vino: ['fruta roja', 'fruta negra', 'fruta blanca', 'cítricos', 'fruta tropical', 'frutos secos', 'flores', 'hierbas', 'especias',
+    'madera', 'vainilla', 'tostado', 'café', 'chocolate', 'caramelo', 'miel', 'ahumado', 'mineral', 'pan', 'mantequilla', 'cuero', 'regaliz'],
+  cerveza: ['lúpulo', 'malta', 'cereal', 'pan', 'caramelo', 'tostado', 'café', 'chocolate', 'cítricos', 'fruta tropical', 'fruta roja',
+    'plátano', 'clavo', 'especias', 'hierbas', 'resina', 'flores', 'levadura', 'miel', 'ahumado'],
+  whisky: ['turba', 'ahumado', 'salino', 'yodo', 'cereal', 'malta', 'vainilla', 'madera', 'caramelo', 'miel', 'frutos secos', 'pasas',
+    'fruta blanca', 'cítricos', 'fruta tropical', 'especias', 'chocolate', 'café', 'flores', 'jerez'],
+  ron: ['caramelo', 'melaza', 'vainilla', 'madera', 'miel', 'plátano', 'coco', 'fruta tropical', 'pasas', 'frutos secos', 'cítricos',
+    'especias', 'canela', 'chocolate', 'café', 'tabaco', 'tostado'],
+  ginebra: ['enebro', 'cítricos', 'hierbas', 'flores', 'especias', 'pimienta', 'cardamomo', 'cilantro', 'regaliz', 'pepino', 'romero',
+    'albahaca', 'aceituna', 'salino', 'fruta roja']
+};
+function familiaBebida(tipo) {
+  const t = sinAcentos(tipo);
+  if (t === 'cerveza') return 'cerveza';
+  if (t === 'whisky' || t === 'ron' || t === 'ginebra') return t;
+  if (t === 'otro') return 'otro';
+  return 'vino';
+}
+function saborPara(tipo) {
+  const f = familiaBebida(tipo);
+  return f === 'vino' || f === 'otro' ? SABORES.vino : f === 'cerveza' ? SABORES.cerveza : SABORES.destilado;
+}
+function aromasPara(tipo) {
+  const f = familiaBebida(tipo);
+  return f === 'otro' ? [...new Set(Object.values(AROMAS_POR).flat())] : AROMAS_POR[f];
+}
+const SABOR = SABORES.vino;
+const AROMAS = AROMAS_POR.vino;
 
 const sinAcentos = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 const numES = n => String(n).replace('.', ',');

@@ -72,21 +72,32 @@
 
   // ── Perfil de sabor (opcional): tres escalas del 1 al 5 y aromas ──
   const saborBox = $('[data-sabor-barras]');
-  SABOR.forEach(([campo, bajo, alto]) => {
-    saborBox.append(el('fieldset', { class: 'escala' },
+  const aromasBox = $('[data-aromas]');
+  // Las barras y los aromas cambian según el tipo (vino, cerveza, whisky, ron, ginebra); se conserva lo ya marcado.
+  function pintarSabor() {
+    const tipo = fb.kind.value;
+    const antes = Object.fromEntries(['cuerpo', 'dulzor', 'acidez'].map(c => [c, fb.querySelector('input[name=' + c + ']:checked')?.value]));
+    saborBox.replaceChildren(...saborPara(tipo).map(([campo, bajo, alto]) => el('fieldset', { class: 'escala' },
       el('legend', {}, bajo + ' ↔ ' + alto),
       el('span', { class: 'ext', 'aria-hidden': 'true' }, bajo),
       el('div', { class: 'puntos' }, [1, 2, 3, 4, 5].map(v => el('label', {},
-        el('input', { type: 'radio', name: campo, value: v, 'aria-label': v === 1 ? bajo : v === 5 ? alto : v + ' de 5' }),
+        el('input', { type: 'radio', name: campo, value: v, checked: String(v) === antes[campo], 'aria-label': v === 1 ? bajo : v === 5 ? alto : v + ' de 5' }),
         el('span', { 'aria-hidden': 'true' })))),
-      el('span', { class: 'ext', 'aria-hidden': 'true' }, alto)));
-  });
-  const aromasBox = $('[data-aromas]');
-  AROMAS.forEach(a => aromasBox.append(el('label', {}, el('input', { type: 'checkbox', name: 'aroma', value: a }), el('span', {}, a))));
-  aromasBox.addEventListener('change', () => {
-    const marcados = aromasBox.querySelectorAll('input:checked').length;
-    aromasBox.querySelectorAll('input:not(:checked)').forEach(i => { i.disabled = marcados >= 8; });
-  });
+      el('span', { class: 'ext', 'aria-hidden': 'true' }, alto))));
+    const marcados = new Set([...aromasBox.querySelectorAll('input:checked')].map(i => i.value));
+    const lista = aromasPara(tipo);
+    const extra = [...marcados].filter(a => !lista.includes(a));
+    aromasBox.replaceChildren(...[...lista, ...extra].map(a => el('label', {},
+      el('input', { type: 'checkbox', name: 'aroma', value: a, checked: marcados.has(a) }), el('span', {}, a))));
+    limitarAromas();
+  }
+  function limitarAromas() {
+    const n = aromasBox.querySelectorAll('input:checked').length;
+    aromasBox.querySelectorAll('input:not(:checked)').forEach(i => { i.disabled = n >= 8; });
+  }
+  aromasBox.addEventListener('change', limitarAromas);
+  fb.kind.addEventListener('change', pintarSabor);
+  pintarSabor();
 
   // ── Foto de la botella (arriba del formulario): se reduce en el móvil antes de subirla ──
   let fotoBlob = null;
@@ -160,7 +171,7 @@
       const libre = !nombre.value.trim() || nombre.value === nombrePuestoPorIA;
       if (libre) {
         nombre.value = data.nombre; nombrePuestoPorIA = data.nombre;
-        if (KINDS.includes(data.tipo)) fb.kind.value = data.tipo;
+        if (KINDS.includes(data.tipo)) { fb.kind.value = data.tipo; pintarSabor(); }
       }
       fotoEstado.className = 'foto-estado ok';
       fotoEstado.textContent = (data.seguro ? '✓ Parece «' : '¿Es «') + data.nombre + (data.seguro ? '». ' : '»? ') +
@@ -222,7 +233,7 @@
     const o = opciones[i];
     if (!o) return;
     nombre.value = o.nombre;
-    if (KINDS.includes(o.tipo)) fb.kind.value = o.tipo;
+    if (KINDS.includes(o.tipo)) { fb.kind.value = o.tipo; pintarSabor(); }
     cerrar();
     fb.drunk_on.focus();
   }
@@ -346,8 +357,7 @@
     // Si venía de «Mi bar», ya la ha abierto: sale del bar.
     const deLista = fb.dataset.ref;
     if (deLista) { await sb.from('por_descorchar').delete().eq('ref_id', deLista).eq('user_id', uid); delete fb.dataset.ref; }
-    fb.reset(); quitarFoto(); $('[data-sabor]').open = false;
-    aromasBox.querySelectorAll('input').forEach(i => { i.disabled = false; });
+    fb.reset(); quitarFoto(); $('[data-sabor]').open = false; pintarSabor();
     fb.drunk_on.value = new Date().toISOString().slice(0, 10);
     say(msg, (deLista ? 'Probada y guardada en tu diario.' : 'Guardada en tu diario.') +
       (avisados.length ? ' Hemos avisado a ' + avisados.map(u => '@' + u).join(', ') + ' para que la puntúe.' : ''), 'ok');
@@ -374,7 +384,7 @@
 
   function probada(r) {
     fb.name.value = r.nombre;
-    if (KINDS.includes(r.tipo)) fb.kind.value = r.tipo;
+    if (KINDS.includes(r.tipo)) { fb.kind.value = r.tipo; pintarSabor(); }
     fb.dataset.ref = r.id;
     say(fb.querySelector('.form-msg'), 'Ponle tu nota a «' + r.nombre + '» y guárdala.');
     $('#anadir').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -446,7 +456,7 @@
 
   function puntuarInvitacion(inv) {
     fb.name.value = inv.name;
-    if (KINDS.includes(inv.kind)) fb.kind.value = inv.kind;
+    if (KINDS.includes(inv.kind)) { fb.kind.value = inv.kind; pintarSabor(); }
     fb.drunk_on.value = inv.drunk_on;
     fb.with_whom.value = '@' + inv.de_usuario;
     fb.place.value = inv.place || '';

@@ -38,7 +38,7 @@
       el('span', { class: 'linea', 'aria-hidden': 'true' }, el('span', { class: 'punto', style: 'left:' + ((v - 1) / 4 * 100) + '%' })),
       el('span', { 'aria-hidden': 'true' }, alto));
   };
-  const barras = SABOR.map(barra).filter(Boolean);
+  const barras = saborPara(ref.tipo).map(barra).filter(Boolean);
 
   const parecidas = lista.filter(r => r.tipo === ref.tipo && r.id !== id);
   parecidas.forEach(r => { r.nota = notas.get(r.id) || null; });
@@ -70,7 +70,7 @@
         el('h2', {}, 'Perfil de sabor'),
         barras.length
           ? [el('p', { class: 'small' }, 'Según los socios que la han probado.'), ...barras]
-          : el('p', { class: 'small' }, 'Aún no hay datos. Cuando la puntúes, marca si es ligera o con cuerpo, seca o dulce y suave o ácida.'),
+          : el('p', { class: 'small' }, 'Aún no hay datos. Cuando la puntúes, marca el perfil de sabor: ' + saborPara(ref.tipo).map(([, b, a]) => b.toLowerCase() + ' o ' + a.toLowerCase()).join(', ') + '.'),
         aromas.length ? el('div', {},
           el('h3', {}, 'Aromas que más se citan'),
           el('ul', { class: 'etiquetas' }, aromas.map(a => el('li', {}, a.aroma, el('small', {}, ' ×' + a.veces))))) : null
