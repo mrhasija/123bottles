@@ -66,7 +66,11 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(64px,11vw,168px);l
 .botella-med{--bw:clamp(64px,8vw,96px);position:relative;flex:none;padding-right:40px}
 .copa{display:block;width:var(--bw);height:auto;overflow:visible}
 .copa .tapon{fill:var(--cork)}
-.copa .etiqueta{stroke:var(--line-2);stroke-width:2}
+.etiqueta-logo rect{fill:var(--ink);stroke:var(--paper);stroke-width:1.5}
+.etiqueta-logo text{font-family:var(--display);text-anchor:middle;letter-spacing:-.02em}
+.etiqueta-logo .e-n{font-weight:900;font-size:23px}
+.etiqueta-logo .e-b{font-weight:800;font-size:11.5px;fill:#F4F7F5;letter-spacing:.01em}
+.etiqueta-logo .n1{fill:#F7A1A8} .etiqueta-logo .n2{fill:#EF4B55} .etiqueta-logo .n3{fill:#C8203A}
 .nivel{position:absolute;left:calc(var(--bw) * .83 + 22px);top:100%;transform:translateY(-50%);font-family:var(--display);font-weight:900;font-size:28px;line-height:1;color:var(--wax);opacity:0;transition:top 260ms var(--ease-out),opacity 200ms ease}
 .nivel::before{content:"";position:absolute;right:calc(100% + 4px);top:50%;width:16px;border-top:2px solid var(--wax)}
 .medidor.tocado .nivel{opacity:1}
