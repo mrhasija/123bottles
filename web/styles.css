@@ -255,6 +255,15 @@ fieldset.field legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0
 .gate-box .logo-app{--s:110px}
 
 /* socios: @usuario en negrita y espaciado; el nombre al lado, fino y en cursiva */
-.rank .who{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.rank .who{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px}
 .rank .who .usr{font-weight:600;letter-spacing:.06em}
 .rank .who .real{font-weight:400;font-style:italic;color:var(--muted);font-size:16px}
+/* buscador al escribir el nombre de la botella */
+#f-botella .field.wide:has(.sugerencias){position:relative}
+.sugerencias{position:absolute;left:0;right:0;top:100%;z-index:10;margin:4px 0 0;padding:6px;list-style:none;background:#fff;border:2px solid var(--ink);border-radius:12px;box-shadow:0 10px 30px rgba(19,32,30,.18);max-height:340px;overflow-y:auto}
+.sugerencias li{display:flex;gap:12px;align-items:center;padding:8px 10px;border-radius:8px;cursor:pointer}
+.sugerencias li:hover,.sugerencias li[aria-selected="true"]{background:var(--water)}
+.sugerencias img{width:32px;height:40px;object-fit:cover;border-radius:4px;flex:0 0 auto;background:var(--paper)}
+.sugerencias .sug-ico{width:32px;text-align:center;flex:0 0 auto}
+.sugerencias .sug-t{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.sugerencias small{font-size:13px;color:var(--muted)}

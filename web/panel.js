@@ -70,6 +70,79 @@
     scores.append(el('label', {}, el('input', { type: 'radio', name: 'score', value: i, required: i === 1 }), el('span', {}, String(i))));
   }
 
+  // ── Buscador en el nombre: sugiere las botellas de La Carta (la web) ──
+  const nombre = fb.name;
+  const caja = el('ul', { class: 'sugerencias', id: 'b-sug', role: 'listbox', hidden: true });
+  nombre.closest('.field').append(caja);
+  nombre.setAttribute('role', 'combobox');
+  nombre.setAttribute('aria-autocomplete', 'list');
+  nombre.setAttribute('aria-controls', 'b-sug');
+  nombre.setAttribute('aria-expanded', 'false');
+  nombre.setAttribute('autocomplete', 'off');
+  const sinAcentos = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  let cartaLista = null, opciones = [], activa = -1;
+
+  function candidatas(q) {
+    const t = sinAcentos(q.trim());
+    if (t.length < 2) return [];
+    const vistas = new Set(), out = [];
+    const anadir = (nombreB, tipo, origen, imagen) => {
+      const k = sinAcentos(nombreB);
+      if (vistas.has(k) || !k.includes(t)) return;
+      vistas.add(k); out.push({ nombre: nombreB, tipo, origen, imagen, empieza: k.startsWith(t) || k.includes(' ' + t) });
+    };
+    (cartaLista || []).forEach(r => anadir(r.nombre, r.tipo, r.origen || 'La Carta', r.imagen));
+    return out.sort((a, b) => b.empieza - a.empieza).slice(0, 8);
+  }
+
+  function pintar() {
+    opciones = candidatas(nombre.value);
+    activa = -1;
+    if (!opciones.length) return cerrar();
+    caja.replaceChildren(...opciones.map((o, i) => el('li', {
+        role: 'option', id: 'b-sug-' + i, 'aria-selected': 'false',
+        onmousedown: e => { e.preventDefault(); elegir(i); }
+      },
+      o.imagen ? el('img', { src: o.imagen, alt: '', width: 32, height: 40, loading: 'lazy' }) : el('span', { class: 'sug-ico', 'aria-hidden': 'true' }, '🍾'),
+      el('span', { class: 'sug-t' }, el('strong', {}, o.nombre), el('small', {}, o.tipo + ' · ' + o.origen))
+    )));
+    caja.hidden = false;
+    nombre.setAttribute('aria-expanded', 'true');
+  }
+
+  function cerrar() {
+    caja.hidden = true; activa = -1;
+    nombre.setAttribute('aria-expanded', 'false');
+    nombre.removeAttribute('aria-activedescendant');
+  }
+
+  function elegir(i) {
+    const o = opciones[i];
+    if (!o) return;
+    nombre.value = o.nombre;
+    if (KINDS.includes(o.tipo)) fb.kind.value = o.tipo;
+    cerrar();
+    fb.drunk_on.focus();
+  }
+
+  function marcar(i) {
+    activa = (i + opciones.length) % opciones.length;
+    [...caja.children].forEach((li, j) => li.setAttribute('aria-selected', String(j === activa)));
+    nombre.setAttribute('aria-activedescendant', 'b-sug-' + activa);
+    caja.children[activa].scrollIntoView({ block: 'nearest' });
+  }
+
+  nombre.addEventListener('focus', async () => { if (!cartaLista) cartaLista = (await cargarCarta())[0]; });
+  nombre.addEventListener('input', async () => { if (!cartaLista) cartaLista = (await cargarCarta())[0]; pintar(); });
+  nombre.addEventListener('blur', cerrar);
+  nombre.addEventListener('keydown', e => {
+    if (caja.hidden) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); marcar(activa + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); marcar(activa - 1); }
+    else if (e.key === 'Enter' && activa >= 0) { e.preventDefault(); elegir(activa); }
+    else if (e.key === 'Escape') cerrar();
+  });
+
   fb.addEventListener('submit', async e => {
     e.preventDefault();
     const msg = fb.querySelector('.form-msg');
