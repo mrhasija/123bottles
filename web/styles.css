@@ -245,3 +245,10 @@ fieldset.field legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0
 /* pasos 1, 2, 3 con los colores del logo */
 .steps li:nth-child(2) .step-n{color:#B7791F}
 .steps li:nth-child(3) .step-n{color:var(--glass)}
+
+/* logo tipo icono de app: 123 arriba, bottles debajo */
+.logo-app{--s:clamp(60px,6.4vw,84px);width:var(--s);height:var(--s);border-radius:22%;background:var(--ink);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:.04em;text-decoration:none;font-family:var(--display);line-height:.82;flex:0 0 auto;box-shadow:0 1px 2px rgba(19,32,30,.25)}
+.logo-app .la-n{font-weight:900;font-size:calc(var(--s)*.5);letter-spacing:-.02em}
+.logo-app .la-b{font-weight:800;font-size:calc(var(--s)*.235);color:#F4F7F5;letter-spacing:.01em}
+.logo-app .n1{color:#E07A88} .logo-app .n2{color:#E8B04B} .logo-app .n3{color:#6FB8A9}
+.gate-box .logo-app{--s:72px}

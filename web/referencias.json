@@ -138,9 +138,17 @@
   "id": "glenfiddich-12",
   "nombre": "Glenfiddich 12",
   "tipo": "whisky",
-  "origen": "Speyside · Escocia",
+  "origen": "Speyside · Dufftown (Escocia)",
   "texto": "Single malt amable y afrutado, buena puerta de entrada.",
-  "imagen": "/carta/glenfiddich-12.svg"
+  "imagen": "/carta/glenfiddich-12.jpg",
+  "foto": true,
+  "datos": [
+   "Single malt scotch whisky",
+   "12 años"
+  ],
+  "ficha": "https://www.glenfiddich.com/en-gb/all-products/flagship-collection/12-year-old/",
+  "fichaTexto": "Web oficial",
+  "credito": "Imagen: Glenfiddich"
  },
  {
   "id": "ron-zacapa-23",
