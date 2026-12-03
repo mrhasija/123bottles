@@ -43,7 +43,7 @@
   const parecidas = lista.filter(r => r.tipo === ref.tipo && r.id !== id);
   parecidas.forEach(r => { r.nota = notas.get(r.id) || null; });
 
-  main.replaceChildren(
+  poner(main,
     el('p', { class: 'small migas' }, el('a', { href: '/carta.html' }, '← La Biblioteca')),
     el('section', { class: 'ficha' },
       ref.imagen && el('figure', { class: 'ficha-img' },

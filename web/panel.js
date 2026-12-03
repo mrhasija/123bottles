@@ -366,7 +366,7 @@
     const aromasTop = [...cuenta].sort((a, b) => b[1] - a[1]).slice(0, 6);
     const mejor = [...diario].sort((a, b) => b.score - a.score)[0];
     const r1 = n => numES(Math.round(n * 10) / 10);
-    box.replaceChildren(
+    poner(box,
       el('div', { class: 'gusto' }, el('small', {}, 'Lo que más bebes'), el('strong', {}, tipos[0].t), el('span', {}, tipos[0].n + (tipos[0].n === 1 ? ' botella' : ' botellas'))),
       el('div', { class: 'gusto' }, el('small', {}, 'Lo que mejor puntúas'), el('strong', {}, favorito.t), el('span', {}, 'media ' + r1(favorito.m))),
       el('div', { class: 'gusto' }, el('small', {}, 'Tu número 1'), el('strong', {}, mejor.name), el('span', {}, 'un ' + mejor.score)),

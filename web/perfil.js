@@ -62,7 +62,7 @@
   const nombre = p.display_name || p.username;
   document.title = nombre + ' — 123bottles';
 
-  main.replaceChildren(
+  poner(main,
     el('section', { class: 'me' },
       el('p', { class: 'small' }, '@' + p.username + (p.member_no ? ' · ' + socioTxt(p.member_no) : '')),
       el('h1', {}, nombre),

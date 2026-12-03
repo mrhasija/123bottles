@@ -15,7 +15,7 @@
   const ancla = t => 'tipo-' + sinAcentos(t).replace(/\s+/g, '-');
   // Top de los socios: las mejor puntuadas por la comunidad.
   const top = carta.filter(r => r.nota && r.nota.votos).sort((a, b) => b.nota.media - a.nota.media || b.nota.votos - a.nota.votos).slice(0, 10);
-  box.replaceChildren(
+  box.replaceChildren(...[
     el('nav', { class: 'chips', 'aria-label': 'Tipos de bebida' },
       top.length ? el('a', { href: '#top' }, '★ Top socios') : null,
       tipos.map(t => el('a', { href: '#' + ancla(t) }, nombreTipo(t)))),
@@ -32,6 +32,6 @@
       el('h2', {}, nombreTipo(t)),
       el('div', { class: 'refs' }, carta.filter(r => r.tipo === t).map(r => fichaRef(r, boton(r))))
     ))
-  );
+  ].filter(Boolean));
   if (!bar.sesion) say(msg, 'Entra en tu cuenta para añadir botellas a tu bar.');
 })();

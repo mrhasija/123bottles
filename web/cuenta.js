@@ -26,6 +26,11 @@ function el(tag, attrs, ...children) {
   return n;
 }
 
+// Cambia el contenido de una caja saltándose los huecos vacíos (null/false), para que no salga escrito «null».
+function poner(box, ...hijos) {
+  box.replaceChildren(...hijos.flat().filter(x => x != null && x !== false));
+}
+
 function say(box, text, kind) {
   box.textContent = text || '';
   box.className = 'form-msg' + (kind ? ' ' + kind : '');
