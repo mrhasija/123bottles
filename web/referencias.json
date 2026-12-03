@@ -1,421 +1,258 @@
 [
- {
-  "id": "vina-tondonia-reserva",
-  "nombre": "Viña Tondonia Reserva",
-  "tipo": "vino tinto",
-  "origen": "Rioja · López de Heredia",
-  "texto": "Rioja clásico de largas crianzas. De los que hay que probar al menos una vez.",
-  "imagen": "/carta/vina-tondonia-reserva.jpg",
-  "foto": true,
-  "maridaje": [
-   "Cordero asado",
-   "Setas y caza",
-   "Quesos curados"
-  ],
-  "expertos": [
-   {
-    "fuente": "Robert Parker",
-    "nota": 95,
-    "anada": "2012",
-    "url": "https://www.bbr.com/products-20121152566-2012-vina-tondonia-tinto-reserva-bodegas-r-lopez-de-heredia-rioja-spain"
-   },
-   {
-    "fuente": "Guía Peñín",
-    "nota": 94,
-    "anada": "2012",
-    "url": "https://guiapenin.wine/guide/wine/vina_tondonia_2012_t_r/en"
-   },
-   {
-    "fuente": "James Suckling",
-    "nota": 96,
-    "anada": "2012",
-    "url": "https://www.jamessuckling.com/tasting-notes/270193/lopez-de-heredia-rioja-vina-tondonia-reserva-2012"
-   }
-  ]
- },
- {
-  "id": "pago-de-carraovejas",
-  "nombre": "Pago de Carraovejas",
-  "tipo": "vino tinto",
-  "origen": "Ribera del Duero · Valle de Carraovejas",
-  "texto": "Fresco y equilibrado, con cuerpo y ágil. Fruta con matices florales sutiles, elegancia y estructura.",
-  "imagen": "/carta/pago-de-carraovejas.jpg",
-  "datos": [
-   "Añada 2022",
-   "93% tempranillo · 4% cabernet sauvignon · 3% merlot",
-   "12 meses en barrica de roble francés y americano"
-  ],
-  "ficha": "https://www.pagodecarraovejas.com/wp-content/uploads/2024/10/Pago-de-Carraovejas-2022-ES-ENG.pdf",
-  "foto": true,
-  "credito": "Imagen: Pago de Carraovejas",
-  "maridaje": [
-   "Lechazo asado",
-   "Carnes rojas a la brasa",
-   "Embutidos ibéricos"
-  ],
-  "expertos": [
-   {
-    "fuente": "Robert Parker",
-    "nota": 92,
-    "anada": "2022",
-    "url": "https://www.gourmethunters.com/es/Pago+de+Carraovejas+2022"
-   },
-   {
-    "fuente": "Guía Peñín",
-    "nota": 92,
-    "anada": "2022",
-    "url": "https://guiapenin.wine/guide/wine/pago_de_carraovejas_2022_t/en"
-   },
-   {
-    "fuente": "James Suckling",
-    "nota": 93,
-    "anada": "2022",
-    "url": "https://www.jamessuckling.com/tasting-notes/271881/pago-de-carraovejas-ribera-del-duero-2022"
-   }
-  ]
- },
- {
-  "id": "marques-de-riscal-reserva",
-  "nombre": "Marqués de Riscal Reserva",
-  "tipo": "vino tinto",
-  "origen": "Rioja Alavesa · D.O.Ca. Rioja",
-  "texto": "Color cereza intenso; regaliz, canela y pimienta negra. Fresco, de taninos pulidos y final largo con recuerdos balsámicos.",
-  "imagen": "/carta/marques-de-riscal-reserva.jpg",
-  "datos": [
-   "Añada 2020",
-   "Tempranillo y graciano",
-   "22 meses en barrica de roble americano",
-   "14,5% vol. · servir a 16–18 ºC"
-  ],
-  "ficha": "https://marquesderiscal.com/public/Attachment/2025/3/marqusderiscalreserva2020esp.pdf",
-  "credito": "Imagen: Marqués de Riscal",
-  "foto": true,
-  "maridaje": [
-   "Chuletillas al sarmiento",
-   "Guisos de carne",
-   "Queso manchego"
-  ],
-  "expertos": [
-   {
-    "fuente": "Guía Peñín",
-    "nota": 93,
-    "anada": "2020",
-    "url": "https://guiapenin.wine/guide/wine/marques_de_riscal_2020_t_r/en"
-   },
-   {
-    "fuente": "James Suckling",
-    "nota": 94,
-    "anada": "2020",
-    "url": "https://marquesderiscal.com/public/Attachment/2025/3/marqusderiscalreserva2020esp.pdf"
-   }
-  ]
- },
- {
-  "id": "pazo-de-senorans",
-  "nombre": "Pazo de Señorans",
-  "tipo": "vino blanco",
-  "origen": "Rías Baixas",
-  "texto": "Albariño fresco y aromático. Perfecto con marisco.",
-  "imagen": "/carta/pazo-de-senorans.svg",
-  "maridaje": [
-   "Marisco",
-   "Pescado a la plancha",
-   "Pulpo a la gallega"
-  ],
-  "expertos": [
-   {
-    "fuente": "Robert Parker",
-    "nota": 91,
-    "anada": "2023",
-    "url": "https://www.sokolin.com/2023-pazo-senorans-albarino"
-   },
-   {
-    "fuente": "Vinous",
-    "nota": 94,
-    "anada": "2023",
-    "url": "https://morrellwine.com/wines/Pazo-de-Senorans-Albarino-2023-w5266794tm"
-   }
-  ]
- },
- {
-  "id": "jose-pariente-verdejo",
-  "nombre": "José Pariente Verdejo",
-  "tipo": "vino blanco",
-  "origen": "D.O. Rueda · La Seca (Valladolid)",
-  "texto": "Fresco y elegante: fruta blanca, cítricos, hinojo y monte bajo. Untuoso, con el leve amargor final del verdejo.",
-  "imagen": "/carta/jose-pariente-verdejo.jpg",
-  "datos": [
-   "Añada 2019",
-   "100% verdejo, de viñas plantadas entre 1962 y 1991",
-   "4 meses sobre lías",
-   "13% vol. · servir a 8 ºC"
-  ],
-  "ficha": "https://cdn.shopify.com/s/files/1/0402/7161/0019/files/Jose_Pariente_Verdejo_2019.pdf",
-  "credito": "Imagen: Bodegas José Pariente",
-  "foto": true,
-  "maridaje": [
-   "Ensaladas",
-   "Pescado blanco",
-   "Arroces de verduras"
-  ]
- },
- {
-  "id": "muga-rosado",
-  "nombre": "Muga Rosado",
-  "tipo": "rosado",
-  "origen": "Rioja · valles del Oja y del Najerilla",
-  "texto": "Rosa pálido; piel de melocotón, fruta de hueso y flor blanca. Acidez viva y final largo con notas cítricas.",
-  "imagen": "/carta/muga-rosado.jpg",
-  "datos": [
-   "Añada 2024",
-   "Garnacha y viura",
-   "16 semanas sobre lías finas"
-  ],
-  "ficha": "https://www.bodegasmuga.com/esp/los_vinos/pdfs/muga-rosado-2024-esp.pdf",
-  "credito": "Imagen: Bodegas Muga",
-  "foto": true,
-  "maridaje": [
-   "Aperitivos",
-   "Pasta y arroces",
-   "Cocina asiática suave"
-  ],
-  "expertos": [
-   {
-    "fuente": "James Suckling",
-    "nota": 91,
-    "anada": "2024",
-    "url": "https://bottlebarn.com/collections/spain/products/2024-bodegas-muga-rioja-rosado"
-   }
-  ]
- },
- {
-  "id": "gramona-iii-lustros",
-  "nombre": "Gramona III Lustros",
-  "tipo": "espumoso",
-  "origen": "Corpinnat · Finca Font de Jui (Penedès)",
-  "texto": "Pajizo con ribetes dorados; fruta de hueso, hierbas mediterráneas, frutos secos y pan tostado. Burbuja finísima y final mineral.",
-  "imagen": "/carta/gramona-iii-lustros.jpg",
-  "datos": [
-   "Añada 2013 · Brut Nature",
-   "70% xarel·lo · 30% macabeo",
-   "Más de 80 meses de crianza con tapón de corcho",
-   "12,5% vol. · servir a 8–10 ºC"
-  ],
-  "ficha": "https://cdn.shopify.com/s/files/1/0534/5358/6604/files/gramona_IIIlustros_esp.pdf",
-  "credito": "Imagen: Gramona",
-  "foto": true,
-  "maridaje": [
-   "Ostras y marisco",
-   "Jamón ibérico",
-   "Arroces y pescados"
-  ],
-  "expertos": [
-   {
-    "fuente": "Guía Peñín",
-    "nota": 94,
-    "anada": "2013",
-    "url": "https://cdn.shopify.com/s/files/1/0534/5358/6604/files/gramona_IIIlustros_esp.pdf"
-   },
-   {
-    "fuente": "Falstaff",
-    "nota": 94,
-    "anada": "2013",
-    "url": "https://www.falstaff.com/en/wines/gramona-2013-gramona-celler-batlle-corpinnat"
-   }
-  ]
- },
- {
-  "id": "recaredo-terrers",
-  "nombre": "Recaredo Terrers",
-  "tipo": "espumoso",
-  "origen": "Corpinnat · Sant Sadurní d’Anoia (Penedès)",
-  "texto": "Profundidad y transparencia, luminosidad y frescura: la expresión más mediterránea de su paisaje.",
-  "imagen": "/carta/recaredo-terrers.jpg",
-  "datos": [
-   "Añada 2021 · Brut Nature",
-   "76% xarel·lo · 16% macabeo · 8% parellada",
-   "Mínimo 50 meses de crianza con tapón de corcho",
-   "11,5% vol. · servir a 8–10 ºC"
-  ],
-  "ficha": "https://www.recaredo.com/recaredo-terrers/",
-  "fichaTexto": "Ficha oficial",
-  "credito": "Imagen: Recaredo",
-  "foto": true,
-  "maridaje": [
-   "Aperitivos",
-   "Pescado y marisco",
-   "Aves"
-  ],
-  "expertos": [
-   {
-    "fuente": "Robert Parker",
-    "nota": 94,
-    "anada": "2021",
-    "url": "https://www.enterwine.com/en/recaredo-terrers-brut-nature-2021"
-   }
-  ]
- },
- {
-  "id": "lagavulin-16",
-  "nombre": "Lagavulin 16",
-  "tipo": "whisky",
-  "origen": "Islay · Escocia",
-  "texto": "Humo de turba intenso con yodo y algas, sobre un fondo dulce y profundo. El clásico de Islay.",
-  "imagen": "/carta/lagavulin-16.jpg",
-  "datos": [
-   "Single malt de Islay",
-   "16 años en barrica de roble",
-   "43% vol."
-  ],
-  "ficha": "https://www.malts.com/en-gb/products/lagavulin-16-year-old-single-malt-scotch-whisky-70cl",
-  "fichaTexto": "Ficha oficial",
-  "credito": "Imagen: Lagavulin",
-  "foto": true,
-  "maridaje": [
-   "Chocolate negro",
-   "Quesos azules",
-   "Salmón ahumado"
-  ]
- },
- {
-  "id": "glenfiddich-12",
-  "nombre": "Glenfiddich 12",
-  "tipo": "whisky",
-  "origen": "Speyside · Dufftown (Escocia)",
-  "texto": "Single malt amable y afrutado, buena puerta de entrada.",
-  "imagen": "/carta/glenfiddich-12.jpg",
-  "foto": true,
-  "datos": [
-   "Single malt scotch whisky",
-   "12 años"
-  ],
-  "ficha": "https://www.glenfiddich.com/en-gb/all-products/flagship-collection/12-year-old/",
-  "fichaTexto": "Web oficial",
-  "credito": "Imagen: Glenfiddich",
-  "maridaje": [
-   "Frutos secos",
-   "Postres de manzana",
-   "Quesos suaves"
-  ],
-  "expertos": [
-   {
-    "fuente": "Whisky Advocate",
-    "nota": 86,
-    "anada": "2013",
-    "url": "https://whiskyadvocate.com/Glenfiddich-12-year-old-40"
-   },
-   {
-    "fuente": "IWSC",
-    "premio": "Oro",
-    "anada": "2014",
-    "url": "https://glenfiddich.com/in/collection/core-range/12-year-old"
-   }
-  ]
- },
- {
-  "id": "ron-zacapa-23",
-  "nombre": "Ron Zacapa 23",
-  "tipo": "ron",
-  "origen": "Guatemala",
-  "texto": "Ron dulce y redondo, para tomar solo.",
-  "imagen": "/carta/ron-zacapa-23.jpg",
-  "datos": [
-   "Sistema Solera",
-   "Banda de petate tejida a mano en Guatemala"
-  ],
-  "ficha": "https://www.zacaparum.com/",
-  "fichaTexto": "Web oficial",
-  "credito": "Imagen: Ron Zacapa",
-  "foto": true,
-  "maridaje": [
-   "Chocolate",
-   "Postres de caramelo",
-   "Puros (para quien fume)"
-  ],
-  "expertos": [
-   {
-    "fuente": "Falstaff",
-    "nota": 93,
-    "url": "https://www.falstaff.com/en/spirits/zacapa-ron-zacapa-solera-sistema-23"
-   }
-  ]
- },
- {
-  "id": "gin-mare",
-  "nombre": "Gin Mare",
-  "tipo": "ginebra",
-  "origen": "España",
-  "texto": "Ginebra mediterránea con aceituna arbequina, romero, tomillo y albahaca, macerados y destilados por separado.",
-  "imagen": "/carta/gin-mare.jpg",
-  "datos": [
-   "42,7% vol."
-  ],
-  "ficha": "https://www.ginmare.com/",
-  "fichaTexto": "Web oficial",
-  "credito": "Imagen: Gin Mare",
-  "foto": true,
-  "maridaje": [
-   "Tónica con romero",
-   "Aperitivos mediterráneos",
-   "Aceitunas y anchoas"
-  ]
- },
- {
-  "id": "alhambra-reserva-1925",
-  "nombre": "Alhambra Reserva 1925",
-  "tipo": "cerveza",
-  "origen": "Granada",
-  "texto": "Reinterpretación del estilo Pilsen bohemio, de fermentación lenta y con lúpulo Saaz.",
-  "imagen": "/carta/alhambra-reserva-1925.jpg",
-  "datos": [
-   "Extra Lager",
-   "6,4% vol. · servir a 6–8 ºC"
-  ],
-  "ficha": "https://www.cervezasalhambra.com/nuestras-cervezas/alhambra-reserva-1925",
-  "fichaTexto": "Web oficial",
-  "credito": "Imagen: Cervezas Alhambra",
-  "foto": true,
-  "maridaje": [
-   "Tapas",
-   "Carnes a la brasa",
-   "Quesos semicurados"
-  ],
-  "expertos": [
-   {
-    "fuente": "World Beer Awards",
-    "premio": "Mejor de España",
-    "anada": "2016",
-    "url": "https://cervezasalhambra.com/en/nuestras-cervezas/alhambra-reserva-1925"
-   }
-  ]
- },
- {
-  "id": "estrella-galicia-1906",
-  "nombre": "Estrella Galicia 1906",
-  "tipo": "cerveza",
-  "origen": "A Coruña",
-  "texto": "Lager de más cuerpo, con maltas seleccionadas, lúpulo Perle Hallertau y una de las maduraciones más largas de España.",
-  "imagen": "/carta/estrella-galicia-1906.jpg",
-  "datos": [
-   "6,5% vol."
-  ],
-  "ficha": "https://estrellagalicia.com/gb/?p=745",
-  "fichaTexto": "Web oficial",
-  "credito": "Imagen: Estrella Galicia",
-  "foto": true,
-  "maridaje": [
-   "Hamburguesas",
-   "Embutidos",
-   "Pimientos de Padrón"
-  ],
-  "expertos": [
-   {
-    "fuente": "World Beer Challenge",
-    "nota": 95.3,
-    "premio": "Oro",
-    "anada": "2017",
-    "url": "https://corporacionhijosderivera.com/en/a-prize-filled-2017-for-the-1906-family"
-   }
-  ]
- }
+  {
+    "id": "vina-tondonia-reserva",
+    "nombre": "Viña Tondonia Reserva",
+    "tipo": "vino tinto",
+    "origen": "Rioja · López de Heredia",
+    "texto": "Rioja clásico de largas crianzas. De los que hay que probar al menos una vez.",
+    "imagen": "/carta/vina-tondonia-reserva.jpg",
+    "foto": true,
+    "maridaje": [
+      "Cordero asado",
+      "Setas y caza",
+      "Quesos curados"
+    ],
+    "expertos": [
+      {
+        "fuente": "Robert Parker",
+        "nota": 95,
+        "anada": "2012",
+        "url": "https://www.bbr.com/products-20121152566-2012-vina-tondonia-tinto-reserva-bodegas-r-lopez-de-heredia-rioja-spain"
+      },
+      {
+        "fuente": "Guía Peñín",
+        "nota": 94,
+        "anada": "2012",
+        "url": "https://guiapenin.wine/guide/wine/vina_tondonia_2012_t_r/en"
+      },
+      {
+        "fuente": "James Suckling",
+        "nota": 96,
+        "anada": "2012",
+        "url": "https://www.jamessuckling.com/tasting-notes/270193/lopez-de-heredia-rioja-vina-tondonia-reserva-2012"
+      }
+    ]
+  },
+  {
+    "id": "pago-de-carraovejas",
+    "nombre": "Pago de Carraovejas",
+    "tipo": "vino tinto",
+    "origen": "Ribera del Duero · Valle de Carraovejas",
+    "texto": "Fresco y equilibrado, con cuerpo y ágil. Fruta con matices florales sutiles, elegancia y estructura.",
+    "imagen": "/carta/pago-de-carraovejas.jpg",
+    "datos": [
+      "Añada 2022",
+      "93% tempranillo · 4% cabernet sauvignon · 3% merlot",
+      "12 meses en barrica de roble francés y americano"
+    ],
+    "ficha": "https://www.pagodecarraovejas.com/wp-content/uploads/2024/10/Pago-de-Carraovejas-2022-ES-ENG.pdf",
+    "foto": true,
+    "credito": "Imagen: Pago de Carraovejas",
+    "maridaje": [
+      "Lechazo asado",
+      "Carnes rojas a la brasa",
+      "Embutidos ibéricos"
+    ],
+    "expertos": [
+      {
+        "fuente": "Robert Parker",
+        "nota": 92,
+        "anada": "2022",
+        "url": "https://www.gourmethunters.com/es/Pago+de+Carraovejas+2022"
+      },
+      {
+        "fuente": "Guía Peñín",
+        "nota": 92,
+        "anada": "2022",
+        "url": "https://guiapenin.wine/guide/wine/pago_de_carraovejas_2022_t/en"
+      },
+      {
+        "fuente": "James Suckling",
+        "nota": 93,
+        "anada": "2022",
+        "url": "https://www.jamessuckling.com/tasting-notes/271881/pago-de-carraovejas-ribera-del-duero-2022"
+      }
+    ]
+  },
+  {
+    "id": "marques-de-riscal-reserva",
+    "nombre": "Marqués de Riscal Reserva",
+    "tipo": "vino tinto",
+    "origen": "Rioja Alavesa · D.O.Ca. Rioja",
+    "texto": "Color cereza intenso; regaliz, canela y pimienta negra. Fresco, de taninos pulidos y final largo con recuerdos balsámicos.",
+    "imagen": "/carta/marques-de-riscal-reserva.jpg",
+    "datos": [
+      "Añada 2020",
+      "Tempranillo y graciano",
+      "22 meses en barrica de roble americano",
+      "14,5% vol. · servir a 16–18 ºC"
+    ],
+    "ficha": "https://marquesderiscal.com/public/Attachment/2025/3/marqusderiscalreserva2020esp.pdf",
+    "credito": "Imagen: Marqués de Riscal",
+    "foto": true,
+    "maridaje": [
+      "Chuletillas al sarmiento",
+      "Guisos de carne",
+      "Queso manchego"
+    ],
+    "expertos": [
+      {
+        "fuente": "Guía Peñín",
+        "nota": 93,
+        "anada": "2020",
+        "url": "https://guiapenin.wine/guide/wine/marques_de_riscal_2020_t_r/en"
+      },
+      {
+        "fuente": "James Suckling",
+        "nota": 94,
+        "anada": "2020",
+        "url": "https://marquesderiscal.com/public/Attachment/2025/3/marqusderiscalreserva2020esp.pdf"
+      }
+    ]
+  },
+  {
+    "id": "pazo-de-senorans",
+    "nombre": "Pazo de Señorans",
+    "tipo": "vino blanco",
+    "origen": "Rías Baixas",
+    "texto": "Albariño fresco y aromático. Perfecto con marisco.",
+    "imagen": "/carta/pazo-de-senorans.svg",
+    "maridaje": [
+      "Marisco",
+      "Pescado a la plancha",
+      "Pulpo a la gallega"
+    ],
+    "expertos": [
+      {
+        "fuente": "Robert Parker",
+        "nota": 91,
+        "anada": "2023",
+        "url": "https://www.sokolin.com/2023-pazo-senorans-albarino"
+      },
+      {
+        "fuente": "Vinous",
+        "nota": 94,
+        "anada": "2023",
+        "url": "https://morrellwine.com/wines/Pazo-de-Senorans-Albarino-2023-w5266794tm"
+      }
+    ]
+  },
+  {
+    "id": "jose-pariente-verdejo",
+    "nombre": "José Pariente Verdejo",
+    "tipo": "vino blanco",
+    "origen": "D.O. Rueda · La Seca (Valladolid)",
+    "texto": "Fresco y elegante: fruta blanca, cítricos, hinojo y monte bajo. Untuoso, con el leve amargor final del verdejo.",
+    "imagen": "/carta/jose-pariente-verdejo.jpg",
+    "datos": [
+      "Añada 2019",
+      "100% verdejo, de viñas plantadas entre 1962 y 1991",
+      "4 meses sobre lías",
+      "13% vol. · servir a 8 ºC"
+    ],
+    "ficha": "https://cdn.shopify.com/s/files/1/0402/7161/0019/files/Jose_Pariente_Verdejo_2019.pdf",
+    "credito": "Imagen: Bodegas José Pariente",
+    "foto": true,
+    "maridaje": [
+      "Ensaladas",
+      "Pescado blanco",
+      "Arroces de verduras"
+    ]
+  },
+  {
+    "id": "muga-rosado",
+    "nombre": "Muga Rosado",
+    "tipo": "rosado",
+    "origen": "Rioja · valles del Oja y del Najerilla",
+    "texto": "Rosa pálido; piel de melocotón, fruta de hueso y flor blanca. Acidez viva y final largo con notas cítricas.",
+    "imagen": "/carta/muga-rosado.jpg",
+    "datos": [
+      "Añada 2024",
+      "Garnacha y viura",
+      "16 semanas sobre lías finas"
+    ],
+    "ficha": "https://www.bodegasmuga.com/esp/los_vinos/pdfs/muga-rosado-2024-esp.pdf",
+    "credito": "Imagen: Bodegas Muga",
+    "foto": true,
+    "maridaje": [
+      "Aperitivos",
+      "Pasta y arroces",
+      "Cocina asiática suave"
+    ],
+    "expertos": [
+      {
+        "fuente": "James Suckling",
+        "nota": 91,
+        "anada": "2024",
+        "url": "https://bottlebarn.com/collections/spain/products/2024-bodegas-muga-rioja-rosado"
+      }
+    ]
+  },
+  {
+    "id": "gramona-iii-lustros",
+    "nombre": "Gramona III Lustros",
+    "tipo": "espumoso",
+    "origen": "Corpinnat · Finca Font de Jui (Penedès)",
+    "texto": "Pajizo con ribetes dorados; fruta de hueso, hierbas mediterráneas, frutos secos y pan tostado. Burbuja finísima y final mineral.",
+    "imagen": "/carta/gramona-iii-lustros.jpg",
+    "datos": [
+      "Añada 2013 · Brut Nature",
+      "70% xarel·lo · 30% macabeo",
+      "Más de 80 meses de crianza con tapón de corcho",
+      "12,5% vol. · servir a 8–10 ºC"
+    ],
+    "ficha": "https://cdn.shopify.com/s/files/1/0534/5358/6604/files/gramona_IIIlustros_esp.pdf",
+    "credito": "Imagen: Gramona",
+    "foto": true,
+    "maridaje": [
+      "Ostras y marisco",
+      "Jamón ibérico",
+      "Arroces y pescados"
+    ],
+    "expertos": [
+      {
+        "fuente": "Guía Peñín",
+        "nota": 94,
+        "anada": "2013",
+        "url": "https://cdn.shopify.com/s/files/1/0534/5358/6604/files/gramona_IIIlustros_esp.pdf"
+      },
+      {
+        "fuente": "Falstaff",
+        "nota": 94,
+        "anada": "2013",
+        "url": "https://www.falstaff.com/en/wines/gramona-2013-gramona-celler-batlle-corpinnat"
+      }
+    ]
+  },
+  {
+    "id": "recaredo-terrers",
+    "nombre": "Recaredo Terrers",
+    "tipo": "espumoso",
+    "origen": "Corpinnat · Sant Sadurní d’Anoia (Penedès)",
+    "texto": "Profundidad y transparencia, luminosidad y frescura: la expresión más mediterránea de su paisaje.",
+    "imagen": "/carta/recaredo-terrers.jpg",
+    "datos": [
+      "Añada 2021 · Brut Nature",
+      "76% xarel·lo · 16% macabeo · 8% parellada",
+      "Mínimo 50 meses de crianza con tapón de corcho",
+      "11,5% vol. · servir a 8–10 ºC"
+    ],
+    "ficha": "https://www.recaredo.com/recaredo-terrers/",
+    "fichaTexto": "Ficha oficial",
+    "credito": "Imagen: Recaredo",
+    "foto": true,
+    "maridaje": [
+      "Aperitivos",
+      "Pescado y marisco",
+      "Aves"
+    ],
+    "expertos": [
+      {
+        "fuente": "Robert Parker",
+        "nota": 94,
+        "anada": "2021",
+        "url": "https://www.enterwine.com/en/recaredo-terrers-brut-nature-2021"
+      }
+    ]
+  }
 ]

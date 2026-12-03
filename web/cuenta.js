@@ -4,7 +4,10 @@
 const SUPABASE_URL = 'https://prhboimgezaplrnaglkq.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_XbyMQ_Zcb6Uee_TlZZpAPA_kkal2jc8';
 
-const KINDS = ['vino tinto', 'vino blanco', 'rosado', 'espumoso', 'whisky', 'ron', 'ginebra', 'cerveza', 'otro'];
+// De momento 123bottles es solo de vinos. Para abrir destilados o cervezas, añade aquí 'whisky', 'ron', 'ginebra' o 'cerveza'
+// (la base de datos ya los acepta). 'otro' es «Otro vino»: generosos, dulces…
+const KINDS = ['vino tinto', 'vino blanco', 'rosado', 'espumoso', 'otro'];
+const NOMBRE_KIND = { otro: 'Otro vino (generoso, dulce…)' };
 
 // Supabase borra del enlace los datos de acceso al cargar; guardamos cómo llegó el usuario.
 const HASH_AL_CARGAR = location.hash;

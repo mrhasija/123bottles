@@ -63,7 +63,7 @@
 
   // ── Añadir botella ──
   const fb = $('#f-botella');
-  KINDS.forEach(k => fb.kind.append(el('option', { value: k }, k[0].toUpperCase() + k.slice(1))));
+  KINDS.forEach(k => fb.kind.append(el('option', { value: k }, NOMBRE_KIND[k] || k[0].toUpperCase() + k.slice(1))));
   fb.drunk_on.value = new Date().toISOString().slice(0, 10);
   const scores = $('[data-scores]');
   for (let i = 1; i <= 10; i++) {
@@ -73,7 +73,7 @@
   // ── Perfil de sabor (opcional): tres escalas del 1 al 5 y aromas ──
   const saborBox = $('[data-sabor-barras]');
   const aromasBox = $('[data-aromas]');
-  // Las barras y los aromas cambian según el tipo (vino, cerveza, whisky, ron, ginebra); se conserva lo ya marcado.
+  // Las barras y los aromas cambian según el tipo de bebida; se conserva lo ya marcado.
   function pintarSabor() {
     const tipo = fb.kind.value;
     const antes = Object.fromEntries(['cuerpo', 'dulzor', 'acidez'].map(c => [c, fb.querySelector('input[name=' + c + ']:checked')?.value]));
@@ -166,6 +166,11 @@
       if (!data.nombre) {
         fotoEstado.className = 'foto-estado';
         fotoEstado.textContent = 'No he podido leer la etiqueta. Escribe el nombre abajo.';
+        return;
+      }
+      if (!KINDS.includes(data.tipo)) {
+        fotoEstado.className = 'foto-estado';
+        fotoEstado.textContent = 'Parece «' + data.nombre + '», y de momento 123bottles es solo de vinos. Pronto añadiremos más bebidas.';
         return;
       }
       const libre = !nombre.value.trim() || nombre.value === nombrePuestoPorIA;

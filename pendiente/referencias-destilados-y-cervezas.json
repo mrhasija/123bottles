@@ -1,0 +1,165 @@
+[
+  {
+    "id": "lagavulin-16",
+    "nombre": "Lagavulin 16",
+    "tipo": "whisky",
+    "origen": "Islay · Escocia",
+    "texto": "Humo de turba intenso con yodo y algas, sobre un fondo dulce y profundo. El clásico de Islay.",
+    "imagen": "/carta/lagavulin-16.jpg",
+    "datos": [
+      "Single malt de Islay",
+      "16 años en barrica de roble",
+      "43% vol."
+    ],
+    "ficha": "https://www.malts.com/en-gb/products/lagavulin-16-year-old-single-malt-scotch-whisky-70cl",
+    "fichaTexto": "Ficha oficial",
+    "credito": "Imagen: Lagavulin",
+    "foto": true,
+    "maridaje": [
+      "Chocolate negro",
+      "Quesos azules",
+      "Salmón ahumado"
+    ]
+  },
+  {
+    "id": "glenfiddich-12",
+    "nombre": "Glenfiddich 12",
+    "tipo": "whisky",
+    "origen": "Speyside · Dufftown (Escocia)",
+    "texto": "Single malt amable y afrutado, buena puerta de entrada.",
+    "imagen": "/carta/glenfiddich-12.jpg",
+    "foto": true,
+    "datos": [
+      "Single malt scotch whisky",
+      "12 años"
+    ],
+    "ficha": "https://www.glenfiddich.com/en-gb/all-products/flagship-collection/12-year-old/",
+    "fichaTexto": "Web oficial",
+    "credito": "Imagen: Glenfiddich",
+    "maridaje": [
+      "Frutos secos",
+      "Postres de manzana",
+      "Quesos suaves"
+    ],
+    "expertos": [
+      {
+        "fuente": "Whisky Advocate",
+        "nota": 86,
+        "anada": "2013",
+        "url": "https://whiskyadvocate.com/Glenfiddich-12-year-old-40"
+      },
+      {
+        "fuente": "IWSC",
+        "premio": "Oro",
+        "anada": "2014",
+        "url": "https://glenfiddich.com/in/collection/core-range/12-year-old"
+      }
+    ]
+  },
+  {
+    "id": "ron-zacapa-23",
+    "nombre": "Ron Zacapa 23",
+    "tipo": "ron",
+    "origen": "Guatemala",
+    "texto": "Ron dulce y redondo, para tomar solo.",
+    "imagen": "/carta/ron-zacapa-23.jpg",
+    "datos": [
+      "Sistema Solera",
+      "Banda de petate tejida a mano en Guatemala"
+    ],
+    "ficha": "https://www.zacaparum.com/",
+    "fichaTexto": "Web oficial",
+    "credito": "Imagen: Ron Zacapa",
+    "foto": true,
+    "maridaje": [
+      "Chocolate",
+      "Postres de caramelo",
+      "Puros (para quien fume)"
+    ],
+    "expertos": [
+      {
+        "fuente": "Falstaff",
+        "nota": 93,
+        "url": "https://www.falstaff.com/en/spirits/zacapa-ron-zacapa-solera-sistema-23"
+      }
+    ]
+  },
+  {
+    "id": "gin-mare",
+    "nombre": "Gin Mare",
+    "tipo": "ginebra",
+    "origen": "España",
+    "texto": "Ginebra mediterránea con aceituna arbequina, romero, tomillo y albahaca, macerados y destilados por separado.",
+    "imagen": "/carta/gin-mare.jpg",
+    "datos": [
+      "42,7% vol."
+    ],
+    "ficha": "https://www.ginmare.com/",
+    "fichaTexto": "Web oficial",
+    "credito": "Imagen: Gin Mare",
+    "foto": true,
+    "maridaje": [
+      "Tónica con romero",
+      "Aperitivos mediterráneos",
+      "Aceitunas y anchoas"
+    ]
+  },
+  {
+    "id": "alhambra-reserva-1925",
+    "nombre": "Alhambra Reserva 1925",
+    "tipo": "cerveza",
+    "origen": "Granada",
+    "texto": "Reinterpretación del estilo Pilsen bohemio, de fermentación lenta y con lúpulo Saaz.",
+    "imagen": "/carta/alhambra-reserva-1925.jpg",
+    "datos": [
+      "Extra Lager",
+      "6,4% vol. · servir a 6–8 ºC"
+    ],
+    "ficha": "https://www.cervezasalhambra.com/nuestras-cervezas/alhambra-reserva-1925",
+    "fichaTexto": "Web oficial",
+    "credito": "Imagen: Cervezas Alhambra",
+    "foto": true,
+    "maridaje": [
+      "Tapas",
+      "Carnes a la brasa",
+      "Quesos semicurados"
+    ],
+    "expertos": [
+      {
+        "fuente": "World Beer Awards",
+        "premio": "Mejor de España",
+        "anada": "2016",
+        "url": "https://cervezasalhambra.com/en/nuestras-cervezas/alhambra-reserva-1925"
+      }
+    ]
+  },
+  {
+    "id": "estrella-galicia-1906",
+    "nombre": "Estrella Galicia 1906",
+    "tipo": "cerveza",
+    "origen": "A Coruña",
+    "texto": "Lager de más cuerpo, con maltas seleccionadas, lúpulo Perle Hallertau y una de las maduraciones más largas de España.",
+    "imagen": "/carta/estrella-galicia-1906.jpg",
+    "datos": [
+      "6,5% vol."
+    ],
+    "ficha": "https://estrellagalicia.com/gb/?p=745",
+    "fichaTexto": "Web oficial",
+    "credito": "Imagen: Estrella Galicia",
+    "foto": true,
+    "maridaje": [
+      "Hamburguesas",
+      "Embutidos",
+      "Pimientos de Padrón"
+    ],
+    "expertos": [
+      {
+        "fuente": "World Beer Challenge",
+        "nota": 95.3,
+        "premio": "Oro",
+        "anada": "2017",
+        "url": "https://corporacionhijosderivera.com/en/a-prize-filled-2017-for-the-1906-family"
+      }
+    ]
+  }
+]

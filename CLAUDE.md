@@ -5,6 +5,8 @@
 - El formulario de registro envía a Google Sheets (Apps Script, ver `google-sheets/registro.gs` y `data-sheet` en `web/index.html`).
 - Cuentas de usuario con Supabase (proyecto en la UE): `web/cuenta.js` (cliente, sin HTML de usuario: usar `el()`), `supabase/esquema.sql` (tablas + RLS; cambios de base de datos se aplican pegándolo en el SQL Editor de Supabase). Páginas: entrar, panel, perfil, ranking.
 
+- **De momento solo vinos** (decisión del dueño, dic 2026): `KINDS` en `web/cuenta.js` solo tiene tipos de vino. Los destilados y cervezas se irán añadiendo poco a poco: sus fichas están guardadas en `pendiente/`.
+
 ## Cómo trabajar (lo pide el dueño)
 - Cada cambio que pida va **directo a la web en vivo**: haz el cambio, `git pull`, commit y `git push` a `main` sin pedir confirmación ni enseñar vistas previas.
 - Después del push, comprueba que 123bottles.com ya muestra el cambio.
