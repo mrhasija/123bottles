@@ -280,6 +280,8 @@ create table if not exists public.invitaciones (
   check (de <> para),
   unique (bottle_id, para)
 );
+-- El sitio solo se comparte si quien etiqueta marca la casilla. La nota y el comentario nunca.
+alter table public.invitaciones add column if not exists place text check (char_length(place) <= 120);
 alter table public.invitaciones enable row level security;
 drop policy if exists "invitaciones: las mías" on public.invitaciones;
 create policy "invitaciones: las mías" on public.invitaciones for select using (para = auth.uid() or de = auth.uid());
@@ -292,7 +294,8 @@ grant select, insert, delete on public.invitaciones to authenticated;
 -- Las que me han llegado, con el usuario que me ha etiquetado.
 create or replace view public.invitaciones_mias as
   select i.id, i.name, i.kind, i.ref_id, i.drunk_on, i.created_at,
-         p.username as de_usuario, nullif(p.display_name, '') as de_nombre
+         p.username as de_usuario, nullif(p.display_name, '') as de_nombre,
+         i.place
   from public.invitaciones i join public.profiles p on p.id = i.de
   where i.para = auth.uid();
 revoke all on public.invitaciones_mias from anon, authenticated;

@@ -255,6 +255,7 @@
   conQuien.setAttribute('aria-controls', 'w-sug'); conQuien.setAttribute('aria-expanded', 'false');
   let socios = [], activoU = -1, pedidoU = 0, esperaU = null;
   function pintarEtiquetados() {
+    $('[data-compartir-sitio]').hidden = !etiquetados.size;
     etiquetadosBox.replaceChildren(...[...etiquetados].map(([id, u]) => el('li', {}, '@' + u,
       el('button', { type: 'button', class: 'quitar', 'aria-label': 'Quitar a @' + u, onclick: () => { etiquetados.delete(id); pintarEtiquetados(); } }, '✕'))));
   }
@@ -332,8 +333,11 @@
     // Avisar a los socios etiquetados en «Con quién»
     let avisados = [];
     if (etiquetados.size && nueva) {
-      const filas = [...etiquetados.keys()].map(para => ({ para, bottle_id: nueva.id, name: fila.name, kind: fila.kind, ref_id: extra.ref_id, drunk_on: fila.drunk_on }));
-      const { error: ei } = await sb.from('invitaciones').insert(filas);
+      // Nunca se comparten la nota ni el comentario; el sitio, solo si se ha marcado la casilla.
+      const sitio = fb.compartir_sitio.checked ? fila.place : null;
+      const filas = [...etiquetados.keys()].map(para => ({ para, bottle_id: nueva.id, name: fila.name, kind: fila.kind, ref_id: extra.ref_id, drunk_on: fila.drunk_on, ...(sitio ? { place: sitio } : {}) }));
+      let { error: ei } = await sb.from('invitaciones').insert(filas);
+      if (ei && sitio && (ei.code === 'PGRST204' || ei.code === '42703')) ({ error: ei } = await sb.from('invitaciones').insert(filas.map(({ place, ...f }) => f)));
       if (!ei) avisados = [...etiquetados.values()];
     }
     etiquetados.clear(); pintarEtiquetados();
@@ -423,7 +427,7 @@
       el('div', { class: 'bd' },
         el('p', { class: 'quien' }, el('a', { href: '/perfil.html?u=' + encodeURIComponent(inv.de_usuario) }, '@' + inv.de_usuario), ' te ha etiquetado en'),
         el('h3', {}, inv.name),
-        el('p', { class: 'meta' }, inv.kind + ' · ' + fecha(inv.drunk_on)),
+        el('p', { class: 'meta' }, [inv.kind, fecha(inv.drunk_on), inv.place && 'en ' + inv.place].filter(Boolean).join(' · ')),
         el('div', { class: 'ref-acc' },
           el('button', { type: 'button', class: 'pill wax mini', onclick: () => puntuarInvitacion(inv) }, 'Ponerle nota'),
           el('button', { type: 'button', class: 'linkish', onclick: async () => { await sb.from('invitaciones').delete().eq('id', inv.id); cargarInvitaciones(); } }, 'Descartar')))
@@ -436,6 +440,7 @@
     if (KINDS.includes(inv.kind)) fb.kind.value = inv.kind;
     fb.drunk_on.value = inv.drunk_on;
     fb.with_whom.value = '@' + inv.de_usuario;
+    fb.place.value = inv.place || '';
     if (inv.ref_id) fb.dataset.ref = inv.ref_id;
     fb.dataset.invitacion = inv.id;
     say(fb.querySelector('.form-msg'), 'Ponle tu nota a «' + inv.name + '» y guárdala.');

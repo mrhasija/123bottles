@@ -8,7 +8,7 @@
 <link rel="icon" href="/icono-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icono-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/styles.css?v=202612031350">
+<link rel="stylesheet" href="/styles.css?v=202612031401">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="/cuenta.js"></script>
 <script src="/panel.js" defer></script>
@@ -74,7 +74,8 @@
         <label class="check"><input type="checkbox" name="resena_publica"> Publicar mi comentario como reseña en la ficha de la botella (si tu perfil es público)</label></div>
       <div class="field con-quien"><label for="b-with">Con quién</label><input id="b-with" name="with_whom" maxlength="120" placeholder="Solo, con Ana… o @usuario" autocomplete="off">
         <small>Escribe <strong>@</strong> y su usuario para etiquetar a un socio: le llegará para que la puntúe en su diario.</small>
-        <ul class="etiquetas etiquetados" data-etiquetados aria-label="Socios etiquetados"></ul></div>
+        <ul class="etiquetas etiquetados" data-etiquetados aria-label="Socios etiquetados"></ul>
+        <label class="check" data-compartir-sitio hidden><input type="checkbox" name="compartir_sitio"> Compartir también el sitio con los socios etiquetados (tu nota y tu comentario no se comparten)</label></div>
       <div class="field"><label for="b-place">Dónde</label><input id="b-place" name="place" maxlength="120" placeholder="Casa, restaurante…"></div>
       <div class="wide row"><button type="submit" class="pill wax">Guardar en mi diario</button><p class="form-msg" aria-live="polite"></p></div>
     </form>
