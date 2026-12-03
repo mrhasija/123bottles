@@ -283,3 +283,9 @@ fieldset.field legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0
 .foto-acc{margin:8px 0 0;display:flex;gap:18px;flex-wrap:wrap}
 .foto-diario{display:inline-block;margin-top:10px}
 .foto-diario img{display:block;width:120px;height:150px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.foto-estado{margin:8px 0 0;font-size:15px;color:var(--ink-2)}
+.foto-estado:empty{display:none}
+.foto-estado.ok{color:var(--glass);font-weight:500}
+.foto-estado.buscando{color:var(--muted);animation:latido 1.4s ease-in-out infinite}
+@keyframes latido{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.foto-estado.buscando{animation:none}}

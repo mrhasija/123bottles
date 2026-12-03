@@ -73,11 +73,11 @@
   // ── Foto de la botella (arriba del formulario): se reduce en el móvil antes de subirla ──
   let fotoBlob = null;
   const fotoPrev = $('[data-foto-prev]'), fotoQuitar = $('[data-foto-quitar]'), fotoZona = $('[data-foto-zona]'), galeriaTxt = $('[data-foto-galeria-txt]');
-  function reducirFoto(file) {
+  function reducirFoto(file, max = 1600) {
     return new Promise((ok, mal) => {
       const img = new Image(), url = URL.createObjectURL(file);
       img.onload = () => {
-        const max = 1600, k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+        const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
         const c = document.createElement('canvas');
         c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
@@ -94,6 +94,7 @@
     if (img.src) URL.revokeObjectURL(img.src);
     img.removeAttribute('src');
     fotoPrev.hidden = true; fotoQuitar.hidden = true; fotoZona.hidden = false; galeriaTxt.hidden = false;
+    pedidoIA++; fotoEstado.textContent = ''; nombrePuestoPorIA = '';
     fb.querySelectorAll('input[type=file]').forEach(i => { i.value = ''; });
   }
   async function fotoElegida(e) {
@@ -105,8 +106,49 @@
     fotoPrev.querySelector('img').src = URL.createObjectURL(fotoBlob);
     fotoPrev.hidden = false; fotoQuitar.hidden = false; fotoZona.hidden = true; galeriaTxt.hidden = true;
     say(msg, '');
+    reconocer(file);
   }
   fb.querySelectorAll('input[type=file]').forEach(i => i.addEventListener('change', fotoElegida));
+
+  // Reconocer la botella de la foto con IA (función «reconocer» de Supabase) y rellenar nombre y tipo.
+  const fotoEstado = $('[data-foto-estado]');
+  let nombrePuestoPorIA = '', pedidoIA = 0;
+  function aBase64(blob) {
+    return new Promise((ok, mal) => {
+      const r = new FileReader();
+      r.onload = () => ok(String(r.result).split(',')[1]);
+      r.onerror = mal;
+      r.readAsDataURL(blob);
+    });
+  }
+  async function reconocer(file) {
+    const n = ++pedidoIA;
+    fotoEstado.className = 'foto-estado buscando';
+    fotoEstado.textContent = '🔎 Reconociendo la botella…';
+    try {
+      const pequena = await reducirFoto(file, 1024);
+      const { data, error } = await sb.functions.invoke('reconocer', { body: { imagen: await aBase64(pequena) } });
+      if (n !== pedidoIA || !fotoBlob) return;
+      if (error || !data) throw error || new Error('sin datos');
+      if (!data.nombre) {
+        fotoEstado.className = 'foto-estado';
+        fotoEstado.textContent = 'No he podido leer la etiqueta. Escribe el nombre abajo.';
+        return;
+      }
+      const libre = !nombre.value.trim() || nombre.value === nombrePuestoPorIA;
+      if (libre) {
+        nombre.value = data.nombre; nombrePuestoPorIA = data.nombre;
+        if (KINDS.includes(data.tipo)) fb.kind.value = data.tipo;
+      }
+      fotoEstado.className = 'foto-estado ok';
+      fotoEstado.textContent = (data.seguro ? '✓ Parece «' : '¿Es «') + data.nombre + (data.seguro ? '». ' : '»? ') +
+        (libre ? 'Lo he puesto abajo: corrígelo si no es exacto.' : 'Lo dejo como lo has escrito tú.');
+    } catch {
+      if (n !== pedidoIA) return;
+      fotoEstado.className = 'foto-estado';
+      fotoEstado.textContent = '';
+    }
+  }
   fotoQuitar.addEventListener('click', quitarFoto);
 
   // ── Buscador en el nombre: sugiere las botellas de La Biblioteca (la web) ──
