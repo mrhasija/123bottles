@@ -1,5 +1,5 @@
 // 123bottles — reconoce la botella de una foto con Claude (IA de Anthropic).
-// Se instala en Supabase → Edge Functions con el nombre «reconocer».
+// Instalada en Supabase → Edge Functions; su dirección es /functions/v1/RECONOCER (en mayúsculas).
 // Necesita el secreto ANTHROPIC_API_KEY (Supabase → Edge Functions → Secrets).
 // Solo la pueden usar socios con sesión iniciada (Supabase comprueba el usuario antes de ejecutarla).
 import Anthropic from "npm:@anthropic-ai/sdk";

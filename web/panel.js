@@ -145,7 +145,11 @@
     fotoEstado.textContent = '🔎 Reconociendo la botella…';
     try {
       const pequena = await reducirFoto(file, 1024);
-      const { data, error } = await sb.functions.invoke('reconocer', { body: { imagen: await aBase64(pequena) } });
+      const { data, error } = await sb.functions.invoke('RECONOCER', {
+        body: { imagen: await aBase64(pequena) },
+        // La función se creó en Supabase con el nombre en mayúsculas; se llama con la clave pública del proyecto.
+        headers: { Authorization: 'Bearer ' + SUPABASE_KEY }
+      });
       if (n !== pedidoIA || !fotoBlob) return;
       if (error || !data) throw error || new Error('sin datos');
       if (!data.nombre) {
