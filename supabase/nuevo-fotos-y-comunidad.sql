@@ -1,6 +1,6 @@
--- 123bottles — SOLO LO NUEVO (fotos + comunidad). Pegar en Supabase → SQL Editor → New query → Run. Ejecutar UNA sola vez.
+-- 123bottles — SOLO LO NUEVO (fotos + comunidad). Pegar en Supabase → SQL Editor → New query → Run. Se puede ejecutar más de una vez sin romper nada.
 -- ───────────── Fotos de las botellas (privadas: solo las ve su dueño) ─────────────
-alter table public.bottles add column photo_path text
+alter table public.bottles add column if not exists photo_path text
   check (photo_path ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}\.jpg$');
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
@@ -22,12 +22,12 @@ create policy "fotos: borrar las mías" on storage.objects for delete to authent
 
 -- ═════════════ Comunidad (estilo Vivino): nota media, reseñas, perfil de sabor y seguir a socios ═════════════
 -- Cada botella del diario puede ir enlazada a una ficha de La Biblioteca (ref_id) y llevar su perfil de sabor.
-alter table public.bottles add column ref_id text check (ref_id ~ '^[a-z0-9-]{1,60}$');
-alter table public.bottles add column resena_publica boolean not null default false;
-alter table public.bottles add column cuerpo smallint check (cuerpo between 1 and 5);
-alter table public.bottles add column dulzor smallint check (dulzor between 1 and 5);
-alter table public.bottles add column acidez smallint check (acidez between 1 and 5);
-alter table public.bottles add column aromas text check (char_length(aromas) <= 200 and aromas ~ '^[a-záéíóúñ ]+(,[a-záéíóúñ ]+){0,7}$');
+alter table public.bottles add column if not exists ref_id text check (ref_id ~ '^[a-z0-9-]{1,60}$');
+alter table public.bottles add column if not exists resena_publica boolean not null default false;
+alter table public.bottles add column if not exists cuerpo smallint check (cuerpo between 1 and 5);
+alter table public.bottles add column if not exists dulzor smallint check (dulzor between 1 and 5);
+alter table public.bottles add column if not exists acidez smallint check (acidez between 1 and 5);
+alter table public.bottles add column if not exists aromas text check (char_length(aromas) <= 200 and aromas ~ '^[a-záéíóúñ ]+(,[a-záéíóúñ ]+){0,7}$');
 create index if not exists bottles_ref_idx on public.bottles (ref_id);
 
 -- Lo que se ve en un perfil público: se añaden ref_id y la fecha en la que se apuntó (al final, para no romper la vista).
