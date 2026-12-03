@@ -67,19 +67,95 @@ async function cargarCarta() {
   } catch { return [[], new Map()]; }
 }
 
+// ── Comunidad ──
+// Aromas que se pueden marcar al puntuar (la base de datos solo acepta estos).
+const AROMAS = ['fruta roja', 'fruta negra', 'fruta blanca', 'cítricos', 'fruta tropical', 'frutos secos', 'flores', 'hierbas', 'especias',
+  'madera', 'vainilla', 'tostado', 'café', 'chocolate', 'caramelo', 'miel', 'ahumado', 'turba', 'mineral', 'pan', 'lúpulo', 'malta'];
+// Las tres barras del perfil de sabor: [campo, extremo bajo, extremo alto].
+const SABOR = [['cuerpo', 'Ligero', 'Con cuerpo'], ['dulzor', 'Seco', 'Dulce'], ['acidez', 'Suave', 'Ácido']];
+
+const sinAcentos = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+const numES = n => String(n).replace('.', ',');
+
+// Busca en La Biblioteca la ficha con ese nombre exacto (sin mirar mayúsculas ni tildes).
+function refPorNombre(nombre, lista) {
+  const k = sinAcentos(nombre);
+  const r = (lista || []).find(x => sinAcentos(x.nombre) === k);
+  return r ? r.id : null;
+}
+
+// Nota media de los socios por botella de La Biblioteca. Devuelve un mapa ref_id → {media, votos, …}.
+async function cargarNotas() {
+  if (!sb) return new Map();
+  const { data, error } = await sb.from('notas_comunidad').select('*');
+  return error ? new Map() : new Map(data.map(n => [n.ref_id, n]));
+}
+
+// «★ 8,4 · 12 notas» (o «Sin notas todavía»).
+function notaComunidad(n, grande) {
+  if (!n || !n.votos) return el('p', { class: 'nota-com sin-notas' + (grande ? ' grande' : '') }, 'Sin notas de socios todavía');
+  return el('p', { class: 'nota-com' + (grande ? ' grande' : ''), 'aria-label': 'Nota de los socios ' + numES(n.media) + ' sobre 10, ' + n.votos + (n.votos === 1 ? ' nota' : ' notas') },
+    el('span', { class: 'nc-n', 'aria-hidden': 'true' }, numES(n.media)),
+    el('span', { class: 'nc-t', 'aria-hidden': 'true' }, el('strong', {}, 'Nota de los socios'), n.votos + (n.votos === 1 ? ' nota' : ' notas')));
+}
+
 // Ficha de una botella de La Biblioteca, con los botones que se le pasen.
+// Si ref.nota existe (de cargarNotas), muestra la nota de la comunidad.
 function fichaRef(ref, ...acciones) {
+  const url = '/botella.html?id=' + encodeURIComponent(ref.id);
   return el('article', { class: 'ref', 'data-tipo': ref.tipo },
     ref.imagen && el('figure', { class: 'ref-img' },
-      el('img', { src: ref.imagen, alt: ref.nombre, loading: 'lazy', width: 400, height: 500 }),
+      el('a', { href: url, tabindex: '-1', 'aria-hidden': 'true' }, el('img', { src: ref.imagen, alt: '', loading: 'lazy', width: 400, height: 500 })),
       ref.credito && el('figcaption', {}, ref.fuente ? el('a', { href: ref.fuente, target: '_blank', rel: 'noopener' }, ref.credito) : ref.credito)
     ),
     el('p', { class: 'ref-tipo' }, ref.tipo),
-    el('h3', {}, ref.nombre),
+    el('h3', {}, el('a', { href: url, class: 'ref-link' }, ref.nombre)),
+    'nota' in ref && notaComunidad(ref.nota),
     ref.origen && el('p', { class: 'ref-origen' }, ref.origen),
     ref.texto && el('p', { class: 'ref-texto' }, ref.texto),
     ref.datos && ref.datos.length && el('ul', { class: 'ref-datos' }, ref.datos.map(d => el('li', {}, d))),
     ref.ficha && el('a', { class: 'ref-ficha', href: ref.ficha, target: '_blank', rel: 'noopener' }, (ref.fichaTexto || 'Ficha de cata') + ' ↗'),
     acciones.length ? el('div', { class: 'ref-acc' }, acciones) : null
   );
+}
+
+// ── Botón «+ Añadir a mi bar» (La Biblioteca y ficha de botella) ──
+// estadoBar() dice si hay sesión y qué botellas tiene ya en su bar.
+async function estadoBar() {
+  const estado = { sesion: null, mias: new Set() };
+  if (!sb) return estado;
+  estado.sesion = (await sb.auth.getSession()).data.session;
+  if (estado.sesion) {
+    const { data } = await sb.from('por_descorchar').select('ref_id');
+    estado.mias = new Set((data || []).map(x => x.ref_id));
+  }
+  return estado;
+}
+
+function botonBar(ref, estado, msg) {
+  if (!estado.sesion) return el('a', { class: 'pill outline mini', href: '/entrar.html' }, '+ Añadir a mi bar');
+  const b = el('button', { type: 'button', class: 'pill mini' }, '');
+  const pintar = () => {
+    const esta = estado.mias.has(ref.id);
+    b.textContent = esta ? '✓ En mi bar' : '+ Añadir a mi bar';
+    b.classList.toggle('wax', esta); b.classList.toggle('outline', !esta);
+    b.setAttribute('aria-pressed', esta);
+  };
+  b.addEventListener('click', async () => {
+    b.disabled = true;
+    const esta = estado.mias.has(ref.id);
+    const { error } = esta
+      ? await sb.from('por_descorchar').delete().eq('ref_id', ref.id).eq('user_id', estado.sesion.user.id)
+      : await sb.from('por_descorchar').insert({ ref_id: ref.id });
+    b.disabled = false;
+    if (error) return msg && say(msg, 'No se ha podido guardar. Inténtalo de nuevo en un momento.', 'err');
+    esta ? estado.mias.delete(ref.id) : estado.mias.add(ref.id);
+    if (msg) say(msg, esta ? '«' + ref.nombre + '» fuera de tu bar.' : '«' + ref.nombre + '» añadida a tu bar.', 'ok');
+    document.querySelectorAll('[data-bar-id="' + ref.id + '"]').forEach(x => x !== b && x.dispatchEvent(new Event('repintar')));
+    pintar();
+  });
+  b.dataset.barId = ref.id;
+  b.addEventListener('repintar', pintar);
+  pintar();
+  return b;
 }

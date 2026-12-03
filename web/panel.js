@@ -70,6 +70,24 @@
     scores.append(el('label', {}, el('input', { type: 'radio', name: 'score', value: i, required: i === 1 }), el('span', {}, String(i))));
   }
 
+  // ── Perfil de sabor (opcional): tres escalas del 1 al 5 y aromas ──
+  const saborBox = $('[data-sabor-barras]');
+  SABOR.forEach(([campo, bajo, alto]) => {
+    saborBox.append(el('fieldset', { class: 'escala' },
+      el('legend', {}, bajo + ' ↔ ' + alto),
+      el('span', { class: 'ext', 'aria-hidden': 'true' }, bajo),
+      el('div', { class: 'puntos' }, [1, 2, 3, 4, 5].map(v => el('label', {},
+        el('input', { type: 'radio', name: campo, value: v, 'aria-label': v === 1 ? bajo : v === 5 ? alto : v + ' de 5' }),
+        el('span', { 'aria-hidden': 'true' })))),
+      el('span', { class: 'ext', 'aria-hidden': 'true' }, alto)));
+  });
+  const aromasBox = $('[data-aromas]');
+  AROMAS.forEach(a => aromasBox.append(el('label', {}, el('input', { type: 'checkbox', name: 'aroma', value: a }), el('span', {}, a))));
+  aromasBox.addEventListener('change', () => {
+    const marcados = aromasBox.querySelectorAll('input:checked').length;
+    aromasBox.querySelectorAll('input:not(:checked)').forEach(i => { i.disabled = marcados >= 8; });
+  });
+
   // ── Foto de la botella (arriba del formulario): se reduce en el móvil antes de subirla ──
   let fotoBlob = null;
   const fotoPrev = $('[data-foto-prev]'), fotoQuitar = $('[data-foto-quitar]'), fotoZona = $('[data-foto-zona]'), galeriaTxt = $('[data-foto-galeria-txt]');
@@ -160,7 +178,6 @@
   nombre.setAttribute('aria-controls', 'b-sug');
   nombre.setAttribute('aria-expanded', 'false');
   nombre.setAttribute('autocomplete', 'off');
-  const sinAcentos = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   let cartaLista = null, opciones = [], activa = -1;
 
   function candidatas(q) {
@@ -235,6 +252,14 @@
       name: fb.name.value.trim(), kind: fb.kind.value, score: Number(score), drunk_on: fb.drunk_on.value,
       with_whom: fb.with_whom.value.trim() || null, place: fb.place.value.trim() || null, notes: fb.notes.value.trim() || null
     };
+    if (!cartaLista) cartaLista = (await cargarCarta())[0];
+    const extra = {
+      ref_id: fb.dataset.ref || refPorNombre(fila.name, cartaLista),
+      cuerpo: Number(fb.cuerpo.value) || null, dulzor: Number(fb.dulzor.value) || null, acidez: Number(fb.acidez.value) || null,
+      aromas: [...aromasBox.querySelectorAll('input:checked')].map(i => i.value),
+      resena_publica: fb.resena_publica.checked && !!fila.notes
+    };
+    if (!extra.aromas.length) extra.aromas = null;
     if (fotoBlob) {
       say(msg, 'Subiendo la foto…');
       const ruta = uid + '/' + crypto.randomUUID() + '.jpg';
@@ -243,7 +268,9 @@
       fila.photo_path = ruta;
       say(msg, 'Guardando…');
     }
-    const { error } = await sb.from('bottles').insert(fila);
+    let { error } = await sb.from('bottles').insert({ ...fila, ...extra });
+    // Si la base de datos todavía no tiene las columnas nuevas, se guarda sin ellas.
+    if (error && (error.code === 'PGRST204' || error.code === '42703')) ({ error } = await sb.from('bottles').insert(fila));
     if (error) {
       if (fila.photo_path) await sb.storage.from('fotos').remove([fila.photo_path]);
       return say(msg, 'No se ha podido guardar: ' + error.message, 'err');
@@ -251,7 +278,9 @@
     // Si venía de «Mi bar», ya la ha abierto: sale del bar.
     const deLista = fb.dataset.ref;
     if (deLista) { await sb.from('por_descorchar').delete().eq('ref_id', deLista).eq('user_id', uid); delete fb.dataset.ref; }
-    fb.reset(); quitarFoto(); fb.drunk_on.value = new Date().toISOString().slice(0, 10);
+    fb.reset(); quitarFoto(); $('[data-sabor]').open = false;
+    aromasBox.querySelectorAll('input').forEach(i => { i.disabled = false; });
+    fb.drunk_on.value = new Date().toISOString().slice(0, 10);
     say(msg, deLista ? 'Probada y guardada en tu diario.' : 'Guardada en tu diario.', 'ok');
     await Promise.all([cargarDiario(), cargarStats(), deLista && cargarLista()]);
   });
@@ -296,6 +325,7 @@
     const { data, error } = await sb.from('bottles').select('*').order('drunk_on', { ascending: false }).order('id', { ascending: false });
     if (error) { list.replaceChildren(el('li', { class: 'empty' }, 'No se ha podido cargar tu diario.')); return; }
     diario = data;
+    pintarGustos();
     if (!data.length) { list.replaceChildren(el('li', { class: 'empty' }, 'Todavía no has puntuado ninguna botella. Empieza arriba.')); return; }
     // Las fotos son privadas: se piden enlaces temporales (1 hora) solo para el dueño.
     const rutas = data.map(b => b.photo_path).filter(Boolean);
@@ -307,14 +337,73 @@
     list.replaceChildren(...data.map(b => el('li', {},
       el('span', { class: 'sc', 'aria-label': 'Nota ' + b.score }, String(b.score)),
       el('div', { class: 'bd' },
-        el('h3', {}, b.name),
+        el('h3', {}, b.ref_id ? el('a', { href: '/botella.html?id=' + encodeURIComponent(b.ref_id) }, b.name) : b.name),
         el('p', { class: 'meta' }, [b.kind, fecha(b.drunk_on), b.with_whom && 'con ' + b.with_whom, b.place && 'en ' + b.place].filter(Boolean).join(' · ')),
-        b.notes && el('p', { class: 'nt' }, b.notes),
+        b.notes && el('p', { class: 'nt' }, b.notes, b.resena_publica ? el('small', { class: 'pub' }, ' · reseña pública') : null),
+        b.aromas && b.aromas.length && el('ul', { class: 'etiquetas mini' }, b.aromas.map(a => el('li', {}, a))),
         fotos.get(b.photo_path) && el('a', { class: 'foto-diario', href: fotos.get(b.photo_path), target: '_blank', rel: 'noopener' },
           el('img', { src: fotos.get(b.photo_path), alt: 'Tu foto de ' + b.name, loading: 'lazy', width: 120, height: 150 }))
       ),
       el('button', { type: 'button', class: 'del', 'aria-label': 'Borrar ' + b.name, onclick: () => borrar(b) }, 'Borrar')
     )));
+  }
+
+  // ── Tus gustos: resumen de tu diario ──
+  function pintarGustos() {
+    const sec = $('[data-gustos-sec]'), box = $('[data-gustos]');
+    if (diario.length < 2) { sec.hidden = true; return; }
+    const porTipo = new Map();
+    diario.forEach(b => { const t = porTipo.get(b.kind) || []; t.push(b.score); porTipo.set(b.kind, t); });
+    const media = xs => xs.reduce((a, b) => a + b, 0) / xs.length;
+    const tipos = [...porTipo].map(([t, xs]) => ({ t, n: xs.length, m: media(xs) })).sort((a, b) => b.n - a.n);
+    const favorito = [...tipos].sort((a, b) => b.m - a.m || b.n - a.n)[0];
+    const cuenta = new Map();
+    diario.forEach(b => (b.aromas || []).forEach(a => cuenta.set(a, (cuenta.get(a) || 0) + 1)));
+    const aromasTop = [...cuenta].sort((a, b) => b[1] - a[1]).slice(0, 6);
+    const mejor = [...diario].sort((a, b) => b.score - a.score)[0];
+    const r1 = n => numES(Math.round(n * 10) / 10);
+    box.replaceChildren(
+      el('div', { class: 'gusto' }, el('small', {}, 'Lo que más bebes'), el('strong', {}, tipos[0].t), el('span', {}, tipos[0].n + (tipos[0].n === 1 ? ' botella' : ' botellas'))),
+      el('div', { class: 'gusto' }, el('small', {}, 'Lo que mejor puntúas'), el('strong', {}, favorito.t), el('span', {}, 'media ' + r1(favorito.m))),
+      el('div', { class: 'gusto' }, el('small', {}, 'Tu número 1'), el('strong', {}, mejor.name), el('span', {}, 'un ' + mejor.score)),
+      aromasTop.length ? el('div', { class: 'gusto ancho' }, el('small', {}, 'Tus aromas'),
+        el('ul', { class: 'etiquetas mini' }, aromasTop.map(([a, n]) => el('li', {}, a, el('small', {}, ' ×' + n))))) : null,
+      el('div', { class: 'gusto ancho' }, el('small', {}, 'Por tipo'),
+        el('ul', { class: 'por-tipo' }, tipos.map(x => el('li', {}, el('span', {}, x.t), el('span', { class: 'barrita', style: '--p:' + (x.m * 10) + '%' }), el('span', {}, r1(x.m))))))
+    );
+    sec.hidden = false;
+  }
+
+  // ── Tus amigos: lo último de los socios que sigues, con «¡Salud!» ──
+  async function cargarMuro() {
+    const list = $('[data-muro]');
+    const { data, error } = await sb.from('muro').select('*').order('created_at', { ascending: false }).limit(30);
+    if (error || !data.length) {
+      list.replaceChildren(el('li', { class: 'empty' }, 'Aún no sigues a nadie. Entra en el perfil de un socio (desde ', el('a', { href: '/ranking.html' }, 'Socios'), ') y pulsa «Seguir».'));
+      return;
+    }
+    list.replaceChildren(...data.map(m => {
+      const salud = el('button', { type: 'button', class: 'salud', 'aria-pressed': String(m.mio) }, '');
+      const pintar = () => { salud.textContent = '🥂 ¡Salud!' + (m.salud ? ' · ' + m.salud : ''); salud.setAttribute('aria-pressed', String(m.mio)); salud.classList.toggle('on', m.mio); };
+      salud.addEventListener('click', async () => {
+        salud.disabled = true;
+        const { error: e } = m.mio
+          ? await sb.from('brindis').delete().eq('bottle_id', m.id).eq('user_id', uid)
+          : await sb.from('brindis').insert({ bottle_id: m.id });
+        salud.disabled = false;
+        if (e) return;
+        m.salud += m.mio ? -1 : 1; m.mio = !m.mio; pintar();
+      });
+      pintar();
+      return el('li', {},
+        el('span', { class: 'sc', 'aria-label': 'Nota ' + m.score }, String(m.score)),
+        el('div', { class: 'bd' },
+          el('p', { class: 'quien' }, el('a', { href: '/perfil.html?u=' + encodeURIComponent(m.username) }, '@' + m.username), ' ha probado'),
+          el('h3', {}, m.ref_id ? el('a', { href: '/botella.html?id=' + encodeURIComponent(m.ref_id) }, m.name) : m.name),
+          el('p', { class: 'meta' }, m.kind + ' · ' + fecha(m.drunk_on)),
+          m.resena && el('p', { class: 'nt' }, m.resena),
+          salud));
+    }));
   }
 
   async function borrar(b) {
@@ -355,5 +444,14 @@
     await cargarPerfil();
   });
 
-  await Promise.all([cargarPerfil(), cargarDiario(), cargarLista()]);
+  await Promise.all([cargarPerfil(), cargarDiario(), cargarLista(), cargarMuro()]);
+
+  // Viene de «¡La he probado!» en la ficha de una botella
+  const refURL = new URLSearchParams(location.search).get('ref');
+  if (refURL) {
+    if (!carta.size) carta = (await cargarCarta())[1];
+    const r = carta.get(refURL);
+    if (r) probada(r);
+    history.replaceState(null, '', '/panel.html');
+  }
 })();

@@ -2,49 +2,36 @@
 (async function () {
   const box = document.querySelector('[data-carta]');
   const msg = document.querySelector('[data-msg]');
-  const [carta] = await cargarCarta();
+  const [[carta], notas] = await Promise.all([cargarCarta(), cargarNotas()]);
+  carta.forEach(r => { r.nota = notas.get(r.id) || null; });
   if (!carta.length) return box.replaceChildren(el('p', { class: 'small' }, 'La Biblioteca está vacía por ahora. Vuelve pronto.'));
 
-  // ¿Hay sesión? Entonces sabemos qué tiene ya en su lista.
-  let sesion = null, mias = new Set();
-  if (sb) {
-    sesion = (await sb.auth.getSession()).data.session;
-    if (sesion) {
-      const { data } = await sb.from('por_descorchar').select('ref_id');
-      mias = new Set((data || []).map(x => x.ref_id));
-    }
-  }
-
-  function boton(ref) {
-    if (!sesion) return el('a', { class: 'pill outline mini', href: '/entrar.html' }, '+ Añadir a mi bar');
-    const b = el('button', { type: 'button', class: 'pill mini' }, '');
-    const pintar = () => {
-      const esta = mias.has(ref.id);
-      b.textContent = esta ? '✓ En mi bar' : '+ Añadir a mi bar';
-      b.classList.toggle('wax', esta); b.classList.toggle('outline', !esta);
-      b.setAttribute('aria-pressed', esta);
-    };
-    b.addEventListener('click', async () => {
-      b.disabled = true;
-      const esta = mias.has(ref.id);
-      const { error } = esta
-        ? await sb.from('por_descorchar').delete().eq('ref_id', ref.id).eq('user_id', sesion.user.id)
-        : await sb.from('por_descorchar').insert({ ref_id: ref.id });
-      b.disabled = false;
-      if (error) return say(msg, 'No se ha podido guardar. Inténtalo de nuevo en un momento.', 'err');
-      esta ? mias.delete(ref.id) : mias.add(ref.id);
-      say(msg, esta ? '«' + ref.nombre + '» fuera de tu bar.' : '«' + ref.nombre + '» añadida a tu bar.', 'ok');
-      pintar();
-    });
-    pintar();
-    return b;
-  }
+  const bar = await estadoBar();
+  const boton = ref => botonBar(ref, bar, msg);
 
   // Una fila por tipo, en el orden de siempre (tinto, blanco, rosado…).
   const tipos = [...new Set([...KINDS, ...carta.map(r => r.tipo)])].filter(t => carta.some(r => r.tipo === t));
-  box.replaceChildren(...tipos.map(t => el('section', { class: 'fila' },
-    el('h2', {}, t[0].toUpperCase() + t.slice(1)),
-    el('div', { class: 'refs' }, carta.filter(r => r.tipo === t).map(r => fichaRef(r, boton(r))))
-  )));
-  if (!sesion) say(msg, 'Entra en tu cuenta para añadir botellas a tu bar.');
+  const nombreTipo = t => t[0].toUpperCase() + t.slice(1);
+  const ancla = t => 'tipo-' + sinAcentos(t).replace(/\s+/g, '-');
+  // Top de los socios: las mejor puntuadas por la comunidad.
+  const top = carta.filter(r => r.nota && r.nota.votos).sort((a, b) => b.nota.media - a.nota.media || b.nota.votos - a.nota.votos).slice(0, 10);
+  box.replaceChildren(
+    el('nav', { class: 'chips', 'aria-label': 'Tipos de bebida' },
+      top.length ? el('a', { href: '#top' }, '★ Top socios') : null,
+      tipos.map(t => el('a', { href: '#' + ancla(t) }, nombreTipo(t)))),
+    top.length ? el('section', { class: 'fila top-fila', id: 'top' },
+      el('h2', {}, 'Top de los socios'),
+      el('p', { class: 'small' }, 'Las botellas con mejor nota media de la comunidad 123bottles.'),
+      el('div', { class: 'refs' }, top.map((r, i) => {
+        const f = fichaRef(r, boton(r));
+        f.prepend(el('span', { class: 'puesto', 'aria-label': 'Puesto ' + (i + 1) }, '#' + (i + 1)));
+        return f;
+      }))
+    ) : null,
+    ...tipos.map(t => el('section', { class: 'fila', id: ancla(t) },
+      el('h2', {}, nombreTipo(t)),
+      el('div', { class: 'refs' }, carta.filter(r => r.tipo === t).map(r => fichaRef(r, boton(r))))
+    ))
+  );
+  if (!bar.sesion) say(msg, 'Entra en tu cuenta para añadir botellas a tu bar.');
 })();

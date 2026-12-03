@@ -14,12 +14,50 @@
   const [{ data: p }, { data: r }, { data: botellas }, { data: lista }, [, carta]] = await Promise.all([
     sb.from('profiles').select('*').eq('username', username).maybeSingle(),
     sb.from('ranking').select('puesto,botellas,nota_media').eq('username', username).maybeSingle(),
-    sb.from('diario_publico').select('name,kind,score,drunk_on').eq('username', username).order('drunk_on', { ascending: false }).limit(100),
+    sb.from('diario_publico').select('*').eq('username', username).order('drunk_on', { ascending: false }).limit(100),
     sb.from('por_descorchar_publico').select('ref_id').eq('username', username).order('created_at', { ascending: false }),
     cargarCarta()
   ]);
   const pendientes = (lista || []).map(x => carta.get(x.ref_id)).filter(Boolean);
   if (!p || !p.is_public) return noExiste();
+
+  // Seguir: contadores y botón (si hay sesión y no es mi propio perfil)
+  const [{ data: cuentas }, { data: { session } }] = await Promise.all([
+    sb.from('seguidores_publico').select('seguidores,siguiendo').eq('username', username).maybeSingle(),
+    sb.auth.getSession()
+  ]);
+  let sigo = false;
+  if (session && session.user.id !== p.id) {
+    const { data: s } = await sb.from('seguimientos').select('seguido').eq('seguidor', session.user.id).eq('seguido', p.id).maybeSingle();
+    sigo = !!s;
+  }
+  const seguidoresTxt = el('span', {});
+  let nSeg = cuentas ? cuentas.seguidores : 0;
+  const pintarCuentas = () => {
+    seguidoresTxt.replaceChildren(el('strong', {}, String(nSeg)), nSeg === 1 ? ' seguidor' : ' seguidores',
+      cuentas ? [' · ', el('strong', {}, String(cuentas.siguiendo)), ' siguiendo'] : null);
+  };
+  pintarCuentas();
+  let seguir = null;
+  if (!session) seguir = el('a', { class: 'pill wax', href: '/entrar.html' }, 'Seguir');
+  else if (session.user.id !== p.id) {
+    seguir = el('button', { type: 'button', class: 'pill' }, '');
+    const pintar = () => {
+      seguir.textContent = sigo ? '✓ Siguiendo' : 'Seguir';
+      seguir.className = 'pill ' + (sigo ? 'outline' : 'wax');
+      seguir.setAttribute('aria-pressed', String(sigo));
+    };
+    seguir.addEventListener('click', async () => {
+      seguir.disabled = true;
+      const { error } = sigo
+        ? await sb.from('seguimientos').delete().eq('seguidor', session.user.id).eq('seguido', p.id)
+        : await sb.from('seguimientos').insert({ seguido: p.id });
+      seguir.disabled = false;
+      if (error) return;
+      nSeg += sigo ? -1 : 1; sigo = !sigo; pintar(); pintarCuentas();
+    });
+    pintar();
+  }
 
   const nombre = p.display_name || p.username;
   document.title = nombre + ' — 123bottles';
@@ -32,14 +70,16 @@
       r && el('p', { class: 'stats' },
         el('strong', {}, 'Puesto #' + r.puesto), ' en la comunidad · ',
         el('strong', {}, String(r.botellas)), r.botellas === 1 ? ' botella' : ' botellas',
-        r.nota_media != null ? ' · nota media ' + r.nota_media : '')
+        r.nota_media != null ? ' · nota media ' + r.nota_media : ''),
+      el('p', { class: 'small seguidores' }, seguidoresTxt),
+      seguir && el('p', { class: 'ctas' }, seguir)
     ),
     el('section', {},
       el('h2', {}, 'Su diario'),
       botellas && botellas.length
         ? el('ol', { class: 'diary' }, botellas.map(b => el('li', {},
             el('span', { class: 'sc', 'aria-label': 'Nota ' + b.score }, String(b.score)),
-            el('div', { class: 'bd' }, el('h3', {}, b.name), el('p', { class: 'meta' }, b.kind + ' · ' + fecha(b.drunk_on)))
+            el('div', { class: 'bd' }, el('h3', {}, b.ref_id ? el('a', { href: '/botella.html?id=' + encodeURIComponent(b.ref_id) }, b.name) : b.name), el('p', { class: 'meta' }, b.kind + ' · ' + fecha(b.drunk_on)))
           )))
         : el('p', { class: 'small' }, 'Todavía no ha puntuado ninguna botella.')
     ),

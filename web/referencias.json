@@ -6,7 +6,12 @@
   "origen": "Rioja · López de Heredia",
   "texto": "Rioja clásico de largas crianzas. De los que hay que probar al menos una vez.",
   "imagen": "/carta/vina-tondonia-reserva.jpg",
-  "foto": true
+  "foto": true,
+  "maridaje": [
+   "Cordero asado",
+   "Setas y caza",
+   "Quesos curados"
+  ]
  },
  {
   "id": "pago-de-carraovejas",
@@ -22,7 +27,12 @@
   ],
   "ficha": "https://www.pagodecarraovejas.com/wp-content/uploads/2024/10/Pago-de-Carraovejas-2022-ES-ENG.pdf",
   "foto": true,
-  "credito": "Imagen: Pago de Carraovejas"
+  "credito": "Imagen: Pago de Carraovejas",
+  "maridaje": [
+   "Lechazo asado",
+   "Carnes rojas a la brasa",
+   "Embutidos ibéricos"
+  ]
  },
  {
   "id": "marques-de-riscal-reserva",
@@ -39,7 +49,12 @@
   ],
   "ficha": "https://marquesderiscal.com/public/Attachment/2025/3/marqusderiscalreserva2020esp.pdf",
   "credito": "Imagen: Marqués de Riscal",
-  "foto": true
+  "foto": true,
+  "maridaje": [
+   "Chuletillas al sarmiento",
+   "Guisos de carne",
+   "Queso manchego"
+  ]
  },
  {
   "id": "pazo-de-senorans",
@@ -47,7 +62,12 @@
   "tipo": "vino blanco",
   "origen": "Rías Baixas",
   "texto": "Albariño fresco y aromático. Perfecto con marisco.",
-  "imagen": "/carta/pazo-de-senorans.svg"
+  "imagen": "/carta/pazo-de-senorans.svg",
+  "maridaje": [
+   "Marisco",
+   "Pescado a la plancha",
+   "Pulpo a la gallega"
+  ]
  },
  {
   "id": "jose-pariente-verdejo",
@@ -64,7 +84,12 @@
   ],
   "ficha": "https://cdn.shopify.com/s/files/1/0402/7161/0019/files/Jose_Pariente_Verdejo_2019.pdf",
   "credito": "Imagen: Bodegas José Pariente",
-  "foto": true
+  "foto": true,
+  "maridaje": [
+   "Ensaladas",
+   "Pescado blanco",
+   "Arroces de verduras"
+  ]
  },
  {
   "id": "muga-rosado",
@@ -80,7 +105,12 @@
   ],
   "ficha": "https://www.bodegasmuga.com/esp/los_vinos/pdfs/muga-rosado-2024-esp.pdf",
   "credito": "Imagen: Bodegas Muga",
-  "foto": true
+  "foto": true,
+  "maridaje": [
+   "Aperitivos",
+   "Pasta y arroces",
+   "Cocina asiática suave"
+  ]
  },
  {
   "id": "gramona-iii-lustros",
@@ -97,7 +127,12 @@
   ],
   "ficha": "https://cdn.shopify.com/s/files/1/0534/5358/6604/files/gramona_IIIlustros_esp.pdf",
   "credito": "Imagen: Gramona",
-  "foto": true
+  "foto": true,
+  "maridaje": [
+   "Ostras y marisco",
+   "Jamón ibérico",
+   "Arroces y pescados"
+  ]
  },
  {
   "id": "recaredo-terrers",
@@ -115,7 +150,12 @@
   "ficha": "https://www.recaredo.com/recaredo-terrers/",
   "fichaTexto": "Ficha oficial",
   "credito": "Imagen: Recaredo",
-  "foto": true
+  "foto": true,
+  "maridaje": [
+   "Aperitivos",
+   "Pescado y marisco",
+   "Aves"
+  ]
  },
  {
   "id": "lagavulin-16",
@@ -132,7 +172,12 @@
   "ficha": "https://www.malts.com/en-gb/products/lagavulin-16-year-old-single-malt-scotch-whisky-70cl",
   "fichaTexto": "Ficha oficial",
   "credito": "Imagen: Lagavulin",
-  "foto": true
+  "foto": true,
+  "maridaje": [
+   "Chocolate negro",
+   "Quesos azules",
+   "Salmón ahumado"
+  ]
  },
  {
   "id": "glenfiddich-12",
@@ -148,7 +193,12 @@
   ],
   "ficha": "https://www.glenfiddich.com/en-gb/all-products/flagship-collection/12-year-old/",
   "fichaTexto": "Web oficial",
-  "credito": "Imagen: Glenfiddich"
+  "credito": "Imagen: Glenfiddich",
+  "maridaje": [
+   "Frutos secos",
+   "Postres de manzana",
+   "Quesos suaves"
+  ]
  },
  {
   "id": "ron-zacapa-23",
@@ -164,7 +214,12 @@
   "ficha": "https://www.zacaparum.com/",
   "fichaTexto": "Web oficial",
   "credito": "Imagen: Ron Zacapa",
-  "foto": true
+  "foto": true,
+  "maridaje": [
+   "Chocolate",
+   "Postres de caramelo",
+   "Puros (para quien fume)"
+  ]
  },
  {
   "id": "gin-mare",
@@ -179,7 +234,12 @@
   "ficha": "https://www.ginmare.com/",
   "fichaTexto": "Web oficial",
   "credito": "Imagen: Gin Mare",
-  "foto": true
+  "foto": true,
+  "maridaje": [
+   "Tónica con romero",
+   "Aperitivos mediterráneos",
+   "Aceitunas y anchoas"
+  ]
  },
  {
   "id": "alhambra-reserva-1925",
@@ -195,7 +255,12 @@
   "ficha": "https://www.cervezasalhambra.com/nuestras-cervezas/alhambra-reserva-1925",
   "fichaTexto": "Web oficial",
   "credito": "Imagen: Cervezas Alhambra",
-  "foto": true
+  "foto": true,
+  "maridaje": [
+   "Tapas",
+   "Carnes a la brasa",
+   "Quesos semicurados"
+  ]
  },
  {
   "id": "estrella-galicia-1906",
@@ -210,6 +275,11 @@
   "ficha": "https://estrellagalicia.com/gb/?p=745",
   "fichaTexto": "Web oficial",
   "credito": "Imagen: Estrella Galicia",
-  "foto": true
+  "foto": true,
+  "maridaje": [
+   "Hamburguesas",
+   "Embutidos",
+   "Pimientos de Padrón"
+  ]
  }
 ]

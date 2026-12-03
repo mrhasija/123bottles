@@ -289,3 +289,97 @@ fieldset.field legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0
 .foto-estado.buscando{color:var(--muted);animation:latido 1.4s ease-in-out infinite}
 @keyframes latido{50%{opacity:.45}}
 @media (prefers-reduced-motion:reduce){.foto-estado.buscando{animation:none}}
+
+/* ── Comunidad (estilo Vivino) ── */
+.ref{position:relative}
+.ref-link{color:inherit;text-decoration:none}
+.ref-link:hover{text-decoration:underline;text-underline-offset:3px}
+.ref .puesto{position:absolute;z-index:2;top:12px;left:12px;background:var(--wax);color:#fff;font-family:var(--display);font-weight:900;font-size:20px;line-height:1;padding:6px 10px;border-radius:999px}
+.nota-com{display:flex;align-items:center;gap:10px;margin:4px 0 2px}
+.nota-com .nc-n{font-family:var(--display);font-weight:900;font-size:30px;line-height:1;color:#fff;background:var(--wax);border-radius:10px;padding:6px 9px;min-width:52px;text-align:center}
+.nota-com .nc-t{display:flex;flex-direction:column;font-size:13.5px;color:var(--muted);line-height:1.25}
+.nota-com .nc-t strong{color:var(--ink);font-size:14px}
+.nota-com.sin-notas{font-size:13.5px;color:var(--muted)}
+.nota-com.grande .nc-n{font-size:44px;padding:8px 12px;min-width:76px}
+.nota-com.grande .nc-t{font-size:15px}
+.nota-com.grande .nc-t strong{font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.chips a{padding:8px 16px;border:2px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:var(--paper)}
+.chips a:hover{background:var(--ink);color:var(--water)}
+.carta .top-fila h2{border-bottom-color:var(--wax)}
+
+/* Ficha de botella */
+.migas a{color:var(--glass)}
+.ficha{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:clamp(24px,5vw,56px);align-items:start;margin-top:12px}
+.ficha-img{margin:0;border-radius:16px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.ficha-img img{display:block;width:100%;height:auto}
+.ficha-img figcaption{font-size:12px;color:var(--muted);padding:6px 10px}
+.ficha-info{display:flex;flex-direction:column;gap:10px}
+.ficha-info h1{margin:0}
+.ficha-info .ref-datos{max-width:46ch}
+.ficha-bloques{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.bloque h3{font-size:17px;margin-top:18px}
+.sabor-barra{display:grid;grid-template-columns:80px 1fr 80px;gap:12px;align-items:center;font-size:14px;color:var(--ink-2);margin-top:14px}
+.sabor-barra span:last-child{text-align:right}
+.sabor-barra .linea{position:relative;height:8px;border-radius:999px;background:var(--water);border:1px solid var(--line)}
+.sabor-barra .punto{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--wax);box-shadow:0 0 0 3px var(--paper)}
+.etiquetas{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.etiquetas li{background:var(--water);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.etiquetas li small{color:var(--muted)}
+.etiquetas.mini li{font-size:13px;padding:2px 10px}
+.maridaje{margin:12px 0 0;padding-left:20px;line-height:1.9}
+.resenas h3 a{color:inherit}
+.resenas .real,.muro .real{font-style:italic;font-weight:400;color:var(--muted);font-size:15px}
+@media (max-width:700px){.ficha{grid-template-columns:1fr}.ficha-img{max-width:300px}}
+
+/* Formulario: perfil de sabor y aromas */
+.sabor-pick{border:2px solid var(--line-2);border-radius:12px;padding:0 16px;background:var(--water)}
+.sabor-pick[open]{padding-bottom:16px}
+.sabor-pick summary{cursor:pointer;font-weight:600;padding:14px 0;list-style-position:inside}
+.sabor-pick summary small{font-weight:400;color:var(--muted)}
+.escala{border:0;margin:10px 0 0;padding:0;display:grid;grid-template-columns:90px auto 90px;gap:12px;align-items:center}
+.escala legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.escala .ext{font-size:14px;color:var(--ink-2)}
+.escala .ext:last-child{text-align:left}
+.escala .ext:first-of-type{text-align:right}
+.escala .puntos{display:flex;gap:10px}
+.escala .puntos label{cursor:pointer;display:block}
+.escala .puntos input{position:absolute;opacity:0;width:1px;height:1px}
+.escala .puntos span{display:block;width:32px;height:32px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);transition:background-color 120ms ease,transform 120ms ease}
+.escala .puntos input:checked + span{background:var(--wax);border-color:var(--wax);transform:scale(1.1)}
+.escala .puntos input:focus-visible + span{outline:3px solid var(--glass);outline-offset:2px}
+.aromas-pick{border:0;margin:18px 0 0;padding:0}
+.aromas-pick legend{font-size:15px;font-weight:500;padding:0}
+.aromas-pick legend small{color:var(--muted);font-weight:400}
+.etiquetas.elegir label{cursor:pointer}
+.etiquetas.elegir input{position:absolute;opacity:0;width:1px;height:1px}
+.etiquetas.elegir span{display:block;background:var(--paper);border:1.5px solid var(--line-2);border-radius:999px;padding:6px 14px;font-size:14px}
+.etiquetas.elegir input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--water)}
+.etiquetas.elegir input:focus-visible + span{outline:3px solid var(--glass);outline-offset:2px}
+.etiquetas.elegir input:disabled + span{opacity:.4;cursor:not-allowed}
+.diary .pub{color:var(--glass);font-weight:500}
+@media (max-width:520px){.escala{grid-template-columns:1fr;gap:4px}.escala .ext{display:none}.escala legend{position:static;width:auto;height:auto;clip:auto;font-size:14px}}
+
+/* Tus gustos */
+.gustos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+.gusto{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:2px}
+.gusto small{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.gusto strong{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.1;text-transform:capitalize}
+.gusto > span{font-size:15px;color:var(--ink-2)}
+.gusto.ancho{grid-column:1/-1}
+.por-tipo{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.por-tipo li{display:grid;grid-template-columns:110px 1fr 36px;gap:12px;align-items:center;font-size:15px;text-transform:capitalize}
+.por-tipo .barrita{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--wax) var(--p),var(--water) var(--p));border:1px solid var(--line)}
+
+/* Tus amigos y seguir */
+.muro .quien{font-size:14px;color:var(--muted)}
+.muro .quien a{color:var(--ink);font-weight:600}
+.muro h3 a{color:inherit}
+.salud{margin-top:10px;background:var(--paper);border:1.5px solid var(--line-2);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+.salud.on{background:var(--wax);border-color:var(--wax);color:#fff}
+.salud:hover{border-color:var(--ink)}
+.seguidores{margin-top:6px}
+.diary .etiquetas li{display:block;padding:2px 10px;border-top:1px solid var(--line);border:1px solid var(--line)}
+.field .check input{min-height:0;padding:0;border:0}
+.escala{grid-template-columns:90px max-content 90px;justify-content:start}
+.etiquetas.elegir input,.escala .puntos input{min-height:0;padding:0;border:0}
