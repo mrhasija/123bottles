@@ -403,17 +403,19 @@
       const { data: firmadas } = await sb.storage.from('fotos').createSignedUrls(rutas, 3600);
       (firmadas || []).forEach(f => f.signedUrl && fotos.set(f.path, f.signedUrl));
     }
-    list.replaceChildren(...data.map(b => el('li', {},
-      el('span', { class: 'sc', 'aria-label': 'Nota ' + b.score }, String(b.score)),
+    if (!carta.size) carta = (await cargarCarta())[1];
+    list.replaceChildren(...data.map(b => el('li', { class: 'eval' },
+      columnaExpertos(refDeBotella(b, carta)),
       el('div', { class: 'bd' },
         el('h3', {}, b.ref_id ? el('a', { href: '/botella.html?id=' + encodeURIComponent(b.ref_id) }, b.name) : b.name),
         el('p', { class: 'meta' }, [b.kind, fecha(b.drunk_on), b.with_whom && 'con ' + b.with_whom, b.place && 'en ' + b.place].filter(Boolean).join(' · ')),
         b.notes && el('p', { class: 'nt' }, b.notes, b.resena_publica ? el('small', { class: 'pub' }, ' · reseña pública') : null),
         listaAromas(b.aromas).length ? el('ul', { class: 'etiquetas mini' }, listaAromas(b.aromas).map(a => el('li', {}, a))) : null,
         fotos.get(b.photo_path) && el('a', { class: 'foto-diario', href: fotos.get(b.photo_path), target: '_blank', rel: 'noopener' },
-          el('img', { src: fotos.get(b.photo_path), alt: 'Tu foto de ' + b.name, loading: 'lazy', width: 120, height: 150 }))
+          el('img', { src: fotos.get(b.photo_path), alt: 'Tu foto de ' + b.name, loading: 'lazy', width: 120, height: 150 })),
+        el('button', { type: 'button', class: 'del', 'aria-label': 'Borrar ' + b.name, onclick: () => borrar(b) }, 'Borrar')
       ),
-      el('button', { type: 'button', class: 'del', 'aria-label': 'Borrar ' + b.name, onclick: () => borrar(b) }, 'Borrar')
+      notaSocio(b.score, 'Tu nota')
     )));
   }
 
@@ -477,6 +479,7 @@
   // ── Tus amigos: lo último de los socios que sigues, con «¡Salud!» ──
   async function cargarMuro() {
     const list = $('[data-muro]');
+    if (!carta.size) carta = (await cargarCarta())[1];
     const { data, error } = await sb.from('muro').select('*').order('created_at', { ascending: false }).limit(30);
     if (error || !data.length) {
       list.replaceChildren(el('li', { class: 'empty' }, 'Aún no sigues a nadie. Entra en el perfil de un socio (desde ', el('a', { href: '/ranking.html' }, 'Socios'), ') y pulsa «Seguir».'));
@@ -495,14 +498,15 @@
         m.salud += m.mio ? -1 : 1; m.mio = !m.mio; pintar();
       });
       pintar();
-      return el('li', {},
-        el('span', { class: 'sc', 'aria-label': 'Nota ' + m.score }, String(m.score)),
+      return el('li', { class: 'eval' },
+        columnaExpertos(refDeBotella(m, carta)),
         el('div', { class: 'bd' },
           el('p', { class: 'quien' }, el('a', { href: '/perfil.html?u=' + encodeURIComponent(m.username) }, '@' + m.username), ' ha probado'),
           el('h3', {}, m.ref_id ? el('a', { href: '/botella.html?id=' + encodeURIComponent(m.ref_id) }, m.name) : m.name),
           el('p', { class: 'meta' }, m.kind + ' · ' + fecha(m.drunk_on)),
           m.resena && el('p', { class: 'nt' }, m.resena),
-          salud));
+          salud),
+        notaSocio(m.score, '@' + m.username));
     }));
   }
 

@@ -11,6 +11,26 @@
    "Cordero asado",
    "Setas y caza",
    "Quesos curados"
+  ],
+  "expertos": [
+   {
+    "fuente": "Robert Parker",
+    "nota": 95,
+    "anada": "2012",
+    "url": "https://www.bbr.com/products-20121152566-2012-vina-tondonia-tinto-reserva-bodegas-r-lopez-de-heredia-rioja-spain"
+   },
+   {
+    "fuente": "Guía Peñín",
+    "nota": 94,
+    "anada": "2012",
+    "url": "https://guiapenin.wine/guide/wine/vina_tondonia_2012_t_r/en"
+   },
+   {
+    "fuente": "James Suckling",
+    "nota": 96,
+    "anada": "2012",
+    "url": "https://www.jamessuckling.com/tasting-notes/270193/lopez-de-heredia-rioja-vina-tondonia-reserva-2012"
+   }
   ]
  },
  {
@@ -32,6 +52,26 @@
    "Lechazo asado",
    "Carnes rojas a la brasa",
    "Embutidos ibéricos"
+  ],
+  "expertos": [
+   {
+    "fuente": "Robert Parker",
+    "nota": 92,
+    "anada": "2022",
+    "url": "https://www.gourmethunters.com/es/Pago+de+Carraovejas+2022"
+   },
+   {
+    "fuente": "Guía Peñín",
+    "nota": 92,
+    "anada": "2022",
+    "url": "https://guiapenin.wine/guide/wine/pago_de_carraovejas_2022_t/en"
+   },
+   {
+    "fuente": "James Suckling",
+    "nota": 93,
+    "anada": "2022",
+    "url": "https://www.jamessuckling.com/tasting-notes/271881/pago-de-carraovejas-ribera-del-duero-2022"
+   }
   ]
  },
  {
@@ -54,6 +94,20 @@
    "Chuletillas al sarmiento",
    "Guisos de carne",
    "Queso manchego"
+  ],
+  "expertos": [
+   {
+    "fuente": "Guía Peñín",
+    "nota": 93,
+    "anada": "2020",
+    "url": "https://guiapenin.wine/guide/wine/marques_de_riscal_2020_t_r/en"
+   },
+   {
+    "fuente": "James Suckling",
+    "nota": 94,
+    "anada": "2020",
+    "url": "https://marquesderiscal.com/public/Attachment/2025/3/marqusderiscalreserva2020esp.pdf"
+   }
   ]
  },
  {
@@ -67,6 +121,20 @@
    "Marisco",
    "Pescado a la plancha",
    "Pulpo a la gallega"
+  ],
+  "expertos": [
+   {
+    "fuente": "Robert Parker",
+    "nota": 91,
+    "anada": "2023",
+    "url": "https://www.sokolin.com/2023-pazo-senorans-albarino"
+   },
+   {
+    "fuente": "Vinous",
+    "nota": 94,
+    "anada": "2023",
+    "url": "https://morrellwine.com/wines/Pazo-de-Senorans-Albarino-2023-w5266794tm"
+   }
   ]
  },
  {
@@ -110,6 +178,14 @@
    "Aperitivos",
    "Pasta y arroces",
    "Cocina asiática suave"
+  ],
+  "expertos": [
+   {
+    "fuente": "James Suckling",
+    "nota": 91,
+    "anada": "2024",
+    "url": "https://bottlebarn.com/collections/spain/products/2024-bodegas-muga-rioja-rosado"
+   }
   ]
  },
  {
@@ -132,6 +208,20 @@
    "Ostras y marisco",
    "Jamón ibérico",
    "Arroces y pescados"
+  ],
+  "expertos": [
+   {
+    "fuente": "Guía Peñín",
+    "nota": 94,
+    "anada": "2013",
+    "url": "https://cdn.shopify.com/s/files/1/0534/5358/6604/files/gramona_IIIlustros_esp.pdf"
+   },
+   {
+    "fuente": "Falstaff",
+    "nota": 94,
+    "anada": "2013",
+    "url": "https://www.falstaff.com/en/wines/gramona-2013-gramona-celler-batlle-corpinnat"
+   }
   ]
  },
  {
@@ -155,6 +245,14 @@
    "Aperitivos",
    "Pescado y marisco",
    "Aves"
+  ],
+  "expertos": [
+   {
+    "fuente": "Robert Parker",
+    "nota": 94,
+    "anada": "2021",
+    "url": "https://www.enterwine.com/en/recaredo-terrers-brut-nature-2021"
+   }
   ]
  },
  {
@@ -198,6 +296,20 @@
    "Frutos secos",
    "Postres de manzana",
    "Quesos suaves"
+  ],
+  "expertos": [
+   {
+    "fuente": "Whisky Advocate",
+    "nota": 86,
+    "anada": "2013",
+    "url": "https://whiskyadvocate.com/Glenfiddich-12-year-old-40"
+   },
+   {
+    "fuente": "IWSC",
+    "premio": "Oro",
+    "anada": "2014",
+    "url": "https://glenfiddich.com/in/collection/core-range/12-year-old"
+   }
   ]
  },
  {
@@ -219,6 +331,13 @@
    "Chocolate",
    "Postres de caramelo",
    "Puros (para quien fume)"
+  ],
+  "expertos": [
+   {
+    "fuente": "Falstaff",
+    "nota": 93,
+    "url": "https://www.falstaff.com/en/spirits/zacapa-ron-zacapa-solera-sistema-23"
+   }
   ]
  },
  {
@@ -260,6 +379,14 @@
    "Tapas",
    "Carnes a la brasa",
    "Quesos semicurados"
+  ],
+  "expertos": [
+   {
+    "fuente": "World Beer Awards",
+    "premio": "Mejor de España",
+    "anada": "2016",
+    "url": "https://cervezasalhambra.com/en/nuestras-cervezas/alhambra-reserva-1925"
+   }
   ]
  },
  {
@@ -280,6 +407,15 @@
    "Hamburguesas",
    "Embutidos",
    "Pimientos de Padrón"
+  ],
+  "expertos": [
+   {
+    "fuente": "World Beer Challenge",
+    "nota": 95.3,
+    "premio": "Oro",
+    "anada": "2017",
+    "url": "https://corporacionhijosderivera.com/en/a-prize-filled-2017-for-the-1906-family"
+   }
   ]
  }
 ]

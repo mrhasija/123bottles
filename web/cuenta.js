@@ -106,6 +106,36 @@ function notaComunidad(n, grande) {
     el('span', { class: 'nc-t', 'aria-hidden': 'true' }, el('strong', {}, 'Nota de los socios'), n.votos + (n.votos === 1 ? ' nota' : ' notas')));
 }
 
+// ── Puntuaciones de expertos (Parker, Peñín, Suckling…) de las botellas de La Biblioteca ──
+const CORTO = { 'Robert Parker': 'Parker', 'Guía Peñín': 'Peñín', 'James Suckling': 'Suckling', 'Whisky Advocate': 'W. Advocate',
+  'World Beer Awards': 'World Beer Awards', 'World Beer Challenge': 'World Beer Ch.' };
+function chipExperto(x) {
+  const titulo = x.fuente + (x.anada ? ' · ' + (/^\d{4}$/.test(x.anada) ? 'añada/año ' : '') + x.anada : '') + ' (abre la fuente)';
+  return el('a', { class: 'exp', href: x.url, target: '_blank', rel: 'noopener', title: titulo },
+    el('strong', {}, x.nota != null ? numES(x.nota) : x.premio),
+    el('small', {}, (CORTO[x.fuente] || x.fuente) + (x.nota != null && x.premio ? ' · ' + x.premio : '')));
+}
+// La ficha de La Biblioteca de una botella del diario: por su enlace o, si es antigua, por el nombre exacto.
+function refDeBotella(b, carta) {
+  if (!b || !carta) return null;
+  if (b.ref_id && carta.get(b.ref_id)) return carta.get(b.ref_id);
+  const k = sinAcentos(b.name);
+  for (const r of carta.values()) if (sinAcentos(r.nombre) === k) return r;
+  return null;
+}
+// Columna izquierda de cada evaluación: lo que dicen los expertos (o un guion si no hay datos).
+function columnaExpertos(ref) {
+  const xs = ref && ref.expertos || [];
+  return el('div', { class: 'expertos-col' },
+    el('span', { class: 'et' }, 'Expertos'),
+    xs.length ? xs.map(chipExperto) : el('span', { class: 'sin', title: 'Sin puntuaciones de expertos para esta botella' }, '—'));
+}
+// Esquina derecha: la nota del socio.
+function notaSocio(score, etiqueta) {
+  return el('div', { class: 'nota-socio', 'aria-label': etiqueta + ': ' + score + ' sobre 10' },
+    el('span', { class: 'et', 'aria-hidden': 'true' }, etiqueta), el('span', { class: 'n', 'aria-hidden': 'true' }, String(score)));
+}
+
 // Ficha de una botella de La Biblioteca, con los botones que se le pasen.
 // Si ref.nota existe (de cargarNotas), muestra la nota de la comunidad.
 function fichaRef(ref, ...acciones) {
@@ -118,6 +148,7 @@ function fichaRef(ref, ...acciones) {
     el('p', { class: 'ref-tipo' }, ref.tipo),
     el('h3', {}, el('a', { href: url, class: 'ref-link' }, ref.nombre)),
     'nota' in ref && notaComunidad(ref.nota),
+    ref.expertos && ref.expertos.length && el('div', { class: 'exp-fila' }, ref.expertos.map(chipExperto)),
     ref.origen && el('p', { class: 'ref-origen' }, ref.origen),
     ref.texto && el('p', { class: 'ref-texto' }, ref.texto),
     ref.datos && ref.datos.length && el('ul', { class: 'ref-datos' }, ref.datos.map(d => el('li', {}, d))),

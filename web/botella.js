@@ -54,6 +54,10 @@
         el('h1', {}, ref.nombre),
         ref.origen && el('p', { class: 'ref-origen' }, ref.origen),
         notaComunidad(nota, true),
+        ref.expertos && ref.expertos.length && el('div', { class: 'expertos-ficha' },
+          el('p', { class: 'et' }, 'Lo que dicen los expertos'),
+          el('ul', {}, ref.expertos.map(x => el('li', {}, chipExperto(x),
+            el('span', { class: 'quien' }, x.fuente + (x.anada ? ' · ' + x.anada : '')))))),
         ref.texto && el('p', { class: 'lead' }, ref.texto),
         el('div', { class: 'ref-acc' }, botonBar(ref, bar, msg), probada),
         msg,
@@ -78,15 +82,16 @@
     el('section', {},
       el('h2', {}, 'Reseñas de los socios'),
       resenas.length
-        ? el('ol', { class: 'diary resenas' }, resenas.map(r => el('li', {},
-            el('span', { class: 'sc', 'aria-label': 'Nota ' + r.score }, String(r.score)),
+        ? el('ol', { class: 'diary resenas' }, resenas.map(r => el('li', { class: 'eval' },
+            columnaExpertos(ref),
             el('div', { class: 'bd' },
               el('h3', {}, el('a', { href: '/perfil.html?u=' + encodeURIComponent(r.username) }, '@' + r.username),
                 r.display_name && el('span', { class: 'real' }, ' ' + r.display_name)),
               el('p', { class: 'meta' }, fecha(r.drunk_on)),
               el('p', { class: 'nt' }, r.notes),
               listaAromas(r.aromas).length ? el('ul', { class: 'etiquetas mini' }, listaAromas(r.aromas).map(a => el('li', {}, a))) : null
-            ))))
+            ),
+            notaSocio(r.score, '@' + r.username))))
         : el('p', { class: 'small' }, 'Todavía no hay reseñas. Pruébala y sé el primero en contar qué te pareció.')
     ),
     parecidas.length ? el('section', { class: 'fila' },
