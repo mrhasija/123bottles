@@ -411,12 +411,19 @@
         el('p', { class: 'meta' }, [b.kind, fecha(b.drunk_on), b.with_whom && 'con ' + b.with_whom, b.place && 'en ' + b.place].filter(Boolean).join(' · ')),
         b.notes && el('p', { class: 'nt' }, b.notes, b.resena_publica ? el('small', { class: 'pub' }, ' · reseña pública') : null),
         listaAromas(b.aromas).length ? el('ul', { class: 'etiquetas mini' }, listaAromas(b.aromas).map(a => el('li', {}, a))) : null,
-        fotos.get(b.photo_path) && el('a', { class: 'foto-diario', href: fotos.get(b.photo_path), target: '_blank', rel: 'noopener' },
-          el('img', { src: fotos.get(b.photo_path), alt: 'Tu foto de ' + b.name, loading: 'lazy', width: 120, height: 150 })),
         el('button', { type: 'button', class: 'del', 'aria-label': 'Borrar ' + b.name, onclick: () => borrar(b) }, 'Borrar')
       ),
-      notaSocio(b.score, 'Tu nota')
+      el('div', { class: 'col-nota' }, notaSocio(b.score, 'Tu nota'), fotoBotella(b, fotos.get(b.photo_path), refDeBotella(b, carta)))
     )));
+  }
+
+  // Foto bajo la nota: la que subió el socio o, si no hay, la de La Biblioteca.
+  function fotoBotella(b, propia, ref) {
+    const src = propia || (ref && ref.imagen);
+    if (!src) return null;
+    return el('a', { class: 'foto-nota' + (propia ? ' propia' : ''), href: propia || '/botella.html?id=' + encodeURIComponent(ref.id),
+      target: propia ? '_blank' : null, rel: propia ? 'noopener' : null, title: propia ? 'Tu foto' : 'Foto de La Biblioteca' },
+      el('img', { src, alt: (propia ? 'Tu foto de ' : '') + b.name, loading: 'lazy', width: 96, height: 120 }));
   }
 
   // ── Te han etiquetado: botellas que otros socios han bebido contigo ──

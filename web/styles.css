@@ -443,4 +443,8 @@ fieldset.field legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0
 .expertos-ficha ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 18px}
 .expertos-ficha li{display:flex;align-items:center;gap:8px}
 .expertos-ficha .quien{font-size:14px;color:var(--ink-2)}
+.col-nota{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.foto-nota img{display:block;width:96px;height:120px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#fff}
+.foto-nota.propia img{object-fit:cover}
+@media (max-width:560px){.foto-nota img{width:72px;height:90px}}
 @media (max-width:560px){.diary li.eval{grid-template-columns:84px 1fr auto;gap:10px}.nota-socio .n{font-size:40px}.exp strong{font-size:17px}}
