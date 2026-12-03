@@ -83,7 +83,7 @@
     };
     const { error } = await sb.from('bottles').insert(fila);
     if (error) return say(msg, 'No se ha podido guardar: ' + error.message, 'err');
-    // Si venía de «Quiero probar», ya la ha probado: sale de la lista.
+    // Si venía de «Mi bar», ya la ha abierto: sale del bar.
     const deLista = fb.dataset.ref;
     if (deLista) { await sb.from('por_descorchar').delete().eq('ref_id', deLista).eq('user_id', uid); delete fb.dataset.ref; }
     fb.reset(); fb.drunk_on.value = new Date().toISOString().slice(0, 10);
@@ -91,16 +91,16 @@
     await Promise.all([cargarDiario(), cargarStats(), deLista && cargarLista()]);
   });
 
-  // ── Quiero probar ──
+  // ── Mi bar ──
   let carta = new Map();
   async function cargarLista() {
     const box = $('[data-lista]');
     if (!carta.size) carta = (await cargarCarta())[1];
     const { data, error } = await sb.from('por_descorchar').select('ref_id').order('created_at', { ascending: false });
-    if (error) { box.replaceChildren(el('p', { class: 'small' }, 'Tu lista estará disponible muy pronto.')); return; }
+    if (error) { box.replaceChildren(el('p', { class: 'small' }, 'Tu bar estará disponible muy pronto.')); return; }
     const refs = data.map(x => carta.get(x.ref_id)).filter(Boolean);
     if (!refs.length) {
-      box.replaceChildren(el('p', { class: 'small vacia' }, 'Tu lista está vacía. Entra en ', el('a', { href: '/carta.html' }, 'La Carta'), ' y pulsa «+ Quiero probar» en las que te apetezcan.'));
+      box.replaceChildren(el('p', { class: 'small vacia' }, 'Tu bar está vacío. Entra en ', el('a', { href: '/carta.html' }, 'La Carta'), ' y pulsa «+ Añadir a mi bar» en las que te apetezcan.'));
       return;
     }
     box.replaceChildren(...refs.map(r => fichaRef(r,

@@ -119,7 +119,7 @@ grant select on public.profiles to anon, authenticated;
 grant update (display_name, username, bio, is_public) on public.profiles to authenticated;
 grant select, insert, update, delete on public.bottles to authenticated;
 
--- ───────────── «Quiero probar» (la «Mi lista» de cada socio; la tabla conserva el nombre por_descorchar) ─────────────
+-- ───────────── «Mi bar» (la «Mi lista» de cada socio; la tabla conserva el nombre por_descorchar) ─────────────
 -- Botellas de La Carta (web/referencias.json) que el socio quiere probar. ref_id = el «id» de esa ficha.
 create table if not exists public.por_descorchar (
   user_id    uuid not null default auth.uid() references public.profiles(id) on delete cascade,
