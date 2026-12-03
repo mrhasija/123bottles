@@ -162,6 +162,8 @@ function columnaExpertos(ref) {
     el('span', { class: 'et' }, 'Expertos'),
     xs.length ? xs.map(chipExperto) : el('span', { class: 'sin', title: 'Sin puntuaciones de expertos para esta botella' }, '—'));
 }
+// Lo que significa cada nota (igual que el medidor de la portada).
+const PALABRA_NOTA = ['', 'Ni regalada', 'Mala', 'Floja', 'Regular', 'Aprobada', 'Correcta', 'Buena', 'Muy buena', 'Excelente', 'Inolvidable'];
 // Esquina derecha: la nota del socio.
 function notaSocio(score, etiqueta) {
   return el('div', { class: 'nota-socio', 'aria-label': etiqueta + ': ' + score + ' sobre 10' },

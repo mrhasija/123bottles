@@ -423,7 +423,7 @@
         listaAromas(b.aromas).length ? el('ul', { class: 'etiquetas mini' }, listaAromas(b.aromas).map(a => el('li', {}, a))) : null,
         el('button', { type: 'button', class: 'del', 'aria-label': 'Borrar ' + b.name, onclick: () => borrar(b) }, 'Borrar')
       ),
-      el('div', { class: 'col-nota' }, notaSocio(b.score, 'Tu nota'), fotoBotella(b, fotos.get(b.photo_path), refDeBotella(b, carta)))
+      el('div', { class: 'col-nota' }, fotoBotella(b, fotos.get(b.photo_path), refDeBotella(b, carta)), notaSocio(b.score, 'Tu nota'), el('span', { class: 'palabra-nota' }, PALABRA_NOTA[b.score] || ''))
     )));
   }
 
