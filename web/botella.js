@@ -85,7 +85,7 @@
                 r.display_name && el('span', { class: 'real' }, ' ' + r.display_name)),
               el('p', { class: 'meta' }, fecha(r.drunk_on)),
               el('p', { class: 'nt' }, r.notes),
-              r.aromas && r.aromas.length && el('ul', { class: 'etiquetas mini' }, r.aromas.map(a => el('li', {}, a)))
+              listaAromas(r.aromas).length ? el('ul', { class: 'etiquetas mini' }, listaAromas(r.aromas).map(a => el('li', {}, a))) : null
             ))))
         : el('p', { class: 'small' }, 'Todavía no hay reseñas. Pruébala y sé el primero en contar qué te pareció.')
     ),

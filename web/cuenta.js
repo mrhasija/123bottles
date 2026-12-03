@@ -76,6 +76,8 @@ const SABOR = [['cuerpo', 'Ligero', 'Con cuerpo'], ['dulzor', 'Seco', 'Dulce'], 
 
 const sinAcentos = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 const numES = n => String(n).replace('.', ',');
+// Los aromas se guardan como texto separado por comas («madera,vainilla»): esto lo convierte en lista.
+const listaAromas = x => Array.isArray(x) ? x : (x ? String(x).split(',').filter(Boolean) : []);
 
 // Busca en La Biblioteca la ficha con ese nombre exacto (sin mirar mayúsculas ni tildes).
 function refPorNombre(nombre, lista) {

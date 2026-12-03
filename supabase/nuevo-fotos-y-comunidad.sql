@@ -4,21 +4,21 @@ alter table public.bottles add column photo_path text
   check (photo_path ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}\.jpg$');
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('fotos', 'fotos', false, 5242880, array['image/jpeg'])
+values ('fotos', 'fotos', false, 5242880, '{image/jpeg}')
 on conflict (id) do nothing;
 
 -- Cada socio solo puede subir, ver y borrar fotos dentro de su propia carpeta (su id).
 drop policy if exists "fotos: subir las mías" on storage.objects;
 create policy "fotos: subir las mías" on storage.objects for insert to authenticated
-  with check (bucket_id = 'fotos' and (storage.foldername(name))[1] = auth.uid()::text);
+  with check (bucket_id = 'fotos' and split_part(name, '/', 1) = auth.uid()::text);
 
 drop policy if exists "fotos: ver las mías" on storage.objects;
 create policy "fotos: ver las mías" on storage.objects for select to authenticated
-  using (bucket_id = 'fotos' and (storage.foldername(name))[1] = auth.uid()::text);
+  using (bucket_id = 'fotos' and split_part(name, '/', 1) = auth.uid()::text);
 
 drop policy if exists "fotos: borrar las mías" on storage.objects;
 create policy "fotos: borrar las mías" on storage.objects for delete to authenticated
-  using (bucket_id = 'fotos' and (storage.foldername(name))[1] = auth.uid()::text);
+  using (bucket_id = 'fotos' and split_part(name, '/', 1) = auth.uid()::text);
 
 -- ═════════════ Comunidad (estilo Vivino): nota media, reseñas, perfil de sabor y seguir a socios ═════════════
 -- Cada botella del diario puede ir enlazada a una ficha de La Biblioteca (ref_id) y llevar su perfil de sabor.
@@ -27,9 +27,7 @@ alter table public.bottles add column resena_publica boolean not null default fa
 alter table public.bottles add column cuerpo smallint check (cuerpo between 1 and 5);
 alter table public.bottles add column dulzor smallint check (dulzor between 1 and 5);
 alter table public.bottles add column acidez smallint check (acidez between 1 and 5);
-alter table public.bottles add column aromas text[] check (cardinality(aromas) <= 8 and aromas <@ array[
-  'fruta roja','fruta negra','fruta blanca','cítricos','fruta tropical','frutos secos','flores','hierbas','especias',
-  'madera','vainilla','tostado','café','chocolate','caramelo','miel','ahumado','turba','mineral','pan','lúpulo','malta']);
+alter table public.bottles add column aromas text check (char_length(aromas) <= 200 and aromas ~ '^[a-záéíóúñ ]+(,[a-záéíóúñ ]+){0,7}$');
 create index if not exists bottles_ref_idx on public.bottles (ref_id);
 
 -- Lo que se ve en un perfil público: se añaden ref_id y la fecha en la que se apuntó (al final, para no romper la vista).
@@ -52,11 +50,11 @@ create or replace view public.notas_comunidad as
 
 -- Aromas que más citan los socios en cada botella.
 create or replace view public.aromas_comunidad as
-  select b.ref_id, a.aroma, count(*)::int as veces
-  from public.bottles b join public.profiles p on p.id = b.user_id
-  cross join lateral unnest(b.aromas) as a(aroma)
-  where p.is_public and b.ref_id is not null
-  group by b.ref_id, a.aroma;
+  select t.ref_id, t.aroma, count(*)::int as veces
+  from (select b.ref_id, regexp_split_to_table(b.aromas, ',') as aroma
+        from public.bottles b join public.profiles p on p.id = b.user_id
+        where p.is_public and b.ref_id is not null and b.aromas is not null) t
+  group by t.ref_id, t.aroma;
 
 -- Reseñas: solo los comentarios que el socio ha marcado como públicos.
 create or replace view public.resenas as
@@ -94,11 +92,7 @@ create or replace view public.seguidores_publico as
 revoke all on public.seguidores_publico from anon, authenticated;
 grant select on public.seguidores_publico to anon, authenticated;
 
--- «¡Salud!»: el «me gusta» de 123bottles, sobre botellas de perfiles públicos.
-create or replace function public.botella_publica(bid bigint)
-returns boolean language sql stable security definer set search_path = public as $$
-  select exists (select 1 from public.bottles b join public.profiles p on p.id = b.user_id where b.id = bid and p.is_public);
-$$;
+-- «¡Salud!»: el «me gusta» de 123bottles (solo se ven en «Tus amigos», que solo muestra perfiles públicos).
 create table if not exists public.brindis (
   user_id    uuid not null default auth.uid() references public.profiles(id) on delete cascade,
   bottle_id  bigint not null references public.bottles(id) on delete cascade,
@@ -109,7 +103,7 @@ alter table public.brindis enable row level security;
 drop policy if exists "brindis: los míos" on public.brindis;
 create policy "brindis: los míos" on public.brindis for select using (user_id = auth.uid());
 drop policy if exists "brindis: brindar yo" on public.brindis;
-create policy "brindis: brindar yo" on public.brindis for insert with check (user_id = auth.uid() and public.botella_publica(bottle_id));
+create policy "brindis: brindar yo" on public.brindis for insert with check (user_id = auth.uid());
 drop policy if exists "brindis: quitar el mío" on public.brindis;
 create policy "brindis: quitar el mío" on public.brindis for delete using (user_id = auth.uid());
 grant select, insert, delete on public.brindis to authenticated;

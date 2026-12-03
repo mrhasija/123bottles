@@ -259,7 +259,7 @@
       aromas: [...aromasBox.querySelectorAll('input:checked')].map(i => i.value),
       resena_publica: fb.resena_publica.checked && !!fila.notes
     };
-    if (!extra.aromas.length) extra.aromas = null;
+    extra.aromas = extra.aromas.length ? extra.aromas.join(',') : null;
     if (fotoBlob) {
       say(msg, 'Subiendo la foto…');
       const ruta = uid + '/' + crypto.randomUUID() + '.jpg';
@@ -340,7 +340,7 @@
         el('h3', {}, b.ref_id ? el('a', { href: '/botella.html?id=' + encodeURIComponent(b.ref_id) }, b.name) : b.name),
         el('p', { class: 'meta' }, [b.kind, fecha(b.drunk_on), b.with_whom && 'con ' + b.with_whom, b.place && 'en ' + b.place].filter(Boolean).join(' · ')),
         b.notes && el('p', { class: 'nt' }, b.notes, b.resena_publica ? el('small', { class: 'pub' }, ' · reseña pública') : null),
-        b.aromas && b.aromas.length && el('ul', { class: 'etiquetas mini' }, b.aromas.map(a => el('li', {}, a))),
+        listaAromas(b.aromas).length ? el('ul', { class: 'etiquetas mini' }, listaAromas(b.aromas).map(a => el('li', {}, a))) : null,
         fotos.get(b.photo_path) && el('a', { class: 'foto-diario', href: fotos.get(b.photo_path), target: '_blank', rel: 'noopener' },
           el('img', { src: fotos.get(b.photo_path), alt: 'Tu foto de ' + b.name, loading: 'lazy', width: 120, height: 150 }))
       ),
@@ -358,7 +358,7 @@
     const tipos = [...porTipo].map(([t, xs]) => ({ t, n: xs.length, m: media(xs) })).sort((a, b) => b.n - a.n);
     const favorito = [...tipos].sort((a, b) => b.m - a.m || b.n - a.n)[0];
     const cuenta = new Map();
-    diario.forEach(b => (b.aromas || []).forEach(a => cuenta.set(a, (cuenta.get(a) || 0) + 1)));
+    diario.forEach(b => listaAromas(b.aromas).forEach(a => cuenta.set(a, (cuenta.get(a) || 0) + 1)));
     const aromasTop = [...cuenta].sort((a, b) => b[1] - a[1]).slice(0, 6);
     const mejor = [...diario].sort((a, b) => b.score - a.score)[0];
     const r1 = n => numES(Math.round(n * 10) / 10);
