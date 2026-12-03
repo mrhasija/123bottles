@@ -70,7 +70,7 @@
     scores.append(el('label', {}, el('input', { type: 'radio', name: 'score', value: i, required: i === 1 }), el('span', {}, String(i))));
   }
 
-  // ── Buscador en el nombre: sugiere las botellas de La Carta (la web) ──
+  // ── Buscador en el nombre: sugiere las botellas de La Biblioteca (la web) ──
   const nombre = fb.name;
   const caja = el('ul', { class: 'sugerencias', id: 'b-sug', role: 'listbox', hidden: true });
   nombre.closest('.field').append(caja);
@@ -91,7 +91,7 @@
       if (vistas.has(k) || !k.includes(t)) return;
       vistas.add(k); out.push({ nombre: nombreB, tipo, origen, imagen, empieza: k.startsWith(t) || k.includes(' ' + t) });
     };
-    (cartaLista || []).forEach(r => anadir(r.nombre, r.tipo, r.origen || 'La Carta', r.imagen));
+    (cartaLista || []).forEach(r => anadir(r.nombre, r.tipo, r.origen || 'La Biblioteca', r.imagen));
     return out.sort((a, b) => b.empieza - a.empieza).slice(0, 8);
   }
 
@@ -173,7 +173,7 @@
     if (error) { box.replaceChildren(el('p', { class: 'small' }, 'Tu bar estará disponible muy pronto.')); return; }
     const refs = data.map(x => carta.get(x.ref_id)).filter(Boolean);
     if (!refs.length) {
-      box.replaceChildren(el('p', { class: 'small vacia' }, 'Tu bar está vacío. Entra en ', el('a', { href: '/carta.html' }, 'La Carta'), ' y pulsa «+ Añadir a mi bar» en las que te apetezcan.'));
+      box.replaceChildren(el('p', { class: 'small vacia' }, 'Tu bar está vacío. Entra en ', el('a', { href: '/carta.html' }, 'La Biblioteca'), ' y pulsa «+ Añadir a mi bar» en las que te apetezcan.'));
       return;
     }
     box.replaceChildren(...refs.map(r => fichaRef(r,

@@ -1,9 +1,9 @@
-// 123bottles — La Carta: catálogo por tipos, con «+ Añadir a mi bar» en cada botella
+// 123bottles — La Biblioteca: catálogo por tipos, con «+ Añadir a mi bar» en cada botella
 (async function () {
   const box = document.querySelector('[data-carta]');
   const msg = document.querySelector('[data-msg]');
   const [carta] = await cargarCarta();
-  if (!carta.length) return box.replaceChildren(el('p', { class: 'small' }, 'La Carta está vacía por ahora. Vuelve pronto.'));
+  if (!carta.length) return box.replaceChildren(el('p', { class: 'small' }, 'La Biblioteca está vacía por ahora. Vuelve pronto.'));
 
   // ¿Hay sesión? Entonces sabemos qué tiene ya en su lista.
   let sesion = null, mias = new Set();

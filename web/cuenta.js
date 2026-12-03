@@ -52,7 +52,7 @@ async function marcarCabecera() {
 }
 document.addEventListener('DOMContentLoaded', marcarCabecera);
 
-// ── La Carta y «Mi bar» ──
+// ── La Biblioteca y «Mi bar» ──
 // El catálogo vive en /referencias.json (lo editamos nosotros). Devuelve [lista, mapa por id].
 async function cargarCarta() {
   try {
@@ -62,7 +62,7 @@ async function cargarCarta() {
   } catch { return [[], new Map()]; }
 }
 
-// Ficha de una botella de La Carta, con los botones que se le pasen.
+// Ficha de una botella de La Biblioteca, con los botones que se le pasen.
 function fichaRef(ref, ...acciones) {
   return el('article', { class: 'ref', 'data-tipo': ref.tipo },
     ref.imagen && el('figure', { class: 'ref-img' },
