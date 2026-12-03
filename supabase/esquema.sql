@@ -143,3 +143,24 @@ create or replace view public.por_descorchar_publico as
 revoke all on public.por_descorchar_publico from anon, authenticated;
 grant select on public.por_descorchar_publico to anon, authenticated;
 grant select, insert, delete on public.por_descorchar to authenticated;
+
+-- ───────────── Fotos de las botellas (privadas: solo las ve su dueño) ─────────────
+alter table public.bottles add column if not exists photo_path text
+  check (photo_path ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}\.jpg$');
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('fotos', 'fotos', false, 5242880, array['image/jpeg'])
+on conflict (id) do nothing;
+
+-- Cada socio solo puede subir, ver y borrar fotos dentro de su propia carpeta (su id).
+drop policy if exists "fotos: subir las mías" on storage.objects;
+create policy "fotos: subir las mías" on storage.objects for insert to authenticated
+  with check (bucket_id = 'fotos' and (storage.foldername(name))[1] = auth.uid()::text);
+
+drop policy if exists "fotos: ver las mías" on storage.objects;
+create policy "fotos: ver las mías" on storage.objects for select to authenticated
+  using (bucket_id = 'fotos' and (storage.foldername(name))[1] = auth.uid()::text);
+
+drop policy if exists "fotos: borrar las mías" on storage.objects;
+create policy "fotos: borrar las mías" on storage.objects for delete to authenticated
+  using (bucket_id = 'fotos' and (storage.foldername(name))[1] = auth.uid()::text);

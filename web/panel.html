@@ -8,7 +8,7 @@
 <link rel="icon" href="/icono-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icono-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/styles.css?v=202612031235">
+<link rel="stylesheet" href="/styles.css?v=202612031246">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="/cuenta.js"></script>
 <script src="/panel.js" defer></script>
@@ -44,6 +44,13 @@
   <section class="card" id="anadir">
     <h2>Añadir botella</h2>
     <form id="f-botella" class="grid-form" novalidate>
+      <div class="field wide foto-pick">
+        <input id="b-foto" type="file" accept="image/*" capture="environment" class="oculto" data-foto-camara>
+        <input id="b-foto-g" type="file" accept="image/*" class="oculto" data-foto-galeria>
+        <label for="b-foto" class="foto-btn" data-foto-zona><span class="foto-ico" aria-hidden="true">📷</span><span><strong>Sacar una foto de la botella</strong><small>Opcional · solo la ves tú</small></span></label>
+        <figure class="foto-prev" data-foto-prev hidden><img alt="Foto de la botella que vas a guardar"></figure>
+        <p class="foto-acc"><label for="b-foto-g" class="linkish" data-foto-galeria-txt>o elegir una de la galería</label> <button type="button" class="linkish" data-foto-quitar hidden>Quitar foto</button></p>
+      </div>
       <div class="field wide"><label for="b-name">Botella</label><input id="b-name" name="name" maxlength="120" required placeholder="ej. Viña Tondonia Reserva 2012"></div>
       <div class="field"><label for="b-kind">Tipo</label><select id="b-kind" name="kind"></select></div>
       <div class="field"><label for="b-date">Cuándo</label><input id="b-date" name="drunk_on" type="date" required></div>

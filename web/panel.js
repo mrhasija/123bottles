@@ -70,6 +70,45 @@
     scores.append(el('label', {}, el('input', { type: 'radio', name: 'score', value: i, required: i === 1 }), el('span', {}, String(i))));
   }
 
+  // ── Foto de la botella (arriba del formulario): se reduce en el móvil antes de subirla ──
+  let fotoBlob = null;
+  const fotoPrev = $('[data-foto-prev]'), fotoQuitar = $('[data-foto-quitar]'), fotoZona = $('[data-foto-zona]'), galeriaTxt = $('[data-foto-galeria-txt]');
+  function reducirFoto(file) {
+    return new Promise((ok, mal) => {
+      const img = new Image(), url = URL.createObjectURL(file);
+      img.onload = () => {
+        const max = 1600, k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(b => b ? ok(b) : mal(new Error('foto')), 'image/jpeg', 0.82);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); mal(new Error('foto')); };
+      img.src = url;
+    });
+  }
+  function quitarFoto() {
+    fotoBlob = null;
+    const img = fotoPrev.querySelector('img');
+    if (img.src) URL.revokeObjectURL(img.src);
+    img.removeAttribute('src');
+    fotoPrev.hidden = true; fotoQuitar.hidden = true; fotoZona.hidden = false; galeriaTxt.hidden = false;
+    fb.querySelectorAll('input[type=file]').forEach(i => { i.value = ''; });
+  }
+  async function fotoElegida(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const msg = fb.querySelector('.form-msg');
+    try { fotoBlob = await reducirFoto(file); }
+    catch { quitarFoto(); return say(msg, 'No se ha podido leer esa foto. Prueba con otra.', 'err'); }
+    fotoPrev.querySelector('img').src = URL.createObjectURL(fotoBlob);
+    fotoPrev.hidden = false; fotoQuitar.hidden = false; fotoZona.hidden = true; galeriaTxt.hidden = true;
+    say(msg, '');
+  }
+  fb.querySelectorAll('input[type=file]').forEach(i => i.addEventListener('change', fotoElegida));
+  fotoQuitar.addEventListener('click', quitarFoto);
+
   // ── Buscador en el nombre: sugiere las botellas de La Biblioteca (la web) ──
   const nombre = fb.name;
   const caja = el('ul', { class: 'sugerencias', id: 'b-sug', role: 'listbox', hidden: true });
@@ -154,12 +193,23 @@
       name: fb.name.value.trim(), kind: fb.kind.value, score: Number(score), drunk_on: fb.drunk_on.value,
       with_whom: fb.with_whom.value.trim() || null, place: fb.place.value.trim() || null, notes: fb.notes.value.trim() || null
     };
+    if (fotoBlob) {
+      say(msg, 'Subiendo la foto…');
+      const ruta = uid + '/' + crypto.randomUUID() + '.jpg';
+      const { error: ef } = await sb.storage.from('fotos').upload(ruta, fotoBlob, { contentType: 'image/jpeg' });
+      if (ef) return say(msg, 'No se ha podido subir la foto (' + ef.message + '). Quítala para guardar sin foto.', 'err');
+      fila.photo_path = ruta;
+      say(msg, 'Guardando…');
+    }
     const { error } = await sb.from('bottles').insert(fila);
-    if (error) return say(msg, 'No se ha podido guardar: ' + error.message, 'err');
+    if (error) {
+      if (fila.photo_path) await sb.storage.from('fotos').remove([fila.photo_path]);
+      return say(msg, 'No se ha podido guardar: ' + error.message, 'err');
+    }
     // Si venía de «Mi bar», ya la ha abierto: sale del bar.
     const deLista = fb.dataset.ref;
     if (deLista) { await sb.from('por_descorchar').delete().eq('ref_id', deLista).eq('user_id', uid); delete fb.dataset.ref; }
-    fb.reset(); fb.drunk_on.value = new Date().toISOString().slice(0, 10);
+    fb.reset(); quitarFoto(); fb.drunk_on.value = new Date().toISOString().slice(0, 10);
     say(msg, deLista ? 'Probada y guardada en tu diario.' : 'Guardada en tu diario.', 'ok');
     await Promise.all([cargarDiario(), cargarStats(), deLista && cargarLista()]);
   });
@@ -205,12 +255,21 @@
     if (error) { list.replaceChildren(el('li', { class: 'empty' }, 'No se ha podido cargar tu diario.')); return; }
     diario = data;
     if (!data.length) { list.replaceChildren(el('li', { class: 'empty' }, 'Todavía no has puntuado ninguna botella. Empieza arriba.')); return; }
+    // Las fotos son privadas: se piden enlaces temporales (1 hora) solo para el dueño.
+    const rutas = data.map(b => b.photo_path).filter(Boolean);
+    const fotos = new Map();
+    if (rutas.length) {
+      const { data: firmadas } = await sb.storage.from('fotos').createSignedUrls(rutas, 3600);
+      (firmadas || []).forEach(f => f.signedUrl && fotos.set(f.path, f.signedUrl));
+    }
     list.replaceChildren(...data.map(b => el('li', {},
       el('span', { class: 'sc', 'aria-label': 'Nota ' + b.score }, String(b.score)),
       el('div', { class: 'bd' },
         el('h3', {}, b.name),
         el('p', { class: 'meta' }, [b.kind, fecha(b.drunk_on), b.with_whom && 'con ' + b.with_whom, b.place && 'en ' + b.place].filter(Boolean).join(' · ')),
-        b.notes && el('p', { class: 'nt' }, b.notes)
+        b.notes && el('p', { class: 'nt' }, b.notes),
+        fotos.get(b.photo_path) && el('a', { class: 'foto-diario', href: fotos.get(b.photo_path), target: '_blank', rel: 'noopener' },
+          el('img', { src: fotos.get(b.photo_path), alt: 'Tu foto de ' + b.name, loading: 'lazy', width: 120, height: 150 }))
       ),
       el('button', { type: 'button', class: 'del', 'aria-label': 'Borrar ' + b.name, onclick: () => borrar(b) }, 'Borrar')
     )));
@@ -220,6 +279,7 @@
     if (!confirm('¿Borrar «' + b.name + '» de tu diario?')) return;
     const { error } = await sb.from('bottles').delete().eq('id', b.id);
     if (error) return alert('No se ha podido borrar: ' + error.message);
+    if (b.photo_path) await sb.storage.from('fotos').remove([b.photo_path]);
     await Promise.all([cargarDiario(), cargarStats()]);
   }
 
