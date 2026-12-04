@@ -424,7 +424,7 @@
     }
     // Si venía de una invitación, ya está respondida
     if (fb.dataset.invitacion) { await sb.from('invitaciones').delete().eq('id', fb.dataset.invitacion); delete fb.dataset.invitacion; cargarInvitaciones(); }
-    // Si venía de «Mi bar», ya la ha abierto: sale del bar.
+    // Si venía de «Mi bodega», ya la ha abierto: sale de la bodega.
     const deLista = !edit && fb.dataset.ref;
     if (deLista) await sb.from('por_descorchar').delete().eq('ref_id', deLista).eq('user_id', uid);
     vaciarFormulario(); salirEdicion();
@@ -433,16 +433,16 @@
     await Promise.all([cargarDiario(), cargarStats(), deLista && cargarLista()]);
   });
 
-  // ── Mi bar ──
+  // ── Mi bodega ──
   let carta = new Map();
   async function cargarLista() {
     const box = $('[data-lista]');
     if (!carta.size) carta = (await cargarCarta())[1];
     const { data, error } = await sb.from('por_descorchar').select('ref_id').order('created_at', { ascending: false });
-    if (error) { box.replaceChildren(el('p', { class: 'small' }, 'Tu bar estará disponible muy pronto.')); return; }
+    if (error) { box.replaceChildren(el('p', { class: 'small' }, 'Tu bodega estará disponible muy pronto.')); return; }
     const refs = data.map(x => carta.get(x.ref_id)).filter(Boolean);
     if (!refs.length) {
-      box.replaceChildren(el('p', { class: 'small vacia' }, 'Tu bar está vacío. Entra en ', el('a', { href: '/carta.html' }, 'La Biblioteca'), ' y pulsa «+ Añadir a mi bar» en las que te apetezcan.'));
+      box.replaceChildren(el('p', { class: 'small vacia' }, 'Tu bodega está vacía. Entra en ', el('a', { href: '/carta.html' }, 'La Biblioteca'), ' y pulsa «+ A mi bodega» en las que te apetezcan.'));
       return;
     }
     box.replaceChildren(...refs.map(r => fichaRef(r,

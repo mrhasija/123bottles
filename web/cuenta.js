@@ -65,7 +65,7 @@ async function marcarCabecera() {
 }
 document.addEventListener('DOMContentLoaded', marcarCabecera);
 
-// ── La Biblioteca y «Mi bar» ──
+// ── La Biblioteca y «Mi bodega» (en la base de datos sigue llamándose por_descorchar) ──
 // El catálogo vive en /referencias.json (lo editamos nosotros). Devuelve [lista, mapa por id].
 async function cargarCarta() {
   try {
@@ -242,8 +242,8 @@ function fichaRef(ref, ...acciones) {
   );
 }
 
-// ── Botón «+ Añadir a mi bar» (La Biblioteca y ficha de botella) ──
-// estadoBar() dice si hay sesión y qué botellas tiene ya en su bar.
+// ── Botón «+ A mi bodega» (La Biblioteca y ficha de botella) ──
+// estadoBar() dice si hay sesión y qué botellas tiene ya en su bodega.
 async function estadoBar() {
   const estado = { sesion: null, mias: new Set() };
   if (!sb) return estado;
@@ -256,11 +256,11 @@ async function estadoBar() {
 }
 
 function botonBar(ref, estado, msg) {
-  if (!estado.sesion) return el('a', { class: 'pill outline mini', href: '/entrar.html' }, '+ Añadir a mi bar');
+  if (!estado.sesion) return el('a', { class: 'pill outline mini', href: '/entrar.html' }, '+ A mi bodega');
   const b = el('button', { type: 'button', class: 'pill mini' }, '');
   const pintar = () => {
     const esta = estado.mias.has(ref.id);
-    b.textContent = esta ? '✓ En mi bar' : '+ Añadir a mi bar';
+    b.textContent = esta ? '✓ En mi bodega' : '+ A mi bodega';
     b.classList.toggle('wax', esta); b.classList.toggle('outline', !esta);
     b.setAttribute('aria-pressed', esta);
   };
@@ -273,7 +273,7 @@ function botonBar(ref, estado, msg) {
     b.disabled = false;
     if (error) return msg && say(msg, 'No se ha podido guardar. Inténtalo de nuevo en un momento.', 'err');
     esta ? estado.mias.delete(ref.id) : estado.mias.add(ref.id);
-    if (msg) say(msg, esta ? '«' + ref.nombre + '» fuera de tu bar.' : '«' + ref.nombre + '» añadida a tu bar.', 'ok');
+    if (msg) say(msg, esta ? '«' + ref.nombre + '» fuera de tu bodega.' : '«' + ref.nombre + '» añadida a tu bodega.', 'ok');
     document.querySelectorAll('[data-bar-id="' + ref.id + '"]').forEach(x => x !== b && x.dispatchEvent(new Event('repintar')));
     pintar();
   });

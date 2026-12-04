@@ -1,4 +1,4 @@
-// 123bottles — La Biblioteca: catálogo por tipos, con «+ Añadir a mi bar» en cada botella
+// 123bottles — La Biblioteca: catálogo por tipos, con «+ A mi bodega» en cada botella
 (async function () {
   const box = document.querySelector('[data-carta]');
   const msg = document.querySelector('[data-msg]');
@@ -33,5 +33,5 @@
       el('div', { class: 'refs' }, carta.filter(r => r.tipo === t).map(r => fichaRef(r, boton(r))))
     ))
   ].filter(Boolean));
-  if (!bar.sesion) say(msg, 'Entra en tu cuenta para añadir botellas a tu bar.');
+  if (!bar.sesion) say(msg, 'Entra en tu cuenta para añadir botellas a tu bodega.');
 })();

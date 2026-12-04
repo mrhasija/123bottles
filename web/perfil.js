@@ -85,7 +85,7 @@
         : el('p', { class: 'small' }, 'Todavía no ha puntuado ninguna botella.')
     ),
     pendientes.length ? el('section', {},
-      el('h2', {}, 'Su bar'),
+      el('h2', {}, 'Su bodega'),
       el('p', { class: 'small' }, 'Las botellas que tiene o quiere tener. ¿Le regalas una?'),
       el('div', { class: 'refs' }, pendientes.map(x => fichaRef(x)))
     ) : null,
