@@ -378,6 +378,7 @@
     fb.resena_publica.checked = !!b.resena_publica;
     fb.with_whom.value = b.with_whom || '';
     fb.place.value = b.place || '';
+    fb.precio.value = b.precio != null ? numES(Number(b.precio).toFixed(2)) : '';
     if (b.ref_id) fb.dataset.ref = b.ref_id;
     say(fb.querySelector('.form-msg'), 'Cambia lo que quieras de «' + b.name + '» y pulsa «Guardar cambios».' + (b.photo_path ? ' Si no eliges otra foto, se queda la que tenías.' : ''));
     $('#anadir').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -405,6 +406,9 @@
     };
     extra.aromas = extra.aromas.length ? extra.aromas.join(',') : null;
     const maridaje = [...maridajeBox.querySelectorAll('input:checked')].map(i => i.value).join(',');
+    const precioTxt = fb.precio.value.trim().replace(/\s*€\s*/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.');
+    const precio = precioTxt ? Number(precioTxt) : null;
+    if (precioTxt && !(precio >= 0 && precio < 100000)) return say(msg, 'Escribe el precio solo con números, por ejemplo 24,50 (o déjalo vacío).', 'err');
     const anada = Number(fb.anada.value);
     if (fb.anada.value && !(anada >= 1900 && anada <= new Date().getFullYear())) {
       return say(msg, 'La añada tiene que ser un año entre 1900 y ' + new Date().getFullYear() + ' (o déjala vacía).', 'err');
@@ -421,11 +425,12 @@
     const falta = e => e && (e.code === 'PGRST204' || e.code === '42703');
     const edit = editando;
     // Al editar se guardan también los vacíos (para poder borrar la añada o el maridaje).
-    const nuevos = edit ? { anada: anada || null, maridaje: maridaje || null } : { ...(anada ? { anada } : {}), ...(maridaje ? { maridaje } : {}) };
+    const nuevos = edit ? { anada: anada || null, maridaje: maridaje || null, precio } : { ...(anada ? { anada } : {}), ...(maridaje ? { maridaje } : {}), ...(precio != null ? { precio } : {}) };
     const guardar = datos => edit
       ? sb.from('bottles').update(datos).eq('id', edit.id).select('id').single()
       : sb.from('bottles').insert(datos).select('id').single();
     let { data: nueva, error } = await guardar({ ...fila, ...extra, ...nuevos });
+    if (falta(error) && 'precio' in nuevos) { delete nuevos.precio; ({ data: nueva, error } = await guardar({ ...fila, ...extra, ...nuevos })); }
     if (falta(error) && 'maridaje' in nuevos) { delete nuevos.maridaje; ({ data: nueva, error } = await guardar({ ...fila, ...extra, ...nuevos })); }
     if (falta(error) && 'anada' in nuevos) ({ data: nueva, error } = await guardar({ ...fila, ...extra }));
     if (falta(error)) ({ data: nueva, error } = await guardar(fila));
@@ -511,7 +516,7 @@
       columnaExpertos(refDeBotella(b, carta)),
       el('div', { class: 'bd' },
         el('h3', {}, b.ref_id ? el('a', { href: '/botella.html?id=' + encodeURIComponent(b.ref_id) }, b.name) : b.name),
-        el('p', { class: 'meta' }, [b.kind, b.anada && 'añada ' + b.anada, fecha(b.drunk_on), b.with_whom && 'con ' + b.with_whom, b.place && 'en ' + b.place].filter(Boolean).join(' · ')),
+        el('p', { class: 'meta' }, [b.kind, b.anada && 'añada ' + b.anada, fecha(b.drunk_on), b.precio != null && euros(b.precio), b.with_whom && 'con ' + b.with_whom, b.place && 'en ' + b.place].filter(Boolean).join(' · ')),
         b.notes && el('p', { class: 'nt' }, b.notes, b.resena_publica ? el('small', { class: 'pub' }, ' · reseña pública') : null),
         listaAromas(b.aromas).length ? el('ul', { class: 'etiquetas mini' }, listaAromas(b.aromas).map(a => el('li', {}, a))) : null,
         b.maridaje && el('p', { class: 'maridado' }, '🍽 Con ' + listaAromas(b.maridaje).join(', ')),
@@ -519,7 +524,7 @@
           el('button', { type: 'button', class: 'del editar', 'aria-label': 'Editar ' + b.name, onclick: () => editar(b) }, 'Editar'),
           el('button', { type: 'button', class: 'del', 'aria-label': 'Borrar ' + b.name, onclick: () => borrar(b) }, 'Borrar'))
       ),
-      el('div', { class: 'col-nota' }, fotoBotella(b, fotos.get(b.photo_path), refDeBotella(b, carta)), notaSocio(b.score, 'Tu nota'), el('span', { class: 'palabra-nota' }, palabraNota(b.score)))
+      el('div', { class: 'col-nota' }, fotoBotella(b, fotos.get(b.photo_path), refDeBotella(b, carta)), barraNota(b.score), notaSocio(b.score, 'Tu nota'), el('span', { class: 'palabra-nota' }, palabraNota(b.score)))
     )));
   }
 
@@ -634,8 +639,8 @@
 
   // Descargar el diario (CSV que se abre en Excel, Numbers o Google Sheets)
   $('[data-descargar]').addEventListener('click', () => {
-    const cols = ['drunk_on', 'name', 'anada', 'kind', 'score', 'with_whom', 'place', 'maridaje', 'notes'];
-    const head = ['Fecha', 'Botella', 'Añada', 'Tipo', 'Nota', 'Con quién', 'Dónde', 'Maridaje', 'Comentario'];
+    const cols = ['drunk_on', 'name', 'anada', 'kind', 'score', 'precio', 'with_whom', 'place', 'maridaje', 'notes'];
+    const head = ['Fecha', 'Botella', 'Añada', 'Tipo', 'Nota', 'Precio', 'Con quién', 'Dónde', 'Maridaje', 'Comentario'];
     const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
     const csv = '﻿' + [head.map(q).join(';'), ...diario.map(b => cols.map(c => q(b[c])).join(';'))].join('\r\n');
     const a = el('a', { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: 'mi-diario-123bottles.csv' });

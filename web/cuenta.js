@@ -222,6 +222,16 @@ const MARIDAJES = ['sin comida', 'aperitivo', 'jamón y embutidos', 'quesos fres
 
 // Lo que significa cada nota (igual que el medidor de la portada).
 const PALABRA_NOTA = ['Ni regalada', 'Ni regalada', 'Mala', 'Floja', 'Regular', 'Aprobada', 'Correcta', 'Buena', 'Muy buena', 'Excelente', 'Inolvidable'];
+// Precio en euros con formato español («24,50 €»).
+const euros = n => Number(n).toLocaleString('es-ES', { style: 'currency', currency: 'EUR' });
+// Barra que se rellena según la nota (de 0 a 10).
+const barraNota = v => el('span', { class: 'barra-nota', 'aria-hidden': 'true' }, el('span', { style: 'width:' + (Number(v) * 10) + '%' }));
+// Enlace a la búsqueda de precios de un vino en Google Shopping, de más barato a más caro.
+function enlacePrecio(ref) {
+  const anada = (ref.datos || []).map(d => (String(d).match(/^Añada (\d{4})/) || [])[1]).find(Boolean);
+  const q = ref.nombre + (anada ? ' ' + anada : '') + ' vino';
+  return el('a', { class: 'ref-precio', href: 'https://www.google.com/search?tbm=shop&tbs=p_ord:p&q=' + encodeURIComponent(q), target: '_blank', rel: 'noopener' }, 'Ver el precio más barato ↗');
+}
 const palabraNota = v => PALABRA_NOTA[Math.floor(Number(v))] || '';
 
 // Barra para poner nota de 0,5 en 0,5 (formulario de «Añadir botella»). Guarda el valor en el campo oculto «score».
@@ -270,6 +280,7 @@ function fichaRef(ref, ...acciones) {
     ref.origen && el('p', { class: 'ref-origen' }, ref.origen),
     ref.texto && el('p', { class: 'ref-texto' }, ref.texto),
     ref.datos && ref.datos.length && el('ul', { class: 'ref-datos' }, ref.datos.map(d => el('li', {}, d))),
+    enlacePrecio(ref),
     ref.ficha && el('a', { class: 'ref-ficha', href: ref.ficha, target: '_blank', rel: 'noopener' }, (ref.fichaTexto || 'Ficha de cata') + ' ↗'),
     acciones.length ? el('div', { class: 'ref-acc' }, acciones) : null
   );

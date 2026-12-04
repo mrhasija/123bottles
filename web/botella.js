@@ -64,6 +64,7 @@
         el('div', { class: 'ref-acc' }, botonBar(ref, bar, msg), probada),
         msg,
         ref.datos && ref.datos.length && el('ul', { class: 'ref-datos' }, ref.datos.map(d => el('li', {}, d))),
+        enlacePrecio(ref),
         ref.ficha && el('a', { class: 'ref-ficha', href: ref.ficha, target: '_blank', rel: 'noopener' }, (ref.fichaTexto || 'Ficha de cata') + ' ↗')
       )
     ),

@@ -172,6 +172,7 @@ alter table public.bottles add column if not exists resena_publica boolean not n
 alter table public.bottles add column if not exists cuerpo smallint check (cuerpo between 1 and 5);
 alter table public.bottles add column if not exists dulzor smallint check (dulzor between 1 and 5);
 alter table public.bottles add column if not exists acidez smallint check (acidez between 1 and 5);
+alter table public.bottles add column if not exists precio numeric(8,2) check (precio >= 0 and precio < 100000);  -- solo lo ve el socio (no sale en ninguna vista pública)
 alter table public.bottles add column if not exists anada smallint check (anada between 1900 and 2100);
 alter table public.bottles add column if not exists maridaje text check (char_length(maridaje) <= 200 and maridaje ~ '^[a-záéíóúñ ]+(,[a-záéíóúñ ]+){0,5}$');
 alter table public.bottles add column if not exists aromas text check (char_length(aromas) <= 200 and aromas ~ '^[a-záéíóúñ ]+(,[a-záéíóúñ ]+){0,7}$');

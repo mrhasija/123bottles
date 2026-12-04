@@ -1,6 +1,7 @@
--- 123bottles — NUEVO: notas de 0,5 en 0,5 (y, si aún no estaban, la añada y «con qué la maridaste»).
+-- 123bottles — NUEVO: notas de 0,5 en 0,5, precio (solo lo ve el socio) y, si aún no estaban, la añada y «con qué la maridaste».
 -- Pégalo entero en Supabase → SQL Editor (icono >_) y pulsa «Run». Se puede ejecutar más de una vez.
 alter table public.bottles add column if not exists anada smallint check (anada between 1900 and 2100);
+alter table public.bottles add column if not exists precio numeric(8,2) check (precio >= 0 and precio < 100000);  -- solo lo ve el socio
 alter table public.bottles add column if not exists maridaje text check (char_length(maridaje) <= 200 and maridaje ~ '^[a-záéíóúñ ]+(,[a-záéíóúñ ]+){0,5}$');
 
 -- Las vistas que usan la nota se quitan un momento para poder cambiar el tipo de la columna.

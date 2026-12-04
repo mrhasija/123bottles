@@ -8,7 +8,7 @@
 <link rel="icon" href="/icono-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icono-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/styles.css?v=202612041124">
+<link rel="stylesheet" href="/styles.css?v=202612041236">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="/cuenta.js"></script>
@@ -104,6 +104,7 @@
         <ul class="etiquetas etiquetados" data-etiquetados aria-label="Socios etiquetados"></ul>
         <label class="check" data-compartir-sitio hidden><input type="checkbox" name="compartir_sitio"> Compartir también el sitio con los socios etiquetados (tu nota y tu comentario no se comparten)</label></div>
       <div class="field"><label for="b-place">Dónde</label><input id="b-place" name="place" maxlength="120" placeholder="Casa, restaurante…"></div>
+      <div class="field"><label for="b-precio">Precio <small>(opcional · solo lo ves tú)</small></label><input id="b-precio" name="precio" inputmode="decimal" maxlength="9" placeholder="ej. 24,50 €" autocomplete="off"></div>
       <div class="wide row"><button type="submit" class="pill wax" data-guardar>Guardar en mi diario</button><button type="button" class="pill outline" data-cancelar-edicion hidden>Cancelar</button><p class="form-msg" aria-live="polite"></p></div>
     </form>
   </section>
@@ -121,7 +122,7 @@
 
   <section>
     <div class="head-row"><h2>Mi diario</h2><button type="button" class="pill outline" data-descargar>Descargar mi diario</button></div>
-    <p class="small">Con quién y dónde es solo para ti. En tu perfil público se ve la botella, el tipo, la nota y la fecha; tu comentario solo si lo publicas como reseña.</p>
+    <p class="small">Con quién, dónde y el precio son solo para ti. En tu perfil público se ve la botella, el tipo, la nota y la fecha; tu comentario solo si lo publicas como reseña.</p>
     <ol class="diary" data-diario></ol>
   </section>
 
