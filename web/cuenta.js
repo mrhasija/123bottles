@@ -96,6 +96,16 @@ const AROMAS_POR = {
   ginebra: ['enebro', 'cítricos', 'hierbas', 'flores', 'especias', 'pimienta', 'cardamomo', 'cilantro', 'regaliz', 'pepino', 'romero',
     'albahaca', 'aceituna', 'salino', 'fruta roja']
 };
+// Emoticono de cada aroma (para la cuadrícula de «Aromas que notas»).
+const EMOJI_AROMA = {
+  'fruta roja': '🍓', 'fruta negra': '🫐', 'fruta blanca': '🍐', 'cítricos': '🍋', 'fruta tropical': '🍍', 'frutos secos': '🌰',
+  'flores': '🌸', 'hierbas': '🌿', 'especias': '🌶️', 'madera': '🪵', 'vainilla': '🍦', 'tostado': '🔥', 'café': '☕',
+  'chocolate': '🍫', 'caramelo': '🍮', 'miel': '🍯', 'ahumado': '💨', 'mineral': '🪨', 'pan': '🥖', 'mantequilla': '🧈',
+  'cuero': '👞', 'regaliz': '🍬', 'lúpulo': '🌱', 'malta': '🌾', 'cereal': '🌾', 'plátano': '🍌', 'clavo': '🧄', 'resina': '🌲',
+  'levadura': '🫧', 'turba': '🏞️', 'salino': '🌊', 'yodo': '🧪', 'pasas': '🍇', 'jerez': '🍷', 'melaza': '🫙', 'coco': '🥥',
+  'canela': '🥮', 'tabaco': '🍂', 'enebro': '🫐', 'pimienta': '🧂', 'cardamomo': '🫛', 'cilantro': '🌿', 'pepino': '🥒',
+  'romero': '🌿', 'albahaca': '🌱', 'aceituna': '🫒'
+};
 function familiaBebida(tipo) {
   const t = sinAcentos(tipo);
   if (t === 'cerveza') return 'cerveza';

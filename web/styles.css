@@ -388,6 +388,13 @@ fieldset.field legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0
 .aromas-pick legend{font-size:15px;font-weight:500;padding:0}
 .aromas-pick legend small{color:var(--muted);font-weight:400}
 .etiquetas.elegir label{cursor:pointer}
+/* Aromas en cuadrícula, con emoticono */
+.etiquetas.elegir.cuadricula{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.etiquetas.elegir.cuadricula label{display:block}
+.etiquetas.elegir.cuadricula span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;min-height:78px;border-radius:12px;padding:10px 6px;text-align:center;font-size:13px;line-height:1.2}
+.etiquetas.elegir.cuadricula .emo{font-style:normal;font-size:28px;line-height:1}
+@media (hover:hover){.etiquetas.elegir.cuadricula label:hover span{border-color:var(--ink)}}
+@media (max-width:560px){.etiquetas.elegir.cuadricula{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}}
 .maridaje-pick{border:0;padding:0;margin:0}
 .maridaje-pick legend{font-size:15px;font-weight:500;margin-bottom:8px}
 .maridado{margin-top:8px;font-size:14px;color:var(--ink-2)}

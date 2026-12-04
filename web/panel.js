@@ -88,7 +88,8 @@
     const lista = aromasPara(tipo);
     const extra = [...marcados].filter(a => !lista.includes(a));
     aromasBox.replaceChildren(...[...lista, ...extra].map(a => el('label', {},
-      el('input', { type: 'checkbox', name: 'aroma', value: a, checked: marcados.has(a) }), el('span', {}, a))));
+      el('input', { type: 'checkbox', name: 'aroma', value: a, checked: marcados.has(a) }),
+      el('span', {}, el('i', { class: 'emo', 'aria-hidden': 'true' }, EMOJI_AROMA[a] || '•'), a))));
     limitarAromas();
   }
   function limitarAromas() {
