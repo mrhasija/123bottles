@@ -378,11 +378,15 @@ fieldset.field legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0
 .escala .ext{font-size:14px;color:var(--ink-2)}
 .escala .ext:last-child{text-align:left}
 .escala .ext:first-of-type{text-align:right}
-.escala .puntos{display:flex;gap:10px}
-.escala .puntos label{cursor:pointer;display:block}
+.escala .puntos{display:flex;width:max-content;justify-self:start;gap:3px;padding:3px;border:2px solid var(--ink);border-radius:10px;background:var(--paper)}
+.escala .puntos label{cursor:pointer;display:block;position:relative}
 .escala .puntos input{position:absolute;opacity:0;width:1px;height:1px}
-.escala .puntos span{display:block;width:32px;height:32px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);transition:background-color 120ms ease,transform 120ms ease}
-.escala .puntos input:checked + span{background:var(--wax);border-color:var(--wax);transform:scale(1.1)}
+.escala .puntos span{display:block;width:44px;height:26px;background:var(--line);transition:background-color 120ms ease}
+.escala .puntos label:first-child span{border-radius:6px 0 0 6px}
+.escala .puntos label:last-child span{border-radius:0 6px 6px 0}
+/* Se rellenan la celda elegida y todas las anteriores */
+.escala .puntos input:checked + span,.escala .puntos label:has(~ label input:checked) span{background:var(--wax)}
+@media (hover:hover){.escala .puntos:not(:has(input:checked)) label:hover span,.escala .puntos:not(:has(input:checked)) label:has(~ label:hover) span{background:var(--line-2)}}
 .escala .puntos input:focus-visible + span{outline:3px solid var(--glass);outline-offset:2px}
 .aromas-pick{border:0;margin:18px 0 0;padding:0}
 .aromas-pick legend{font-size:15px;font-weight:500;padding:0}
