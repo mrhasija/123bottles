@@ -333,11 +333,12 @@ fieldset.field legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0
 .ref-link:hover{text-decoration:underline;text-underline-offset:3px}
 .ref .puesto{position:absolute;z-index:2;top:12px;left:12px;background:var(--wax);color:#fff;font-family:var(--display);font-weight:900;font-size:20px;line-height:1;padding:6px 10px;border-radius:999px}
 .nota-com{display:flex;align-items:center;gap:10px;margin:4px 0 2px}
-.nota-com .nc-n{font-family:var(--display);font-weight:900;font-size:30px;line-height:1;color:#fff;background:var(--wax);border-radius:10px;padding:6px 9px;min-width:52px;text-align:center}
+/* Nota de los socios: círculo del color del «3» del logo, con la nota en blanco */
+.nota-com .nc-n{flex:none;display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:50%;background:#C8203A;font-family:var(--display);font-weight:900;font-size:26px;line-height:1;color:#fff;letter-spacing:-.02em}
 .nota-com .nc-t{display:flex;flex-direction:column;font-size:13.5px;color:var(--muted);line-height:1.25}
 .nota-com .nc-t strong{color:var(--ink);font-size:14px}
 .nota-com.sin-notas{font-size:13.5px;color:var(--muted)}
-.nota-com.grande .nc-n{font-size:44px;padding:8px 12px;min-width:76px}
+.nota-com.grande .nc-n{width:88px;height:88px;font-size:38px}
 .nota-com.grande .nc-t{font-size:15px}
 .nota-com.grande .nc-t strong{font-size:17px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
