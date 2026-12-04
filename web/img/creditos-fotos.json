@@ -1,0 +1,425 @@
+[
+ {
+  "que": "fruta roja",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/fruta-roja.jpg",
+  "titulo": "Clover flower on bed of raspberries.jpg",
+  "autor": "grendelkhan from USA",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Clover_flower_on_bed_of_raspberries.jpg"
+ },
+ {
+  "que": "fruta negra",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/fruta-negra.jpg",
+  "titulo": "Blackberries (Rubus fruticosus).jpg",
+  "autor": "Ivar Leidus",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Blackberries_(Rubus_fruticosus).jpg"
+ },
+ {
+  "que": "fruta blanca",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/fruta-blanca.jpg",
+  "titulo": "D'anjou pear.jpg",
+  "autor": "Rhododendrites",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:D%27anjou_pear.jpg"
+ },
+ {
+  "que": "cítricos",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/citricos.jpg",
+  "titulo": "Lemon.jpg",
+  "autor": "André Karwath aka Aka",
+  "licencia": "CC BY-SA 2.5",
+  "url": "https://commons.wikimedia.org/wiki/File:Lemon.jpg"
+ },
+ {
+  "que": "fruta tropical",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/fruta-tropical.jpg",
+  "titulo": "Pineapple fruit 2.jpg",
+  "autor": "Wilfredo Rodríguez (Wilfredor)",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pineapple_fruit_2.jpg"
+ },
+ {
+  "que": "frutos secos",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/frutos-secos.jpg",
+  "titulo": "Pecans, hazelnuts, walnuts, almonds, Brazil nuts on a table with logs 4.jpg",
+  "autor": "Baileynorwood",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pecans,_hazelnuts,_walnuts,_almonds,_Brazil_nuts_on_a_table_with_logs_4.jpg"
+ },
+ {
+  "que": "flores",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/flores.jpg",
+  "titulo": "Rose flower at the Lalbaghgarden Bangalore.jpg",
+  "autor": "Rameshng at Malayalam Wikipedia",
+  "licencia": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Rose_flower_at_the_Lalbaghgarden_Bangalore.jpg"
+ },
+ {
+  "que": "hierbas",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/hierbas.jpg",
+  "titulo": "Thyme-Bundle.jpg",
+  "autor": "Evan-Amos",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Thyme-Bundle.jpg"
+ },
+ {
+  "que": "especias",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/especias.jpg",
+  "titulo": "Bumbu dan Rempah - rempah.jpg",
+  "autor": "Galeri ega",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bumbu_dan_Rempah_-_rempah.jpg"
+ },
+ {
+  "que": "madera",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/madera.jpg",
+  "titulo": "Oak-wine-barrel-at-toneleria-nacional-chile.jpg",
+  "autor": "Gerard Prins",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Oak-wine-barrel-at-toneleria-nacional-chile.jpg"
+ },
+ {
+  "que": "vainilla",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/vainilla.jpg",
+  "titulo": "Vanilla 6beans.JPG",
+  "autor": "B.navez",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Vanilla_6beans.JPG"
+ },
+ {
+  "que": "tostado",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/tostado.jpg",
+  "titulo": "Toast-2.jpg",
+  "autor": "Rainer Z ...",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Toast-2.jpg"
+ },
+ {
+  "que": "café",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/cafe.jpg",
+  "titulo": "Roasted coffee beans.jpg",
+  "autor": "MarkSweep",
+  "licencia": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans.jpg"
+ },
+ {
+  "que": "chocolate",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/chocolate.jpg",
+  "titulo": "Green and Black's dark chocolate bar 2.jpg",
+  "autor": "Mx. Granger",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Green_and_Black%27s_dark_chocolate_bar_2.jpg"
+ },
+ {
+  "que": "caramelo",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/caramelo.jpg",
+  "titulo": "Caramel-3.jpg",
+  "autor": "Desconocido",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Caramel-3.jpg"
+ },
+ {
+  "que": "miel",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/miel.jpg",
+  "titulo": "Jar and honey stick.jpg",
+  "autor": "Tasmanianbeekeepers",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Jar_and_honey_stick.jpg"
+ },
+ {
+  "que": "ahumado",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/ahumado.jpg",
+  "titulo": "Starting the charcoal.jpg",
+  "autor": "Tomascastelazo",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Starting_the_charcoal.jpg"
+ },
+ {
+  "que": "mineral",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/mineral.jpg",
+  "titulo": "Beach Pebbles Stone Lagoon.jpg",
+  "autor": "Ellin Beltz",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Beach_Pebbles_Stone_Lagoon.jpg"
+ },
+ {
+  "que": "pan",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/pan.jpg",
+  "titulo": "Baguette mie.jpg",
+  "autor": "Popo le Chien",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Baguette_mie.jpg"
+ },
+ {
+  "que": "mantequilla",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/mantequilla.jpg",
+  "titulo": "2023 Masło w maselniczce.jpg",
+  "autor": "Jacek Halicki",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2023_Mas%C5%82o_w_maselniczce.jpg"
+ },
+ {
+  "que": "cuero",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/cuero.jpg",
+  "titulo": "Black worn leather jacket detail 1.jpg",
+  "autor": "W.carter",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Black_worn_leather_jacket_detail_1.jpg"
+ },
+ {
+  "que": "regaliz",
+  "tipo": "aromas",
+  "archivo": "/img/aromas/regaliz.jpg",
+  "titulo": "Liquorice wheels.jpg",
+  "autor": "Pikaluk from UK",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Liquorice_wheels.jpg"
+ },
+ {
+  "que": "sin comida",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/sin-comida.jpg",
+  "titulo": "Red Wine Glass.jpg",
+  "autor": "André Karwath aka Aka",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Red_Wine_Glass.jpg"
+ },
+ {
+  "que": "aperitivo",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/aperitivo.jpg",
+  "titulo": "Olives vertes pour apéritif.jpg",
+  "autor": "KRebaud",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Olives_vertes_pour_ap%C3%A9ritif.jpg"
+ },
+ {
+  "que": "jamón y embutidos",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/jamon-y-embutidos.jpg",
+  "titulo": "Jamon Iberico de Bellota served.jpg",
+  "autor": "austinevan (Evan Bench) from Paris, France",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Jamon_Iberico_de_Bellota_served.jpg"
+ },
+ {
+  "que": "quesos frescos",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/quesos-frescos.jpg",
+  "titulo": "Liat Portal for Foodie Disorder - Burrata salad with olives and brioche.jpg",
+  "autor": "HaJunkiyada",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Burrata_salad_with_olives_and_brioche.jpg"
+ },
+ {
+  "que": "quesos curados",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/quesos-curados.jpg",
+  "titulo": "Manchego.jpg",
+  "autor": "Zerohund",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Manchego.jpg"
+ },
+ {
+  "que": "marisco",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/marisco.jpg",
+  "titulo": "Liat Portal for Foodie Disorder - Cocktail Shrimp Plate with Sauce.jpg",
+  "autor": "HaJunkiyada",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Cocktail_Shrimp_Plate_with_Sauce.jpg"
+ },
+ {
+  "que": "pescado blanco",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/pescado-blanco.jpg",
+  "titulo": "Merluccius merluccius 57044526.jpg",
+  "autor": "Duarte Frade",
+  "licencia": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Merluccius_merluccius_57044526.jpg"
+ },
+ {
+  "que": "pescado azul",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/pescado-azul.jpg",
+  "titulo": "Faro (6101145762).jpg",
+  "autor": "Jos Dielis",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Faro_(6101145762).jpg"
+ },
+ {
+  "que": "sushi",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/sushi.jpg",
+  "titulo": "Various sushi, beautiful October night at midnight.jpg",
+  "autor": "Yumi Kimura",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Various_sushi,_beautiful_October_night_at_midnight.jpg"
+ },
+ {
+  "que": "arroces",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/arroces.jpg",
+  "titulo": "01 Paella Valenciana original.jpg",
+  "autor": "Jan Harenburg",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:01_Paella_Valenciana_original.jpg"
+ },
+ {
+  "que": "pasta",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/pasta.jpg",
+  "titulo": "Spaghetti-prepared.jpg",
+  "autor": "Desconocido",
+  "licencia": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Spaghetti-prepared.jpg"
+ },
+ {
+  "que": "pizza",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/pizza.jpg",
+  "titulo": "Pizza-napoletana.jpg",
+  "autor": "Fabryx98",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pizza-napoletana.jpg"
+ },
+ {
+  "que": "verduras",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/verduras.jpg",
+  "titulo": "Grilled vegetables (6373328369).jpg",
+  "autor": "Karen and Brad Emerson",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Grilled_vegetables_(6373328369).jpg"
+ },
+ {
+  "que": "setas",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/setas.jpg",
+  "titulo": "Edible fungi in basket 2012 G1.jpg",
+  "autor": "George Chernilevsky",
+  "licencia": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Edible_fungi_in_basket_2012_G1.jpg"
+ },
+ {
+  "que": "aves",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/aves.jpg",
+  "titulo": "Max's Roasted Chicken - Evan Swigart.jpg",
+  "autor": "Evan Swigart from Chicago, USA",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Max%27s_Roasted_Chicken_-_Evan_Swigart.jpg"
+ },
+ {
+  "que": "cerdo",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/cerdo.jpg",
+  "titulo": "Balinese Roasted Pork Ribs - Iga Babi Panggang Bali.JPG",
+  "autor": "Gunawan Kartapranata",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Balinese_Roasted_Pork_Ribs_-_Iga_Babi_Panggang_Bali.JPG"
+ },
+ {
+  "que": "ternera",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/ternera.jpg",
+  "titulo": "Beef steak (11888070325).jpg",
+  "autor": "pelican from Tokyo, Japan",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Beef_steak_(11888070325).jpg"
+ },
+ {
+  "que": "cordero",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/cordero.jpg",
+  "titulo": "A roast lamb dinner at Black Horse Inn, Nuthurst West Sussex England.jpg",
+  "autor": "Acabashi",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:A_roast_lamb_dinner_at_Black_Horse_Inn,_Nuthurst_West_Sussex_England.jpg"
+ },
+ {
+  "que": "caza",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/caza.jpg",
+  "titulo": "Deer dish at Volt.jpg",
+  "autor": "Erik Berlin",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Deer_dish_at_Volt.jpg"
+ },
+ {
+  "que": "barbacoa",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/barbacoa.jpg",
+  "titulo": "Meat-barbecue-grill (23699080033).jpg",
+  "autor": "www.Pixel.la Free Stock Photos",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Meat-barbecue-grill_(23699080033).jpg"
+ },
+ {
+  "que": "guisos",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/guisos.jpg",
+  "titulo": "A pot of chicken stew on the stove.jpg",
+  "autor": "Olgatladi2020",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:A_pot_of_chicken_stew_on_the_stove.jpg"
+ },
+ {
+  "que": "comida picante",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/comida-picante.jpg",
+  "titulo": "DSC 9978 A vibrant pile of fresh red and green chili peppers ready to add a spicy kick to any dish.jpg",
+  "autor": "PattayaPatrol",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:DSC_9978_A_vibrant_pile_of_fresh_red_and_green_chili_peppers_ready_to_add_a_spicy_kick_to_any_dish.jpg"
+ },
+ {
+  "que": "comida asiática",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/comida-asiatica.jpg",
+  "titulo": "Dumplings at Chinese restaurant in Tokyo Midtown 2.jpg",
+  "autor": "Syced",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Dumplings_at_Chinese_restaurant_in_Tokyo_Midtown_2.jpg"
+ },
+ {
+  "que": "postres",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/postres.jpg",
+  "titulo": "Piece of chocolate cake on a white plate decorated with chocolate sauce.jpg",
+  "autor": "Daria YakovlevaMinor edits made by Subsidiary account",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Piece_of_chocolate_cake_on_a_white_plate_decorated_with_chocolate_sauce.jpg"
+ },
+ {
+  "que": "chocolate",
+  "tipo": "maridaje",
+  "archivo": "/img/maridaje/chocolate.jpg",
+  "titulo": "Green and Black's dark chocolate bar 2.jpg",
+  "autor": "Mx. Granger",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Green_and_Black%27s_dark_chocolate_bar_2.jpg"
+ }
+]

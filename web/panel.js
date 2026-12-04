@@ -89,7 +89,7 @@
     const extra = [...marcados].filter(a => !lista.includes(a));
     aromasBox.replaceChildren(...[...lista, ...extra].map(a => el('label', {},
       el('input', { type: 'checkbox', name: 'aroma', value: a, checked: marcados.has(a) }),
-      el('span', {}, el('i', { class: 'emo', 'aria-hidden': 'true' }, EMOJI_AROMA[a] || '•'), a))));
+      el('span', {}, iconoOpcion('aromas', a, AROMAS_POR.vino.includes(a)), a))));
     limitarAromas();
   }
   function limitarAromas() {
@@ -103,7 +103,7 @@
     const n = maridajeBox.querySelectorAll('input:checked').length;
     maridajeBox.querySelectorAll('input:not(:checked)').forEach(i => { i.disabled = n >= 6; });
   };
-  maridajeBox.replaceChildren(...MARIDAJES.map(m => el('label', {}, el('input', { type: 'checkbox', name: 'maridaje', value: m }), el('span', {}, m))));
+  maridajeBox.replaceChildren(...MARIDAJES.map(m => el('label', {}, el('input', { type: 'checkbox', name: 'maridaje', value: m }), el('span', {}, iconoOpcion('maridaje', m, true), m))));
   maridajeBox.addEventListener('change', limitarMaridaje);
   fb.kind.addEventListener('change', pintarSabor);
   pintarSabor();

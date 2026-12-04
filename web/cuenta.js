@@ -106,6 +106,13 @@ const EMOJI_AROMA = {
   'canela': '🥮', 'tabaco': '🍂', 'enebro': '🫐', 'pimienta': '🧂', 'cardamomo': '🫛', 'cilantro': '🌿', 'pepino': '🥒',
   'romero': '🌿', 'albahaca': '🌱', 'aceituna': '🫒'
 };
+// Fotos pequeñas (de Wikimedia Commons, créditos en el Aviso legal) para los aromas del vino y los maridajes.
+const slugFoto = t => sinAcentos(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function iconoOpcion(carpeta, nombre, conFoto) {
+  return conFoto
+    ? el('img', { class: 'foto-op', src: '/img/' + carpeta + '/' + slugFoto(nombre) + '.jpg', alt: '', loading: 'lazy', width: 52, height: 52 })
+    : el('i', { class: 'emo', 'aria-hidden': 'true' }, EMOJI_AROMA[nombre] || '•');
+}
 function familiaBebida(tipo) {
   const t = sinAcentos(tipo);
   if (t === 'cerveza') return 'cerveza';
