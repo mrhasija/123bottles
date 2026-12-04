@@ -466,7 +466,7 @@
     if (error) { box.replaceChildren(el('p', { class: 'small' }, 'Tu bodega estará disponible muy pronto.')); return; }
     const refs = data.map(x => carta.get(x.ref_id)).filter(Boolean);
     if (!refs.length) {
-      box.replaceChildren(el('p', { class: 'small vacia' }, 'Tu bodega está vacía. Entra en ', el('a', { href: '/carta.html' }, 'La Biblioteca'), ' y pulsa «+ A mi bodega» en las que te apetezcan.'));
+      box.replaceChildren(el('p', { class: 'small vacia' }, 'Tu bodega está vacía. Entra en ', el('a', { href: '/carta.html' }, 'La Biblioteca'), ' y pulsa «+ La Bodega» en las que te apetezcan.'));
       return;
     }
     box.replaceChildren(...refs.map(r => fichaRef(r,

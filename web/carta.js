@@ -1,4 +1,4 @@
-// 123bottles — La Biblioteca: catálogo por tipos, con «+ A mi bodega» en cada botella
+// 123bottles — La Biblioteca: catálogo por tipos, con «+ La Bodega» en cada botella
 (async function () {
   const box = document.querySelector('[data-carta]');
   const msg = document.querySelector('[data-msg]');

@@ -275,7 +275,7 @@ function fichaRef(ref, ...acciones) {
   );
 }
 
-// ── Botón «+ A mi bodega» (La Biblioteca y ficha de botella) ──
+// ── Botón «+ La Bodega» (La Biblioteca y ficha de botella) ──
 // estadoBar() dice si hay sesión y qué botellas tiene ya en su bodega.
 async function estadoBar() {
   const estado = { sesion: null, mias: new Set() };
@@ -289,11 +289,11 @@ async function estadoBar() {
 }
 
 function botonBar(ref, estado, msg) {
-  if (!estado.sesion) return el('a', { class: 'pill outline mini', href: '/entrar.html' }, '+ A mi bodega');
+  if (!estado.sesion) return el('a', { class: 'pill outline mini', href: '/entrar.html' }, '+ La Bodega');
   const b = el('button', { type: 'button', class: 'pill mini' }, '');
   const pintar = () => {
     const esta = estado.mias.has(ref.id);
-    b.textContent = esta ? '✓ En mi bodega' : '+ A mi bodega';
+    b.textContent = esta ? '✓ En La Bodega' : '+ La Bodega';
     b.classList.toggle('wax', esta); b.classList.toggle('outline', !esta);
     b.setAttribute('aria-pressed', esta);
   };
