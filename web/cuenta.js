@@ -65,6 +65,39 @@ async function marcarCabecera() {
 }
 document.addEventListener('DOMContentLoaded', marcarCabecera);
 
+// ── Invitaciones por QR o enlace ──
+// Quien abre el perfil de un socio sin tener sesión queda «invitado» por él (se guarda en este navegador).
+// Al entrar o crear su cuenta, el panel le hace seguir a ese socio automáticamente.
+const CLAVE_INVITA = '123bottles-invita';
+function guardarInvitacion(username) {
+  try { localStorage.setItem(CLAVE_INVITA, JSON.stringify({ u: username, t: Date.now() })); } catch {}
+}
+// Devuelve el @usuario al que ha empezado a seguir (o null).
+async function aplicarInvitacion(uid) {
+  let inv = null;
+  try { inv = JSON.parse(localStorage.getItem(CLAVE_INVITA) || 'null'); localStorage.removeItem(CLAVE_INVITA); } catch {}
+  if (!sb || !inv || !/^[a-z0-9_]{3,20}$/.test(inv.u || '') || Date.now() - inv.t > 30 * 864e5) return null;
+  const { data: p } = await sb.from('profiles').select('id,username').eq('username', inv.u).maybeSingle();
+  if (!p || p.id === uid) return null;
+  const { error } = await sb.from('seguimientos').insert({ seguido: p.id });
+  return !error || error.code === '23505' ? p.username : null;
+}
+
+// Pinta un código QR en un <canvas> (con la librería qrcode-generator). Devuelve false si no ha podido.
+function pintarQR(canvas, texto) {
+  if (!window.qrcode) return false;
+  const qr = window.qrcode(0, 'M');
+  qr.addData(texto); qr.make();
+  const n = qr.getModuleCount(), borde = 3, celda = Math.max(4, Math.floor(600 / (n + borde * 2)));
+  const lado = (n + borde * 2) * celda;
+  canvas.width = canvas.height = lado;
+  const c = canvas.getContext('2d');
+  c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, lado, lado);
+  c.fillStyle = '#13201E';
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) c.fillRect((k + borde) * celda, (r + borde) * celda, celda, celda);
+  return true;
+}
+
 // ── La Biblioteca y «Mi bodega» (en la base de datos sigue llamándose por_descorchar) ──
 // El catálogo vive en /referencias.json (lo editamos nosotros). Devuelve [lista, mapa por id].
 async function cargarCarta() {

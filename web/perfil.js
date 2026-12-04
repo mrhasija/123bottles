@@ -39,7 +39,17 @@
   };
   pintarCuentas();
   let seguir = null;
-  if (!session) seguir = el('a', { class: 'pill wax', href: '/entrar.html' }, 'Seguir');
+  let invitacion = null;
+  if (!session) {
+    // Solo cuenta como invitación si llegó por su QR o su enlace (…&invita=1) o si pulsa «Crear cuenta y seguir».
+    const porInvitacion = new URLSearchParams(location.search).has('invita');
+    if (porInvitacion) guardarInvitacion(p.username);
+    seguir = el('a', { class: 'pill wax', href: '/entrar.html#registro', onclick: () => guardarInvitacion(p.username) }, 'Crear cuenta y seguir');
+    if (porInvitacion) invitacion = el('div', { class: 'card invita-aviso' },
+      el('p', {}, el('strong', {}, '@' + p.username), ' te invita a 123bottles: un diario para ponerle nota a cada botella que abres.'),
+      el('p', { class: 'small' }, 'Crea tu cuenta gratis y empezarás a seguirle automáticamente. ¿Ya eres socio? ',
+        el('a', { href: '/entrar.html' }, 'Entra'), ' y le seguirás igual.'));
+  }
   else if (session.user.id !== p.id) {
     seguir = el('button', { type: 'button', class: 'pill' }, '');
     const pintar = () => {
@@ -63,6 +73,7 @@
   document.title = nombre + ' — 123bottles';
 
   poner(main,
+    invitacion,
     el('section', { class: 'me' },
       el('p', { class: 'small' }, '@' + p.username + (p.member_no ? ' · ' + socioTxt(p.member_no) : '')),
       el('h1', {}, nombre),

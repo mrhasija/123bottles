@@ -8,8 +8,9 @@
 <link rel="icon" href="/icono-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icono-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/styles.css?v=202612041100">
+<link rel="stylesheet" href="/styles.css?v=202612041124">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="/cuenta.js"></script>
 <script src="/panel.js" defer></script>
 </head>
@@ -36,6 +37,20 @@
       <button type="button" class="pill dark" data-compartir>Compartir mi perfil</button>
     </div>
     <p class="form-msg" data-share-msg aria-live="polite"></p>
+  </section>
+
+  <section class="card qr-card" data-qr-sec>
+    <div class="qr-img"><canvas data-qr role="img" aria-label="Código QR de tu perfil en 123bottles"></canvas></div>
+    <div class="qr-txt">
+      <h2>Invita con tu código</h2>
+      <p class="small">Enséñalo en el móvil o compártelo. Quien lo escanee verá tu perfil y podrá seguirte; si aún no es socio, al crear su cuenta te seguirá automáticamente.</p>
+      <p class="qr-url" data-qr-url></p>
+      <div class="ctas">
+        <button type="button" class="pill wax" data-qr-descargar>Descargar QR</button>
+        <button type="button" class="pill outline" data-qr-copiar>Copiar enlace</button>
+      </div>
+      <p class="form-msg" data-qr-msg aria-live="polite"></p>
+    </div>
   </section>
 
   <section data-inv-sec hidden>

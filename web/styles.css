@@ -247,7 +247,7 @@ fieldset.field legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0
 .search-row input{flex:1;min-width:0;min-height:50px;padding:0 16px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);font:inherit;color:var(--ink)}
 .search .form-msg{margin-top:8px}
 .rank.found{margin-top:12px}
-.rank.found li{grid-template-columns:72px 1fr}
+.rank.found li{grid-template-columns:72px 1fr auto;align-items:center}
 .rank-h{margin-top:clamp(40px,6vw,72px)}
 
 /* La Carta y «Por descorchar» */
@@ -497,3 +497,16 @@ fieldset.field legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0
 @keyframes paso123s{0%{transform:none}6%{transform:scale(1.28)}24%{transform:scale(1.28)}33%,100%{transform:none}}
 @keyframes paso123l{0%{transform:none;z-index:0}1%{z-index:1}6%{transform:scale(1.22)}24%{transform:scale(1.22);z-index:1}33%,100%{transform:none;z-index:0}}
 @media (prefers-reduced-motion:reduce){.logo-app.anima .la-n span,.steps .step-n{animation:none}}
+
+/* Mi código QR (panel) e invitación (perfil público) */
+.qr-card{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,40px);align-items:center}
+.qr-img{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;line-height:0}
+.qr-img canvas{width:200px;height:200px;image-rendering:pixelated}
+.qr-card.privado .qr-img{opacity:.35}
+.qr-txt{flex:1 1 280px;min-width:0}
+.qr-txt h2{margin-top:0}
+.qr-url{margin:12px 0 0;font-weight:600;word-break:break-all}
+.invita-aviso{margin-bottom:28px;border-color:var(--wax)}
+.invita-aviso p{margin:0}
+.invita-aviso p+p{margin-top:8px}
+@media (max-width:640px){.rank.found li{grid-template-columns:52px 1fr}.rank.found li>:last-child{grid-column:2;justify-self:start}}

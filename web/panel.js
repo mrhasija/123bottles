@@ -30,6 +30,7 @@
     f.username.value = perfil.username;
     f.bio.value = perfil.bio || '';
     f.is_public.checked = perfil.is_public;
+    pintarMiQR();
     await cargarStats();
   }
 
@@ -52,13 +53,36 @@
   $('[data-compartir]').addEventListener('click', async () => {
     const msg = $('[data-share-msg]');
     if (!perfil) return;
-    const url = location.origin + '/perfil.html?u=' + encodeURIComponent(perfil.username);
+    const url = location.origin + '/perfil.html?u=' + encodeURIComponent(perfil.username) + '&invita=1';
     if (!perfil.is_public) return say(msg, 'Tu perfil es privado. Hazlo público abajo, en «Mi perfil», para poder compartirlo.', 'err');
     if (navigator.share) {
       try { await navigator.share({ title: 'Mi diario en 123bottles', url }); return; } catch (e) { if (e.name === 'AbortError') return; }
     }
     try { await navigator.clipboard.writeText(url); say(msg, 'Enlace copiado: ' + url, 'ok'); }
     catch { say(msg, 'Tu enlace: ' + url, 'ok'); }
+  });
+
+  // ── Mi código QR para invitar ──
+  const urlPerfil = () => 'https://123bottles.com/perfil.html?u=' + encodeURIComponent(perfil.username) + '&invita=1';
+  function pintarMiQR() {
+    const sec = $('[data-qr-sec]'), msg = $('[data-qr-msg]');
+    $('[data-qr-url]').textContent = urlPerfil().replace('https://', '');
+    const ok = pintarQR($('[data-qr]'), urlPerfil());
+    sec.classList.toggle('privado', !perfil.is_public);
+    if (!ok) say(msg, 'No se ha podido dibujar el código. Recarga la página.', 'err');
+    else if (!perfil.is_public) say(msg, 'Tu perfil es privado: quien escanee el código no podrá verlo. Hazlo público abajo, en «Mi perfil».', 'err');
+    else say(msg, '');
+  }
+  $('[data-qr-descargar]').addEventListener('click', () => {
+    if (!perfil) return;
+    const a = el('a', { href: $('[data-qr]').toDataURL('image/png'), download: '123bottles-' + perfil.username + '-qr.png' });
+    document.body.append(a); a.click(); a.remove();
+  });
+  $('[data-qr-copiar]').addEventListener('click', async () => {
+    if (!perfil) return;
+    const msg = $('[data-qr-msg]');
+    try { await navigator.clipboard.writeText(urlPerfil()); say(msg, 'Enlace copiado. Pégalo en WhatsApp, Instagram o donde quieras.', 'ok'); }
+    catch { say(msg, 'Tu enlace: ' + urlPerfil(), 'ok'); }
   });
 
   // ── Añadir botella ──
@@ -638,7 +662,10 @@
     await cargarPerfil();
   });
 
+  // Llegó por el QR o el enlace de un socio: ahora le sigue.
+  const invitadoPor = await aplicarInvitacion(uid);
   await Promise.all([cargarPerfil(), cargarDiario(), cargarLista(), cargarMuro(), cargarInvitaciones()]);
+  if (invitadoPor) say($('[data-share-msg]'), 'Ya sigues a @' + invitadoPor + ', que te invitó a 123bottles. Verás lo que prueba en «Tus amigos».', 'ok');
 
   // Viene de «¡La he probado!» en la ficha de una botella
   const refURL = new URLSearchParams(location.search).get('ref');
