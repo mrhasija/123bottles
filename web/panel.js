@@ -65,10 +65,7 @@
   const fb = $('#f-botella');
   KINDS.forEach(k => fb.kind.append(el('option', { value: k }, NOMBRE_KIND[k] || k[0].toUpperCase() + k.slice(1))));
   fb.drunk_on.value = new Date().toISOString().slice(0, 10);
-  const scores = $('[data-scores]');
-  for (let i = 1; i <= 10; i++) {
-    scores.append(el('label', {}, el('input', { type: 'radio', name: 'score', value: i, required: i === 1 }), el('span', {}, String(i))));
-  }
+  const medidorNota = montarMedidorNota($('[data-medidor-nota]'));
 
   // ── Perfil de sabor (opcional): tres escalas del 1 al 5 y aromas ──
   const saborBox = $('[data-sabor-barras]');
@@ -329,7 +326,7 @@
     const msg = fb.querySelector('.form-msg');
     const score = fb.score.value;
     if (!fb.name.value.trim()) { fb.name.focus(); return say(msg, 'Escribe el nombre de la botella.', 'err'); }
-    if (!score) return say(msg, 'Elige tu nota del 1 al 10.', 'err');
+    if (!score) return say(msg, 'Ponle tu nota: arrastra la barra de «Tu nota».', 'err');
     say(msg, 'Guardando…');
     const fila = {
       name: fb.name.value.trim(), kind: fb.kind.value, score: Number(score), drunk_on: fb.drunk_on.value,
@@ -365,6 +362,8 @@
     if (falta(error)) ({ data: nueva, error } = await sb.from('bottles').insert(fila).select('id').single());
     if (error) {
       if (fila.photo_path) await sb.storage.from('fotos').remove([fila.photo_path]);
+      // La base de datos aún no acepta medios puntos (falta pegar el SQL nuevo en Supabase).
+      if (error.code === '22P02' && !Number.isInteger(fila.score)) return say(msg, 'Los medios puntos aún no están activados. De momento pon una nota entera.', 'err');
       return say(msg, 'No se ha podido guardar: ' + error.message, 'err');
     }
     // Avisar a los socios etiquetados en «Con quién»
@@ -383,7 +382,7 @@
     // Si venía de «Mi bar», ya la ha abierto: sale del bar.
     const deLista = fb.dataset.ref;
     if (deLista) { await sb.from('por_descorchar').delete().eq('ref_id', deLista).eq('user_id', uid); delete fb.dataset.ref; }
-    fb.reset(); quitarFoto(); $('[data-sabor]').open = false; pintarSabor(); limitarMaridaje();
+    fb.reset(); medidorNota.limpiar(); quitarFoto(); $('[data-sabor]').open = false; pintarSabor(); limitarMaridaje();
     fb.drunk_on.value = new Date().toISOString().slice(0, 10);
     say(msg, (deLista ? 'Probada y guardada en tu diario.' : 'Guardada en tu diario.') +
       (avisados.length ? ' Hemos avisado a ' + avisados.map(u => '@' + u).join(', ') + ' para que la puntúe.' : ''), 'ok');
@@ -414,7 +413,7 @@
     fb.dataset.ref = r.id;
     say(fb.querySelector('.form-msg'), 'Ponle tu nota a «' + r.nombre + '» y guárdala.');
     $('#anadir').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    fb.querySelector('input[name=score]').focus({ preventScroll: true });
+    medidorNota.enfocar();
   }
 
   async function quitar(r) {
@@ -450,7 +449,7 @@
         b.maridaje && el('p', { class: 'maridado' }, '🍽 Con ' + listaAromas(b.maridaje).join(', ')),
         el('button', { type: 'button', class: 'del', 'aria-label': 'Borrar ' + b.name, onclick: () => borrar(b) }, 'Borrar')
       ),
-      el('div', { class: 'col-nota' }, fotoBotella(b, fotos.get(b.photo_path), refDeBotella(b, carta)), notaSocio(b.score, 'Tu nota'), el('span', { class: 'palabra-nota' }, PALABRA_NOTA[b.score] || ''))
+      el('div', { class: 'col-nota' }, fotoBotella(b, fotos.get(b.photo_path), refDeBotella(b, carta)), notaSocio(b.score, 'Tu nota'), el('span', { class: 'palabra-nota' }, palabraNota(b.score)))
     )));
   }
 
@@ -491,7 +490,7 @@
     fb.dataset.invitacion = inv.id;
     say(fb.querySelector('.form-msg'), 'Ponle tu nota a «' + inv.name + '» y guárdala.');
     $('#anadir').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    fb.querySelector('input[name=score]').focus({ preventScroll: true });
+    medidorNota.enfocar();
   }
 
   // ── Tus gustos: resumen de tu diario ──
@@ -511,7 +510,7 @@
     poner(box,
       el('div', { class: 'gusto' }, el('small', {}, 'Lo que más bebes'), el('strong', {}, tipos[0].t), el('span', {}, tipos[0].n + (tipos[0].n === 1 ? ' botella' : ' botellas'))),
       el('div', { class: 'gusto' }, el('small', {}, 'Lo que mejor puntúas'), el('strong', {}, favorito.t), el('span', {}, 'media ' + r1(favorito.m))),
-      el('div', { class: 'gusto' }, el('small', {}, 'Tu número 1'), el('strong', {}, mejor.name), el('span', {}, 'un ' + mejor.score)),
+      el('div', { class: 'gusto' }, el('small', {}, 'Tu número 1'), el('strong', {}, mejor.name), el('span', {}, 'un ' + numES(mejor.score))),
       aromasTop.length ? el('div', { class: 'gusto ancho' }, el('small', {}, 'Tus aromas'),
         el('ul', { class: 'etiquetas mini' }, aromasTop.map(([a, n]) => el('li', {}, a, el('small', {}, ' ×' + n))))) : null,
       el('div', { class: 'gusto ancho' }, el('small', {}, 'Por tipo'),

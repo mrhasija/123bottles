@@ -8,7 +8,7 @@
 <link rel="icon" href="/icono-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icono-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/styles.css?v=202612041018">
+<link rel="stylesheet" href="/styles.css?v=202612041027">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="/cuenta.js"></script>
 <script src="/panel.js" defer></script>
@@ -67,7 +67,15 @@
       </div>
       <div class="field"><label for="b-kind">Tipo</label><select id="b-kind" name="kind"></select></div>
       <div class="field"><label for="b-date">Cuándo</label><input id="b-date" name="drunk_on" type="date" required></div>
-      <fieldset class="field wide score-pick"><legend>Tu nota</legend><div data-scores></div></fieldset>
+      <fieldset class="field wide score-pick"><legend>Tu nota <small>(de 0,5 en 0,5)</small></legend>
+        <div class="medidor medidor-form" data-medidor-nota>
+          <div class="med-cuerpo">
+            <p class="med-lectura"><span class="med-n">?</span> <span class="med-palabra">Arrastra para puntuar</span></p>
+            <input type="range" class="med-range" min="0.5" max="10" step="0.5" value="5" aria-label="Tu nota, de 0,5 a 10">
+            <div class="med-marcas" aria-hidden="true"></div>
+          </div>
+          <input type="hidden" name="score">
+        </div></fieldset>
       <details class="field wide sabor-pick" data-sabor>
         <summary>Perfil de sabor y aromas <small>(opcional)</small></summary>
         <div data-sabor-barras></div>

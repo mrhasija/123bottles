@@ -82,7 +82,7 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(64px,11vw,168px);l
 .medidor.tocado .med-n{color:var(--wax)}
 .med-palabra{font-family:var(--display);font-weight:800;font-size:clamp(22px,3vw,36px);color:var(--muted)}
 .medidor.tocado .med-palabra{color:var(--ink)}
-.med-range{--p:44.4%;-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:0}
+.med-range{--p:50%;-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:0}
 .med-range::-webkit-slider-runnable-track{height:14px;border-radius:99px;background:linear-gradient(90deg,var(--wax) var(--p),var(--line) var(--p))}
 .med-range::-moz-range-track{height:14px;border-radius:99px;background:linear-gradient(90deg,var(--wax) var(--p),var(--line) var(--p))}
 .med-range::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-13px;border-radius:50%;background:var(--paper);border:4px solid var(--wax);box-shadow:0 2px 8px rgba(19,32,30,.25);transition:transform 160ms var(--ease-out)}
@@ -91,9 +91,9 @@ h1{font-family:var(--display);font-weight:900;font-size:clamp(64px,11vw,168px);l
 .medidor:not(.tocado) .med-range::-webkit-slider-runnable-track{background:var(--line)}
 .medidor:not(.tocado) .med-range::-moz-range-track{background:var(--line)}
 .med-range:focus-visible{outline:3px solid var(--wax);outline-offset:4px;border-radius:99px}
-.med-marcas{display:flex;justify-content:space-between;margin:2px 6px 0}
-.med-marcas button{width:28px;border:0;background:none;padding:4px 0;font-family:var(--display);font-weight:800;font-size:18px;color:var(--muted);cursor:pointer}
-.med-marcas button.on{color:var(--wax);transform:scale(1.3)}
+.med-marcas{position:relative;height:30px;margin-top:2px}
+.med-marcas button{position:absolute;top:0;transform:translateX(-50%);width:28px;border:0;background:none;padding:4px 0;font-family:var(--display);font-weight:800;font-size:18px;color:var(--muted);cursor:pointer}
+.med-marcas button.on{color:var(--wax);transform:translateX(-50%) scale(1.3)}
 @media (prefers-reduced-motion:reduce){.copa .vino,.nivel,.med-range::-webkit-slider-thumb{transition:none}}
 .result{min-height:64px;margin-top:18px;font-size:16px;color:var(--muted);max-width:60ch}
 .result strong{font-family:var(--display);font-size:30px;font-weight:900;color:var(--wax)}
@@ -216,12 +216,11 @@ fieldset.field legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0
 .grid-form .row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
 .grid-form .row .form-msg{flex-basis:auto;flex:1 1 200px}
 @media (max-width:640px){.grid-form{grid-template-columns:1fr}}
-.score-pick [data-scores]{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
-.score-pick label{position:relative}
-.score-pick input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.score-pick span{display:flex;align-items:center;justify-content:center;height:52px;border:2px solid var(--ink);border-radius:10px;font-family:var(--display);font-weight:900;font-size:26px;background:var(--water)}
-.score-pick input:checked + span{background:var(--wax);border-color:var(--wax);color:#fff}
-.score-pick input:focus-visible + span{outline:3px solid var(--wax);outline-offset:2px}
+.score-pick{border:0;padding:0;margin:0}
+.score-pick legend{font-size:15px;font-weight:500;margin-bottom:6px}
+.medidor-form .med-n{font-size:64px}
+.medidor-form .med-range{border:0;padding:0;min-height:0;border-radius:0;background:transparent}
+.medidor-form .med-palabra{font-size:24px}
 .diary{list-style:none;margin:20px 0 0;padding:0}
 .diary li{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:start;padding:18px 0;border-top:1px solid var(--line-2)}
 .diary li.empty{display:block;color:var(--muted)}

@@ -71,7 +71,7 @@ create table if not exists public.bottles (
   name       text not null check (char_length(name) between 1 and 120),
   kind       text not null default 'otro'
              check (kind in ('vino tinto','vino blanco','rosado','espumoso','whisky','ron','ginebra','cerveza','otro')),
-  score      smallint not null check (score between 1 and 10),
+  score      numeric(3,1) not null check (score between 0.5 and 10 and score * 2 = trunc(score * 2)),  -- de 0,5 en 0,5
   drunk_on   date not null default current_date,
   with_whom  text check (char_length(with_whom) <= 120),
   place      text check (char_length(place) <= 120),
@@ -313,3 +313,5 @@ create or replace view public.maridajes_comunidad as
   group by t.ref_id, t.plato;
 revoke all on public.maridajes_comunidad from anon, authenticated;
 grant select on public.maridajes_comunidad to anon, authenticated;
+
+-- Notas de 0,5 en 0,5 en bases de datos creadas antes: ver supabase/nuevo-medios-puntos.sql.

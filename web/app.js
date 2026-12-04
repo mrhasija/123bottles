@@ -23,8 +23,9 @@
     });
   }
 
-  // Medidor de nota: una copa que se llena del 1 al 10
-  const PALABRAS = ['', 'Ni regalada', 'Mala', 'Floja', 'Regular', 'Aprobada', 'Correcta', 'Buena', 'Muy buena', 'Excelente', 'Inolvidable'];
+  // Medidor de nota: una botella que se llena de 0,5 en 0,5 hasta el 10
+  const PALABRAS = ['Ni regalada', 'Ni regalada', 'Mala', 'Floja', 'Regular', 'Aprobada', 'Correcta', 'Buena', 'Muy buena', 'Excelente', 'Inolvidable'];
+  const numES = v => String(v).replace('.', ',');
   const medidor = document.querySelector('.medidor');
   if (medidor) {
     const range = medidor.querySelector('.med-range');
@@ -35,24 +36,26 @@
     const nivel = medidor.querySelector('.nivel');
     const result = document.querySelector('.result');
     const pintar = (v, anunciar) => {
+      const p = (v - 0.5) / 9.5;
       medidor.classList.add('tocado');
-      range.style.setProperty('--p', ((v - 1) / 9 * 100) + '%');
+      range.style.setProperty('--p', 'calc(20px + (100% - 40px) * ' + p + ')');
       vino.style.transform = 'translateY(' + ((1 - v / 10) * 184) + 'px)';
-      nivel.textContent = v;
+      nivel.textContent = numES(v);
       nivel.style.top = ((10 + (1 - v / 10) * 184) / 200 * 100) + '%';
-      n.textContent = v;
-      palabra.textContent = PALABRAS[v];
-      range.setAttribute('aria-valuetext', v + ', ' + PALABRAS[v]);
+      n.textContent = numES(v);
+      palabra.textContent = PALABRAS[Math.floor(v)];
+      range.setAttribute('aria-valuetext', numES(v) + ', ' + PALABRAS[Math.floor(v)]);
       marcas.querySelectorAll('button').forEach((x, i) => x.classList.toggle('on', i + 1 === v));
       if (anunciar) {
         result.classList.remove('on'); void result.offsetWidth; result.classList.add('on');
-        result.replaceChildren('Le has puesto un ', Object.assign(document.createElement('strong'), { textContent: v }),
+        result.replaceChildren('Le has puesto un ', Object.assign(document.createElement('strong'), { textContent: numES(v) }),
           '. Esa es la nota que cuenta. Cuando abramos, podrás ver después qué le han puesto los demás.');
       }
     };
     for (let v = 1; v <= 10; v++) {
       const m = document.createElement('button');
       m.type = 'button'; m.tabIndex = -1; m.textContent = v;
+      m.style.left = 'calc(20px + (100% - 40px) * ' + ((v - 0.5) / 9.5) + ')';
       m.addEventListener('click', () => { range.value = v; pintar(v, true); });
       marcas.appendChild(m);
     }

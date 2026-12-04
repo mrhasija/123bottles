@@ -188,11 +188,37 @@ const MARIDAJES = ['sin comida', 'aperitivo', 'jamón y embutidos', 'quesos fres
   'barbacoa', 'guisos', 'comida picante', 'comida asiática', 'postres', 'chocolate'];
 
 // Lo que significa cada nota (igual que el medidor de la portada).
-const PALABRA_NOTA = ['', 'Ni regalada', 'Mala', 'Floja', 'Regular', 'Aprobada', 'Correcta', 'Buena', 'Muy buena', 'Excelente', 'Inolvidable'];
+const PALABRA_NOTA = ['Ni regalada', 'Ni regalada', 'Mala', 'Floja', 'Regular', 'Aprobada', 'Correcta', 'Buena', 'Muy buena', 'Excelente', 'Inolvidable'];
+const palabraNota = v => PALABRA_NOTA[Math.floor(Number(v))] || '';
+
+// Barra para poner nota de 0,5 en 0,5 (formulario de «Añadir botella»). Guarda el valor en el campo oculto «score».
+function montarMedidorNota(box) {
+  const range = box.querySelector('.med-range'), n = box.querySelector('.med-n'), palabra = box.querySelector('.med-palabra');
+  const marcas = box.querySelector('.med-marcas'), oculto = box.querySelector('input[name=score]');
+  const pos = v => 'calc(20px + (100% - 40px) * ' + ((v - 0.5) / 9.5) + ')';
+  const poner = v => {
+    box.classList.add('tocado'); oculto.value = v; range.value = v;
+    range.style.setProperty('--p', pos(v));
+    n.textContent = numES(v); palabra.textContent = palabraNota(v);
+    range.setAttribute('aria-valuetext', numES(v) + ', ' + palabraNota(v));
+    marcas.querySelectorAll('button').forEach((x, i) => x.classList.toggle('on', i + 1 === v));
+  };
+  const limpiar = () => {
+    box.classList.remove('tocado'); oculto.value = ''; range.value = 5; range.style.removeProperty('--p');
+    n.textContent = '?'; palabra.textContent = 'Arrastra para puntuar';
+    marcas.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+  };
+  for (let v = 1; v <= 10; v++) {
+    marcas.append(el('button', { type: 'button', tabindex: '-1', style: 'left:' + pos(v), onclick: () => poner(v) }, String(v)));
+  }
+  range.addEventListener('input', () => poner(Number(range.value)));
+  return { poner, limpiar, enfocar: () => range.focus({ preventScroll: true }) };
+}
+
 // Esquina derecha: la nota del socio.
 function notaSocio(score, etiqueta) {
-  return el('div', { class: 'nota-socio', 'aria-label': etiqueta + ': ' + score + ' sobre 10' },
-    el('span', { class: 'et', 'aria-hidden': 'true' }, etiqueta), el('span', { class: 'n', 'aria-hidden': 'true' }, String(score)));
+  return el('div', { class: 'nota-socio', 'aria-label': etiqueta + ': ' + numES(score) + ' sobre 10' },
+    el('span', { class: 'et', 'aria-hidden': 'true' }, etiqueta), el('span', { class: 'n', 'aria-hidden': 'true' }, numES(score)));
 }
 
 // Ficha de una botella de La Biblioteca, con los botones que se le pasen.
