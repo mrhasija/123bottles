@@ -79,7 +79,7 @@
       botellas && botellas.length
         ? el('ol', { class: 'diary' }, botellas.map(b => el('li', { class: 'eval' },
             columnaExpertos(refDeBotella(b, carta)),
-            el('div', { class: 'bd' }, el('h3', {}, b.ref_id ? el('a', { href: '/botella.html?id=' + encodeURIComponent(b.ref_id) }, b.name) : b.name), el('p', { class: 'meta' }, b.kind + ' · ' + fecha(b.drunk_on))),
+            el('div', { class: 'bd' }, el('h3', {}, b.ref_id ? el('a', { href: '/botella.html?id=' + encodeURIComponent(b.ref_id) }, b.name) : b.name), el('p', { class: 'meta' }, [b.kind, b.anada && 'añada ' + b.anada, fecha(b.drunk_on)].filter(Boolean).join(' · '))),
             notaSocio(b.score, 'Su nota')
           )))
         : el('p', { class: 'small' }, 'Todavía no ha puntuado ninguna botella.')

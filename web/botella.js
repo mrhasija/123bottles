@@ -87,7 +87,7 @@
             el('div', { class: 'bd' },
               el('h3', {}, el('a', { href: '/perfil.html?u=' + encodeURIComponent(r.username) }, '@' + r.username),
                 r.display_name && el('span', { class: 'real' }, ' ' + r.display_name)),
-              el('p', { class: 'meta' }, fecha(r.drunk_on)),
+              el('p', { class: 'meta' }, [r.anada && 'añada ' + r.anada, fecha(r.drunk_on)].filter(Boolean).join(' · ')),
               el('p', { class: 'nt' }, r.notes),
               listaAromas(r.aromas).length ? el('ul', { class: 'etiquetas mini' }, listaAromas(r.aromas).map(a => el('li', {}, a))) : null
             ),

@@ -175,6 +175,9 @@
       }
       const libre = !nombre.value.trim() || nombre.value === nombrePuestoPorIA;
       if (libre) {
+        // Si la IA lee el año en la etiqueta, va a la casilla «Añada».
+        const año = data.nombre.match(/\s*\b(19\d{2}|20\d{2})\b\s*$/);
+        if (año) { data.nombre = data.nombre.slice(0, año.index).trim(); fb.anada.value = año[1]; }
         nombre.value = data.nombre; nombrePuestoPorIA = data.nombre;
         if (KINDS.includes(data.tipo)) { fb.kind.value = data.tipo; pintarSabor(); }
       }
@@ -331,6 +334,10 @@
       resena_publica: fb.resena_publica.checked && !!fila.notes
     };
     extra.aromas = extra.aromas.length ? extra.aromas.join(',') : null;
+    const anada = Number(fb.anada.value);
+    if (fb.anada.value && !(anada >= 1900 && anada <= new Date().getFullYear())) {
+      return say(msg, 'La añada tiene que ser un año entre 1900 y ' + new Date().getFullYear() + ' (o déjala vacía).', 'err');
+    }
     if (fotoBlob) {
       say(msg, 'Subiendo la foto…');
       const ruta = uid + '/' + crypto.randomUUID() + '.jpg';
@@ -339,9 +346,11 @@
       fila.photo_path = ruta;
       say(msg, 'Guardando…');
     }
-    let { data: nueva, error } = await sb.from('bottles').insert({ ...fila, ...extra }).select('id').single();
-    // Si la base de datos todavía no tiene las columnas nuevas, se guarda sin ellas.
-    if (error && (error.code === 'PGRST204' || error.code === '42703')) ({ data: nueva, error } = await sb.from('bottles').insert(fila).select('id').single());
+    // Si la base de datos todavía no tiene las columnas nuevas, se guarda sin ellas (primero sin la añada, luego sin lo demás).
+    const falta = e => e && (e.code === 'PGRST204' || e.code === '42703');
+    let { data: nueva, error } = await sb.from('bottles').insert({ ...fila, ...extra, ...(anada ? { anada } : {}) }).select('id').single();
+    if (falta(error) && anada) ({ data: nueva, error } = await sb.from('bottles').insert({ ...fila, ...extra }).select('id').single());
+    if (falta(error)) ({ data: nueva, error } = await sb.from('bottles').insert(fila).select('id').single());
     if (error) {
       if (fila.photo_path) await sb.storage.from('fotos').remove([fila.photo_path]);
       return say(msg, 'No se ha podido guardar: ' + error.message, 'err');
@@ -423,7 +432,7 @@
       columnaExpertos(refDeBotella(b, carta)),
       el('div', { class: 'bd' },
         el('h3', {}, b.ref_id ? el('a', { href: '/botella.html?id=' + encodeURIComponent(b.ref_id) }, b.name) : b.name),
-        el('p', { class: 'meta' }, [b.kind, fecha(b.drunk_on), b.with_whom && 'con ' + b.with_whom, b.place && 'en ' + b.place].filter(Boolean).join(' · ')),
+        el('p', { class: 'meta' }, [b.kind, b.anada && 'añada ' + b.anada, fecha(b.drunk_on), b.with_whom && 'con ' + b.with_whom, b.place && 'en ' + b.place].filter(Boolean).join(' · ')),
         b.notes && el('p', { class: 'nt' }, b.notes, b.resena_publica ? el('small', { class: 'pub' }, ' · reseña pública') : null),
         listaAromas(b.aromas).length ? el('ul', { class: 'etiquetas mini' }, listaAromas(b.aromas).map(a => el('li', {}, a))) : null,
         el('button', { type: 'button', class: 'del', 'aria-label': 'Borrar ' + b.name, onclick: () => borrar(b) }, 'Borrar')
@@ -525,7 +534,7 @@
         el('div', { class: 'bd' },
           el('p', { class: 'quien' }, el('a', { href: '/perfil.html?u=' + encodeURIComponent(m.username) }, '@' + m.username), ' ha probado'),
           el('h3', {}, m.ref_id ? el('a', { href: '/botella.html?id=' + encodeURIComponent(m.ref_id) }, m.name) : m.name),
-          el('p', { class: 'meta' }, m.kind + ' · ' + fecha(m.drunk_on)),
+          el('p', { class: 'meta' }, [m.kind, m.anada && 'añada ' + m.anada, fecha(m.drunk_on)].filter(Boolean).join(' · ')),
           m.resena && el('p', { class: 'nt' }, m.resena),
           salud),
         notaSocio(m.score, '@' + m.username));
@@ -542,8 +551,8 @@
 
   // Descargar el diario (CSV que se abre en Excel, Numbers o Google Sheets)
   $('[data-descargar]').addEventListener('click', () => {
-    const cols = ['drunk_on', 'name', 'kind', 'score', 'with_whom', 'place', 'notes'];
-    const head = ['Fecha', 'Botella', 'Tipo', 'Nota', 'Con quién', 'Dónde', 'Comentario'];
+    const cols = ['drunk_on', 'name', 'anada', 'kind', 'score', 'with_whom', 'place', 'notes'];
+    const head = ['Fecha', 'Botella', 'Añada', 'Tipo', 'Nota', 'Con quién', 'Dónde', 'Comentario'];
     const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
     const csv = '﻿' + [head.map(q).join(';'), ...diario.map(b => cols.map(c => q(b[c])).join(';'))].join('\r\n');
     const a = el('a', { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: 'mi-diario-123bottles.csv' });

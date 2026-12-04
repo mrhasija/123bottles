@@ -8,7 +8,7 @@
 <link rel="icon" href="/icono-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icono-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/styles.css?v=202612031826">
+<link rel="stylesheet" href="/styles.css?v=202612040010">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="/cuenta.js"></script>
 <script src="/panel.js" defer></script>
@@ -61,7 +61,10 @@
         <p class="foto-acc"><label for="b-foto-g" class="linkish" data-foto-galeria-txt>o elegir una de la galería</label> <button type="button" class="linkish" data-foto-quitar hidden>Quitar foto</button></p>
         <p class="foto-estado" data-foto-estado aria-live="polite"></p>
       </div>
-      <div class="field wide"><label for="b-name">Botella</label><input id="b-name" name="name" maxlength="120" required placeholder="ej. Viña Tondonia Reserva 2012"></div>
+      <div class="wide fila-nombre">
+        <div class="field"><label for="b-name">Botella</label><input id="b-name" name="name" maxlength="120" required placeholder="ej. Viña Tondonia Reserva"></div>
+        <div class="field"><label for="b-anada">Añada <small>(opcional)</small></label><input id="b-anada" name="anada" type="number" inputmode="numeric" min="1900" max="2100" step="1" placeholder="ej. 2019"></div>
+      </div>
       <div class="field"><label for="b-kind">Tipo</label><select id="b-kind" name="kind"></select></div>
       <div class="field"><label for="b-date">Cuándo</label><input id="b-date" name="drunk_on" type="date" required></div>
       <fieldset class="field wide score-pick"><legend>Tu nota</legend><div data-scores></div></fieldset>
