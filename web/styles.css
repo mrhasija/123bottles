@@ -475,3 +475,14 @@ fieldset.field legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0
 .foto-nota.propia img{object-fit:cover}
 @media (max-width:560px){.foto-nota img{width:72px;height:90px}}
 @media (max-width:560px){.diary li.eval{grid-template-columns:84px 1fr auto;gap:10px}.nota-socio .n{font-size:40px}.exp strong{font-size:17px}}
+
+/* Portada: el 1, el 2 y el 3 del logo se agrandan uno tras otro (cada 2 segundos), a la vez que su paso (Abre, Bebe, Puntúa) */
+.logo-app.anima .la-n span{display:inline-block;position:relative;transform-origin:50% 85%;animation:paso123l 6s var(--ease-out) infinite}
+.logo-app.anima .la-n .n2{animation-delay:2s}
+.logo-app.anima .la-n .n3{animation-delay:4s}
+.steps .step-n{display:inline-block;transform-origin:50% 85%;animation:paso123 6s var(--ease-out) infinite}
+.steps li:nth-child(2) .step-n{animation-delay:2s}
+.steps li:nth-child(3) .step-n{animation-delay:4s}
+@keyframes paso123{0%{transform:none}6%{transform:scale(1.35)}24%{transform:scale(1.35)}33%,100%{transform:none}}
+@keyframes paso123l{0%{transform:none;z-index:0}1%{z-index:1}6%{transform:scale(1.22)}24%{transform:scale(1.22);z-index:1}33%,100%{transform:none;z-index:0}}
+@media (prefers-reduced-motion:reduce){.logo-app.anima .la-n span,.steps .step-n{animation:none}}
