@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Ilustración de San Marzano Edda Bianco">
+<rect width="400" height="500" fill="#E6EEEA"/>
+<ellipse cx="200.0" cy="464" rx="82" ry="10" fill="#13201E" opacity=".12"/>
+<path d="M145.0,446 Q145.0,460 159.0,460 L241.0,460 Q255.0,460 255.0,446 L255.0,210 C255.0,142.5 216.0,183.0 216.0,120 L216.0,38 Q216.0,32 210.0,32 L190.0,32 Q184.0,32 184.0,38 L184.0,120 C184.0,183.0 145.0,142.5 145.0,210 Z" fill="#1E5A52"/>
+<rect x="182.0" y="30" width="36" height="38" rx="5" fill="#13201E"/>
+<rect x="155.0" y="248" width="90" height="130" rx="6" fill="#F4F7F5"/>
+<rect x="162.0" y="255" width="76" height="116" rx="3" fill="none" stroke="#13201E" stroke-width="1.5" opacity=".45"/>
+<text x="200.0" y="287" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="17" fill="#13201E">SAN</text><text x="200.0" y="312" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="17" fill="#13201E" textLength="70" lengthAdjust="spacingAndGlyphs">MARZANO</text><text x="200.0" y="337" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="17" fill="#13201E">EDDA</text><text x="200.0" y="362" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="17" fill="#13201E">BIANCO</text>
+<path d="M159.0,218 L159.0,438" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".2"/>
+</svg>

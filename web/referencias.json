@@ -1,911 +1,1502 @@
 [
-  {
-    "id": "vina-tondonia-reserva",
-    "nombre": "Viña Tondonia Reserva",
-    "tipo": "vino tinto",
-    "origen": "Rioja · López de Heredia",
-    "texto": "Rioja clásico de largas crianzas. De los que hay que probar al menos una vez.",
-    "imagen": "/carta/vina-tondonia-reserva.jpg",
-    "foto": true,
-    "maridaje": [
-      "Cordero asado",
-      "Setas y caza",
-      "Quesos curados"
-    ],
-    "expertos": [
-      {
-        "fuente": "Robert Parker",
-        "nota": 95,
-        "anada": "2012",
-        "url": "https://www.bbr.com/products-20121152566-2012-vina-tondonia-tinto-reserva-bodegas-r-lopez-de-heredia-rioja-spain"
-      },
-      {
-        "fuente": "Guía Peñín",
-        "nota": 94,
-        "anada": "2012",
-        "url": "https://guiapenin.wine/guide/wine/vina_tondonia_2012_t_r/en"
-      },
-      {
-        "fuente": "James Suckling",
-        "nota": 96,
-        "anada": "2012",
-        "url": "https://www.jamessuckling.com/tasting-notes/270193/lopez-de-heredia-rioja-vina-tondonia-reserva-2012"
-      }
-    ]
-  },
-  {
-    "id": "pago-de-carraovejas",
-    "nombre": "Pago de Carraovejas",
-    "tipo": "vino tinto",
-    "origen": "Ribera del Duero · Valle de Carraovejas",
-    "texto": "Fresco y equilibrado, con cuerpo y ágil. Fruta con matices florales sutiles, elegancia y estructura.",
-    "imagen": "/carta/pago-de-carraovejas.jpg",
-    "datos": [
-      "Añada 2022",
-      "93% tempranillo · 4% cabernet sauvignon · 3% merlot",
-      "12 meses en barrica de roble francés y americano"
-    ],
-    "ficha": "https://www.pagodecarraovejas.com/wp-content/uploads/2024/10/Pago-de-Carraovejas-2022-ES-ENG.pdf",
-    "foto": true,
-    "credito": "Imagen: Pago de Carraovejas",
-    "maridaje": [
-      "Lechazo asado",
-      "Carnes rojas a la brasa",
-      "Embutidos ibéricos"
-    ],
-    "expertos": [
-      {
-        "fuente": "Robert Parker",
-        "nota": 92,
-        "anada": "2022",
-        "url": "https://www.gourmethunters.com/es/Pago+de+Carraovejas+2022"
-      },
-      {
-        "fuente": "Guía Peñín",
-        "nota": 92,
-        "anada": "2022",
-        "url": "https://guiapenin.wine/guide/wine/pago_de_carraovejas_2022_t/en"
-      },
-      {
-        "fuente": "James Suckling",
-        "nota": 93,
-        "anada": "2022",
-        "url": "https://www.jamessuckling.com/tasting-notes/271881/pago-de-carraovejas-ribera-del-duero-2022"
-      }
-    ]
-  },
-  {
-    "id": "marques-de-riscal-reserva",
-    "nombre": "Marqués de Riscal Reserva",
-    "tipo": "vino tinto",
-    "origen": "Rioja Alavesa · D.O.Ca. Rioja",
-    "texto": "Color cereza intenso; regaliz, canela y pimienta negra. Fresco, de taninos pulidos y final largo con recuerdos balsámicos.",
-    "imagen": "/carta/marques-de-riscal-reserva.jpg",
-    "datos": [
-      "Añada 2020",
-      "Tempranillo y graciano",
-      "22 meses en barrica de roble americano",
-      "14,5% vol. · servir a 16–18 ºC"
-    ],
-    "ficha": "https://marquesderiscal.com/public/Attachment/2025/3/marqusderiscalreserva2020esp.pdf",
-    "credito": "Imagen: Marqués de Riscal",
-    "foto": true,
-    "maridaje": [
-      "Chuletillas al sarmiento",
-      "Guisos de carne",
-      "Queso manchego"
-    ],
-    "expertos": [
-      {
-        "fuente": "Guía Peñín",
-        "nota": 93,
-        "anada": "2020",
-        "url": "https://guiapenin.wine/guide/wine/marques_de_riscal_2020_t_r/en"
-      },
-      {
-        "fuente": "James Suckling",
-        "nota": 94,
-        "anada": "2020",
-        "url": "https://marquesderiscal.com/public/Attachment/2025/3/marqusderiscalreserva2020esp.pdf"
-      }
-    ]
-  },
-  {
-    "id": "pazo-de-senorans",
-    "nombre": "Pazo de Señorans",
-    "tipo": "vino blanco",
-    "origen": "Rías Baixas",
-    "texto": "Albariño fresco y aromático. Perfecto con marisco.",
-    "imagen": "/carta/pazo-de-senorans.svg",
-    "maridaje": [
-      "Marisco",
-      "Pescado a la plancha",
-      "Pulpo a la gallega"
-    ],
-    "expertos": [
-      {
-        "fuente": "Robert Parker",
-        "nota": 91,
-        "anada": "2023",
-        "url": "https://www.sokolin.com/2023-pazo-senorans-albarino"
-      },
-      {
-        "fuente": "Vinous",
-        "nota": 94,
-        "anada": "2023",
-        "url": "https://morrellwine.com/wines/Pazo-de-Senorans-Albarino-2023-w5266794tm"
-      }
-    ]
-  },
-  {
-    "id": "jose-pariente-verdejo",
-    "nombre": "José Pariente Verdejo",
-    "tipo": "vino blanco",
-    "origen": "D.O. Rueda · La Seca (Valladolid)",
-    "texto": "Fresco y elegante: fruta blanca, cítricos, hinojo y monte bajo. Untuoso, con el leve amargor final del verdejo.",
-    "imagen": "/carta/jose-pariente-verdejo.jpg",
-    "datos": [
-      "Añada 2019",
-      "100% verdejo, de viñas plantadas entre 1962 y 1991",
-      "4 meses sobre lías",
-      "13% vol. · servir a 8 ºC"
-    ],
-    "ficha": "https://cdn.shopify.com/s/files/1/0402/7161/0019/files/Jose_Pariente_Verdejo_2019.pdf",
-    "credito": "Imagen: Bodegas José Pariente",
-    "foto": true,
-    "maridaje": [
-      "Ensaladas",
-      "Pescado blanco",
-      "Arroces de verduras"
-    ]
-  },
-  {
-    "id": "muga-rosado",
-    "nombre": "Muga Rosado",
-    "tipo": "rosado",
-    "origen": "Rioja · valles del Oja y del Najerilla",
-    "texto": "Rosa pálido; piel de melocotón, fruta de hueso y flor blanca. Acidez viva y final largo con notas cítricas.",
-    "imagen": "/carta/muga-rosado.jpg",
-    "datos": [
-      "Añada 2024",
-      "Garnacha y viura",
-      "16 semanas sobre lías finas"
-    ],
-    "ficha": "https://www.bodegasmuga.com/esp/los_vinos/pdfs/muga-rosado-2024-esp.pdf",
-    "credito": "Imagen: Bodegas Muga",
-    "foto": true,
-    "maridaje": [
-      "Aperitivos",
-      "Pasta y arroces",
-      "Cocina asiática suave"
-    ],
-    "expertos": [
-      {
-        "fuente": "James Suckling",
-        "nota": 91,
-        "anada": "2024",
-        "url": "https://bottlebarn.com/collections/spain/products/2024-bodegas-muga-rioja-rosado"
-      }
-    ]
-  },
-  {
-    "id": "gramona-iii-lustros",
-    "nombre": "Gramona III Lustros",
-    "tipo": "espumoso",
-    "origen": "Corpinnat · Finca Font de Jui (Penedès)",
-    "texto": "Pajizo con ribetes dorados; fruta de hueso, hierbas mediterráneas, frutos secos y pan tostado. Burbuja finísima y final mineral.",
-    "imagen": "/carta/gramona-iii-lustros.jpg",
-    "datos": [
-      "Añada 2013 · Brut Nature",
-      "70% xarel·lo · 30% macabeo",
-      "Más de 80 meses de crianza con tapón de corcho",
-      "12,5% vol. · servir a 8–10 ºC"
-    ],
-    "ficha": "https://cdn.shopify.com/s/files/1/0534/5358/6604/files/gramona_IIIlustros_esp.pdf",
-    "credito": "Imagen: Gramona",
-    "foto": true,
-    "maridaje": [
-      "Ostras y marisco",
-      "Jamón ibérico",
-      "Arroces y pescados"
-    ],
-    "expertos": [
-      {
-        "fuente": "Guía Peñín",
-        "nota": 94,
-        "anada": "2013",
-        "url": "https://cdn.shopify.com/s/files/1/0534/5358/6604/files/gramona_IIIlustros_esp.pdf"
-      },
-      {
-        "fuente": "Falstaff",
-        "nota": 94,
-        "anada": "2013",
-        "url": "https://www.falstaff.com/en/wines/gramona-2013-gramona-celler-batlle-corpinnat"
-      }
-    ]
-  },
-  {
-    "id": "recaredo-terrers",
-    "nombre": "Recaredo Terrers",
-    "tipo": "espumoso",
-    "origen": "Corpinnat · Sant Sadurní d’Anoia (Penedès)",
-    "texto": "Profundidad y transparencia, luminosidad y frescura: la expresión más mediterránea de su paisaje.",
-    "imagen": "/carta/recaredo-terrers.jpg",
-    "datos": [
-      "Añada 2021 · Brut Nature",
-      "76% xarel·lo · 16% macabeo · 8% parellada",
-      "Mínimo 50 meses de crianza con tapón de corcho",
-      "11,5% vol. · servir a 8–10 ºC"
-    ],
-    "ficha": "https://www.recaredo.com/recaredo-terrers/",
-    "fichaTexto": "Ficha oficial",
-    "credito": "Imagen: Recaredo",
-    "foto": true,
-    "maridaje": [
-      "Aperitivos",
-      "Pescado y marisco",
-      "Aves"
-    ],
-    "expertos": [
-      {
-        "fuente": "Robert Parker",
-        "nota": 94,
-        "anada": "2021",
-        "url": "https://www.enterwine.com/en/recaredo-terrers-brut-nature-2021"
-      }
-    ]
-  },
-  {
-    "id": "cignomoro-lorodue-ellosdos",
-    "nombre": "Cignomoro Lorodue Ellosdos",
-    "tipo": "vino tinto",
-    "origen": "Puglia · Italia",
-    "datos": [
-      "Sin añada (N.V.)"
-    ]
-  },
-  {
-    "id": "consolation-dog-strangler-mourvedre",
-    "nombre": "Consolation Dog Strangler Mourvèdre",
-    "tipo": "vino tinto",
-    "origen": "Australia",
-    "datos": [
-      "Añada 2020"
-    ]
-  },
-  {
-    "id": "ferrer-bobet-seleccio-especial-vinyes-velles",
-    "nombre": "Ferrer Bobet Selecció Especial Vinyes Velles",
-    "tipo": "vino tinto",
-    "origen": "D.O.Q. Priorat · Cataluña",
-    "datos": [
-      "Añada 2019"
-    ]
-  },
-  {
-    "id": "arthur-metz-grand-terroir-schiste-schieferberg-cremant-d-alsace-brut",
-    "nombre": "Arthur Metz Grand Terroir Schiste Schieferberg Crémant d'Alsace Brut",
-    "tipo": "espumoso",
-    "origen": "Alsacia · Francia",
-    "datos": [
-      "Sin añada (N.V.)"
-    ]
-  },
-  {
-    "id": "alpasion-grand-malbec",
-    "nombre": "Alpasión Grand Malbec",
-    "tipo": "vino tinto",
-    "origen": "Valle de Uco · Mendoza (Argentina)",
-    "datos": [
-      "Añada 2019"
-    ]
-  },
-  {
-    "id": "bodegas-valduero-tierra-alta-de-2-cotas-reserva",
-    "nombre": "Bodegas Valduero Tierra Alta de 2 Cotas Reserva",
-    "tipo": "vino tinto",
-    "origen": "D.O. Ribera del Duero",
-    "datos": [
-      "Añada 2017"
-    ]
-  },
-  {
-    "id": "donelan-cuvee-christine-syrah",
-    "nombre": "Donelan Cuvée Christine Syrah",
-    "tipo": "vino tinto",
-    "origen": "Sonoma · California (EE. UU.)",
-    "datos": [
-      "Añada 2017"
-    ]
-  },
-  {
-    "id": "revival-field-guide",
-    "nombre": "Revival Field Guide",
-    "tipo": "vino tinto",
-    "origen": "Sudáfrica",
-    "datos": [
-      "Añada 2017"
-    ]
-  },
-  {
-    "id": "ferrer-bobet-priorat-vinyes-velles",
-    "nombre": "Ferrer Bobet Priorat Vinyes Velles",
-    "tipo": "vino tinto",
-    "origen": "D.O.Q. Priorat · Cataluña",
-    "datos": [
-      "Añada 2019"
-    ]
-  },
-  {
-    "id": "donelan-cuvee-keltie-syrah",
-    "nombre": "Donelan Cuvée Keltie Syrah",
-    "tipo": "vino tinto",
-    "origen": "Sonoma · California (EE. UU.)",
-    "datos": [
-      "Añada 2017"
-    ]
-  },
-  {
-    "id": "cignomoro-6-anime-puglia-rosso",
-    "nombre": "Cignomoro 6 Anime Puglia Rosso",
-    "tipo": "vino tinto",
-    "origen": "Puglia · Italia",
-    "datos": [
-      "Añada 2022"
-    ]
-  },
-  {
-    "id": "la-rioja-alta-vina-ardanza-reserva",
-    "nombre": "La Rioja Alta Viña Ardanza Reserva",
-    "tipo": "vino tinto",
-    "origen": "D.O.Ca. Rioja",
-    "datos": [
-      "Añada 2020"
-    ]
-  },
-  {
-    "id": "luigi-oddero-rocche-rivera-barolo",
-    "nombre": "Luigi Oddero Rocche Rivera Barolo",
-    "tipo": "vino tinto",
-    "origen": "Barolo · Piamonte (Italia)",
-    "datos": [
-      "Añada 2019"
-    ]
-  },
-  {
-    "id": "nyetimber-classic-cuvee-brut",
-    "nombre": "Nyetimber Classic Cuvee Brut",
-    "tipo": "espumoso",
-    "origen": "Inglaterra"
-  },
-  {
-    "id": "el-enemigo-gran-enemigo-single-vineyard-gualtallary-cabernet-franc",
-    "nombre": "El Enemigo Gran Enemigo Single Vineyard Gualtallary Cabernet Franc",
-    "tipo": "vino tinto",
-    "origen": "Gualtallary · Mendoza (Argentina)",
-    "datos": [
-      "Añada 2020"
-    ]
-  },
-  {
-    "id": "lachini-vineyards-la-bestia-cabernet-sauvignon",
-    "nombre": "Lachini Vineyards La Bestia Cabernet Sauvignon",
-    "tipo": "vino tinto",
-    "origen": "Estados Unidos",
-    "datos": [
-      "Añada 2017"
-    ]
-  },
-  {
-    "id": "sena-aconcagua-valley",
-    "nombre": "Seña Aconcagua Valley",
-    "tipo": "vino tinto",
-    "origen": "Valle del Aconcagua · Chile",
-    "datos": [
-      "Añada 2020"
-    ]
-  },
-  {
-    "id": "domaine-eddie-feraud-chateauneuf-du-pape",
-    "nombre": "Domaine Eddie Feraud Châteauneuf-du-Pape",
-    "tipo": "vino tinto",
-    "origen": "Châteauneuf-du-Pape · Ródano (Francia)",
-    "datos": [
-      "Añada 2020"
-    ]
-  },
-  {
-    "id": "domaine-j-de-villebois-sancerre-blanc",
-    "nombre": "Domaine J. de Villebois Sancerre Blanc",
-    "tipo": "vino blanco",
-    "origen": "Sancerre · Loira (Francia)",
-    "datos": [
-      "Añada 2025"
-    ]
-  },
-  {
-    "id": "vergelegen-v-red",
-    "nombre": "Vergelegen V Red",
-    "tipo": "vino tinto",
-    "origen": "Stellenbosch · Sudáfrica",
-    "datos": [
-      "Añada 2011"
-    ]
-  },
-  {
-    "id": "matarromera-ribera-del-duero-reserva",
-    "nombre": "Matarromera Ribera del Duero Reserva",
-    "tipo": "vino tinto",
-    "origen": "D.O. Ribera del Duero",
-    "datos": [
-      "Añada 2020"
-    ]
-  },
-  {
-    "id": "chateau-smith-haut-lafitte-pessac-leognan-grand-cru-classe",
-    "nombre": "Château Smith Haut-Lafitte Pessac-Léognan (Grand Cru Classé)",
-    "tipo": "vino tinto",
-    "origen": "Pessac-Léognan · Burdeos (Francia)",
-    "datos": [
-      "Añada 2021"
-    ]
-  },
-  {
-    "id": "imperium-diament-cabernet-sauvignon",
-    "nombre": "Imperium Diament Cabernet Sauvignon",
-    "tipo": "vino tinto",
-    "datos": [
-      "Añada 2021"
-    ]
-  },
-  {
-    "id": "san-marzano-60-sessantanni-old-vines-primitivo-di-manduria",
-    "nombre": "San Marzano 60 Sessantanni Old Vines Primitivo di Manduria",
-    "tipo": "vino tinto",
-    "origen": "Primitivo di Manduria · Puglia (Italia)",
-    "datos": [
-      "Añada 2020"
-    ]
-  },
-  {
-    "id": "arrocal-reserva-de-familia-tinto-fino",
-    "nombre": "Arrocal Reserva de Familia Tinto Fino",
-    "tipo": "vino tinto",
-    "origen": "D.O. Ribera del Duero",
-    "datos": [
-      "Añada 2021"
-    ]
-  },
-  {
-    "id": "vina-cobos-bramare-malbec-uco-valley",
-    "nombre": "Viña Cobos Bramare Malbec Uco Valley",
-    "tipo": "vino tinto",
-    "origen": "Valle de Uco · Mendoza (Argentina)",
-    "datos": [
-      "Añada 2023"
-    ]
-  },
-  {
-    "id": "caro",
-    "nombre": "Caro",
-    "tipo": "vino tinto",
-    "origen": "Mendoza · Argentina",
-    "datos": [
-      "Añada 2021"
-    ]
-  },
-  {
-    "id": "chateau-pedesclaux-pauillac-grand-cru-classe",
-    "nombre": "Château Pédesclaux Pauillac (Grand Cru Classé)",
-    "tipo": "vino tinto",
-    "origen": "Pauillac · Burdeos (Francia)",
-    "datos": [
-      "Añada 2017"
-    ]
-  },
-  {
-    "id": "chateau-la-sauvageonne-terrasses-du-larzac-grand-vin-rouge",
-    "nombre": "Château La Sauvageonne Terrasses du Larzac Grand Vin Rouge",
-    "tipo": "vino tinto",
-    "origen": "Terrasses du Larzac · Languedoc (Francia)",
-    "datos": [
-      "Añada 2023"
-    ]
-  },
-  {
-    "id": "san-marzano-cinquanta-collezione",
-    "nombre": "San Marzano Cinquanta Collezione",
-    "tipo": "vino tinto",
-    "origen": "Puglia · Italia",
-    "datos": [
-      "Sin añada (N.V.)"
-    ]
-  },
-  {
-    "id": "san-marzano-62-anniversario-primitivo-di-manduria-riserva",
-    "nombre": "San Marzano 62 Anniversario Primitivo di Manduria Riserva",
-    "tipo": "vino tinto",
-    "origen": "Primitivo di Manduria · Puglia (Italia)",
-    "datos": [
-      "Añada 2020"
-    ]
-  },
-  {
-    "id": "chateau-cambon-la-pelouse-haut-medoc",
-    "nombre": "Château Cambon La Pelouse Haut-Médoc",
-    "tipo": "vino tinto",
-    "origen": "Haut-Médoc · Burdeos (Francia)",
-    "datos": [
-      "Añada 2019"
-    ]
-  },
-  {
-    "id": "louis-latour-grand-ardeche-chardonnay",
-    "nombre": "Louis Latour Grand Ardèche Chardonnay",
-    "tipo": "vino blanco",
-    "origen": "Ardèche · Francia",
-    "datos": [
-      "Añada 2024"
-    ]
-  },
-  {
-    "id": "san-marzano-edda-bianco",
-    "nombre": "San Marzano Edda Bianco",
-    "tipo": "vino blanco",
-    "origen": "Puglia · Italia",
-    "datos": [
-      "Añada 2024"
-    ]
-  },
-  {
-    "id": "fantini-edizione-cinque-autoctoni",
-    "nombre": "Fantini Edizione Cinque Autoctoni",
-    "tipo": "vino tinto",
-    "origen": "Italia",
-    "datos": [
-      "Sin añada (N.V.)"
-    ]
-  },
-  {
-    "id": "chateau-puy-barbey-saint-emilion-grand-cru",
-    "nombre": "Château Puy Barbey Saint-Émilion Grand Cru",
-    "tipo": "vino tinto",
-    "origen": "Saint-Émilion · Burdeos (Francia)",
-    "datos": [
-      "Añada 2023"
-    ]
-  },
-  {
-    "id": "fantini-cinque-autoctoni-collection-limited-release",
-    "nombre": "Fantini Cinque Autoctoni Collection Limited Release",
-    "tipo": "vino tinto",
-    "origen": "Italia",
-    "datos": [
-      "Sin añada (N.V.)"
-    ]
-  },
-  {
-    "id": "astrale-rosso",
-    "nombre": "Astrale Rosso",
-    "tipo": "vino tinto",
-    "origen": "Italia",
-    "datos": [
-      "Sin añada (N.V.)"
-    ]
-  },
-  {
-    "id": "chateau-prieurs-de-la-commanderie-pomerol",
-    "nombre": "Château Prieurs de la Commanderie Pomerol",
-    "tipo": "vino tinto",
-    "origen": "Pomerol · Burdeos (Francia)",
-    "datos": [
-      "Añada 2022"
-    ]
-  },
-  {
-    "id": "yacochuya",
-    "nombre": "Yacochuya",
-    "tipo": "vino tinto",
-    "origen": "Cafayate · Salta (Argentina)",
-    "datos": [
-      "Añada 2021"
-    ]
-  },
-  {
-    "id": "cantina-diomede-canace-nero-di-troia",
-    "nombre": "Cantina Diomede Canace Nero di Troia",
-    "tipo": "vino tinto",
-    "origen": "Puglia · Italia",
-    "datos": [
-      "Añada 2024"
-    ]
-  },
-  {
-    "id": "famille-ducourt-reserve-de-famille-bordeaux",
-    "nombre": "Famille Ducourt Réserve de Famille Bordeaux",
-    "tipo": "vino tinto",
-    "origen": "Burdeos · Francia",
-    "datos": [
-      "Añada 2016"
-    ]
-  },
-  {
-    "id": "bodegas-olarra-cerro-anon-rioja-gran-reserva",
-    "nombre": "Bodegas Olarra Cerro Añon Rioja Gran Reserva",
-    "tipo": "vino tinto",
-    "origen": "D.O.Ca. Rioja",
-    "datos": [
-      "Añada 2020"
-    ]
-  },
-  {
-    "id": "varvaglione-papale-linea-oro-primitivo-di-manduria",
-    "nombre": "Varvaglione Papale Linea Oro Primitivo di Manduria",
-    "tipo": "vino tinto",
-    "origen": "Primitivo di Manduria · Puglia (Italia)",
-    "datos": [
-      "Añada 2021"
-    ]
-  },
-  {
-    "id": "santi-nobile-cento-x-cento-appassimento-primitivo",
-    "nombre": "Santi Nobile Cento X Cento Appassimento Primitivo",
-    "tipo": "vino tinto",
-    "origen": "Puglia · Italia",
-    "datos": [
-      "Añada 2025"
-    ]
-  },
-  {
-    "id": "castello-finoto-brunello-di-montalcino",
-    "nombre": "Castello Finoto Brunello di Montalcino",
-    "tipo": "vino tinto",
-    "origen": "Montalcino · Toscana (Italia)",
-    "datos": [
-      "Añada 2021"
-    ]
-  },
-  {
-    "id": "tenuta-ulisse-limited-edition-10-vendemmie-rosso",
-    "nombre": "Tenuta Ulisse Limited Edition 10 Vendemmie Rosso",
-    "tipo": "vino tinto",
-    "origen": "Abruzzo · Italia",
-    "datos": [
-      "Sin añada (N.V.)"
-    ]
-  },
-  {
-    "id": "luigi-bosca-los-nobles-malbec",
-    "nombre": "Luigi Bosca Los Nobles Malbec",
-    "tipo": "vino tinto",
-    "origen": "Luján de Cuyo · Mendoza (Argentina)",
-    "datos": [
-      "Añada 2021"
-    ]
-  },
-  {
-    "id": "hudelot-noellat-clos-de-vougeot-grand-cru",
-    "nombre": "Hudelot-Noëllat Clos de Vougeot Grand Cru",
-    "tipo": "vino tinto",
-    "origen": "Clos de Vougeot · Borgoña (Francia)",
-    "datos": [
-      "Añada 2013"
-    ]
-  },
-  {
-    "id": "m-chapoutier-ermitage-le-pavillon",
-    "nombre": "M. Chapoutier Ermitage \"Le Pavillon\"",
-    "tipo": "vino tinto",
-    "origen": "Hermitage · Ródano (Francia)",
-    "datos": [
-      "Añada 2021"
-    ]
-  },
-  {
-    "id": "catena-zapata-nicolas-catena-zapata",
-    "nombre": "Catena Zapata Nicolás Catena Zapata",
-    "tipo": "vino tinto",
-    "origen": "Mendoza · Argentina",
-    "datos": [
-      "Añada 2020"
-    ]
-  },
-  {
-    "id": "gaja-conteisa-langhe",
-    "nombre": "Gaja Conteisa Langhe",
-    "tipo": "vino tinto",
-    "origen": "Langhe · Piamonte (Italia)",
-    "datos": [
-      "Añada 2017"
-    ]
-  },
-  {
-    "id": "klein-constantia-vin-de-constance-natural-sweet",
-    "nombre": "Klein Constantia Vin de Constance (Natural Sweet)",
-    "tipo": "otro",
-    "origen": "Constantia · Sudáfrica",
-    "datos": [
-      "Añada 2016"
-    ]
-  },
-  {
-    "id": "el-enemigo-gran-enemigo-single-vineyard-chacayes-cabernet-franc",
-    "nombre": "El Enemigo Gran Enemigo Single Vineyard Chacayes Cabernet Franc",
-    "tipo": "vino tinto",
-    "origen": "Los Chacayes · Mendoza (Argentina)",
-    "datos": [
-      "Añada 2019"
-    ]
-  },
-  {
-    "id": "tenuta-ulisse-don-antonio",
-    "nombre": "Tenuta Ulisse Don Antonio",
-    "tipo": "vino tinto",
-    "origen": "Abruzzo · Italia",
-    "datos": [
-      "Sin añada (N.V.)"
-    ]
-  },
-  {
-    "id": "waterford-estate-the-jem",
-    "nombre": "Waterford Estate The Jem",
-    "tipo": "vino tinto",
-    "origen": "Stellenbosch · Sudáfrica",
-    "datos": [
-      "Añada 2017"
-    ]
-  },
-  {
-    "id": "e-guigal-cote-rotie-la-landonne",
-    "nombre": "E. Guigal Côte-Rôtie La Landonne",
-    "tipo": "vino tinto",
-    "origen": "Côte-Rôtie · Ródano (Francia)",
-    "datos": [
-      "Añada 2006"
-    ]
-  },
-  {
-    "id": "bruno-paillard-n-p-u-rose-champagne-nec-plus-ultra",
-    "nombre": "Bruno Paillard N.P.U Rosé Champagne (Nec Plus Ultra)",
-    "tipo": "espumoso",
-    "origen": "Champagne · Francia",
-    "datos": [
-      "Añada 2009"
-    ]
-  },
-  {
-    "id": "beyerskloof-kriekbult-pinotage",
-    "nombre": "Beyerskloof Kriekbult Pinotage",
-    "tipo": "vino tinto",
-    "origen": "Stellenbosch · Sudáfrica",
-    "datos": [
-      "Añada 2023"
-    ]
-  },
-  {
-    "id": "keet-first-verse",
-    "nombre": "Keet First Verse",
-    "tipo": "vino tinto",
-    "origen": "Stellenbosch · Sudáfrica",
-    "datos": [
-      "Añada 2021"
-    ]
-  },
-  {
-    "id": "m-chapoutier-ermitage-de-l-oree",
-    "nombre": "M. Chapoutier Ermitage \"De l'Orée\"",
-    "tipo": "vino blanco",
-    "origen": "Hermitage · Ródano (Francia)",
-    "datos": [
-      "Añada 2020"
-    ]
-  },
-  {
-    "id": "yacochuya-2019",
-    "nombre": "Yacochuya 2019",
-    "tipo": "vino tinto",
-    "origen": "Cafayate · Salta (Argentina)",
-    "datos": [
-      "Añada 2019"
-    ]
-  },
-  {
-    "id": "chateau-martet-reserve-de-famille",
-    "nombre": "Château Martet Réserve de Famille",
-    "tipo": "vino tinto",
-    "origen": "Burdeos · Francia",
-    "datos": [
-      "Añada 2020"
-    ]
-  },
-  {
-    "id": "quinta-de-s-jose-grande-reserva",
-    "nombre": "Quinta de S. José Grande Reserva",
-    "tipo": "vino tinto",
-    "origen": "Douro · Portugal",
-    "datos": [
-      "Añada 2020"
-    ]
-  },
-  {
-    "id": "zuccardi-finca-piedra-infinita-malbec",
-    "nombre": "Zuccardi Finca Piedra Infinita Malbec",
-    "tipo": "vino tinto",
-    "origen": "Valle de Uco · Mendoza (Argentina)",
-    "datos": [
-      "Añada 2019"
-    ]
-  },
-  {
-    "id": "vina-cobos-bramare-malbec-lujan-de-cuyo",
-    "nombre": "Viña Cobos Bramare Malbec Lujan de Cuyo",
-    "tipo": "vino tinto",
-    "origen": "Luján de Cuyo · Mendoza (Argentina)",
-    "datos": [
-      "Añada 2023"
-    ]
-  },
-  {
-    "id": "abeja-heather-hill-cabernet-sauvignon",
-    "nombre": "Abeja Heather Hill Cabernet Sauvignon",
-    "tipo": "vino tinto",
-    "origen": "Washington · EE. UU.",
-    "datos": [
-      "Añada 2022"
-    ]
-  },
-  {
-    "id": "pulenta-estate-gran-cabernet-franc-xi",
-    "nombre": "Pulenta Estate Gran Cabernet Franc (XI)",
-    "tipo": "vino tinto",
-    "origen": "Mendoza · Argentina",
-    "datos": [
-      "Añada 2021"
-    ]
-  },
-  {
-    "id": "muratie-family-reserve-martin-melck-cabernet-sauvignon",
-    "nombre": "Muratie Family Reserve Martin Melck Cabernet Sauvignon",
-    "tipo": "vino tinto",
-    "origen": "Stellenbosch · Sudáfrica",
-    "datos": [
-      "Añada 2022"
-    ]
-  },
-  {
-    "id": "errazuriz-don-maximiano-founder-s-reserve",
-    "nombre": "Errazuriz Don Maximiano Founder's Reserve",
-    "tipo": "vino tinto",
-    "origen": "Valle del Aconcagua · Chile",
-    "datos": [
-      "Añada 2021"
-    ]
-  },
-  {
-    "id": "pahlmeyer-proprietary-red",
-    "nombre": "Pahlmeyer Proprietary Red",
-    "tipo": "vino tinto",
-    "origen": "Napa Valley · California (EE. UU.)",
-    "datos": [
-      "Añada 2021"
-    ]
-  },
-  {
-    "id": "rolland-val-de-flores-single-vineyard-malbec",
-    "nombre": "Rolland Val de Flores Single Vineyard Malbec",
-    "tipo": "vino tinto",
-    "origen": "Valle de Uco · Mendoza (Argentina)",
-    "datos": [
-      "Añada 2021"
-    ]
-  },
-  {
-    "id": "domaine-comelade-le-barral-rivesaltes-ambre",
-    "nombre": "Domaine Comelade Le Barral Rivesaltes Ambré",
-    "tipo": "otro",
-    "origen": "Rivesaltes · Rosellón (Francia)",
-    "datos": [
-      "Añada 1992"
-    ]
-  }
+ {
+  "id": "vina-tondonia-reserva",
+  "nombre": "Viña Tondonia Reserva",
+  "tipo": "vino tinto",
+  "origen": "Rioja · López de Heredia",
+  "texto": "Rioja clásico de largas crianzas. De los que hay que probar al menos una vez.",
+  "imagen": "/carta/vina-tondonia-reserva.jpg",
+  "foto": true,
+  "maridaje": [
+   "Cordero asado",
+   "Setas y caza",
+   "Quesos curados"
+  ],
+  "expertos": [
+   {
+    "fuente": "Robert Parker",
+    "nota": 95,
+    "anada": "2012",
+    "url": "https://www.bbr.com/products-20121152566-2012-vina-tondonia-tinto-reserva-bodegas-r-lopez-de-heredia-rioja-spain"
+   },
+   {
+    "fuente": "Guía Peñín",
+    "nota": 94,
+    "anada": "2012",
+    "url": "https://guiapenin.wine/guide/wine/vina_tondonia_2012_t_r/en"
+   },
+   {
+    "fuente": "James Suckling",
+    "nota": 96,
+    "anada": "2012",
+    "url": "https://www.jamessuckling.com/tasting-notes/270193/lopez-de-heredia-rioja-vina-tondonia-reserva-2012"
+   }
+  ]
+ },
+ {
+  "id": "pago-de-carraovejas",
+  "nombre": "Pago de Carraovejas",
+  "tipo": "vino tinto",
+  "origen": "Ribera del Duero · Valle de Carraovejas",
+  "texto": "Fresco y equilibrado, con cuerpo y ágil. Fruta con matices florales sutiles, elegancia y estructura.",
+  "imagen": "/carta/pago-de-carraovejas.jpg",
+  "datos": [
+   "Añada 2022",
+   "93% tempranillo · 4% cabernet sauvignon · 3% merlot",
+   "12 meses en barrica de roble francés y americano"
+  ],
+  "ficha": "https://www.pagodecarraovejas.com/wp-content/uploads/2024/10/Pago-de-Carraovejas-2022-ES-ENG.pdf",
+  "foto": true,
+  "credito": "Imagen: Pago de Carraovejas",
+  "maridaje": [
+   "Lechazo asado",
+   "Carnes rojas a la brasa",
+   "Embutidos ibéricos"
+  ],
+  "expertos": [
+   {
+    "fuente": "Robert Parker",
+    "nota": 92,
+    "anada": "2022",
+    "url": "https://www.gourmethunters.com/es/Pago+de+Carraovejas+2022"
+   },
+   {
+    "fuente": "Guía Peñín",
+    "nota": 92,
+    "anada": "2022",
+    "url": "https://guiapenin.wine/guide/wine/pago_de_carraovejas_2022_t/en"
+   },
+   {
+    "fuente": "James Suckling",
+    "nota": 93,
+    "anada": "2022",
+    "url": "https://www.jamessuckling.com/tasting-notes/271881/pago-de-carraovejas-ribera-del-duero-2022"
+   }
+  ]
+ },
+ {
+  "id": "marques-de-riscal-reserva",
+  "nombre": "Marqués de Riscal Reserva",
+  "tipo": "vino tinto",
+  "origen": "Rioja Alavesa · D.O.Ca. Rioja",
+  "texto": "Color cereza intenso; regaliz, canela y pimienta negra. Fresco, de taninos pulidos y final largo con recuerdos balsámicos.",
+  "imagen": "/carta/marques-de-riscal-reserva.jpg",
+  "datos": [
+   "Añada 2020",
+   "Tempranillo y graciano",
+   "22 meses en barrica de roble americano",
+   "14,5% vol. · servir a 16–18 ºC"
+  ],
+  "ficha": "https://marquesderiscal.com/public/Attachment/2025/3/marqusderiscalreserva2020esp.pdf",
+  "credito": "Imagen: Marqués de Riscal",
+  "foto": true,
+  "maridaje": [
+   "Chuletillas al sarmiento",
+   "Guisos de carne",
+   "Queso manchego"
+  ],
+  "expertos": [
+   {
+    "fuente": "Guía Peñín",
+    "nota": 93,
+    "anada": "2020",
+    "url": "https://guiapenin.wine/guide/wine/marques_de_riscal_2020_t_r/en"
+   },
+   {
+    "fuente": "James Suckling",
+    "nota": 94,
+    "anada": "2020",
+    "url": "https://marquesderiscal.com/public/Attachment/2025/3/marqusderiscalreserva2020esp.pdf"
+   }
+  ]
+ },
+ {
+  "id": "pazo-de-senorans",
+  "nombre": "Pazo de Señorans",
+  "tipo": "vino blanco",
+  "origen": "Rías Baixas",
+  "texto": "Albariño fresco y aromático. Perfecto con marisco.",
+  "imagen": "/carta/pazo-de-senorans.svg",
+  "maridaje": [
+   "Marisco",
+   "Pescado a la plancha",
+   "Pulpo a la gallega"
+  ],
+  "expertos": [
+   {
+    "fuente": "Robert Parker",
+    "nota": 91,
+    "anada": "2023",
+    "url": "https://www.sokolin.com/2023-pazo-senorans-albarino"
+   },
+   {
+    "fuente": "Vinous",
+    "nota": 94,
+    "anada": "2023",
+    "url": "https://morrellwine.com/wines/Pazo-de-Senorans-Albarino-2023-w5266794tm"
+   }
+  ]
+ },
+ {
+  "id": "jose-pariente-verdejo",
+  "nombre": "José Pariente Verdejo",
+  "tipo": "vino blanco",
+  "origen": "D.O. Rueda · La Seca (Valladolid)",
+  "texto": "Fresco y elegante: fruta blanca, cítricos, hinojo y monte bajo. Untuoso, con el leve amargor final del verdejo.",
+  "imagen": "/carta/jose-pariente-verdejo.jpg",
+  "datos": [
+   "Añada 2019",
+   "100% verdejo, de viñas plantadas entre 1962 y 1991",
+   "4 meses sobre lías",
+   "13% vol. · servir a 8 ºC"
+  ],
+  "ficha": "https://cdn.shopify.com/s/files/1/0402/7161/0019/files/Jose_Pariente_Verdejo_2019.pdf",
+  "credito": "Imagen: Bodegas José Pariente",
+  "foto": true,
+  "maridaje": [
+   "Ensaladas",
+   "Pescado blanco",
+   "Arroces de verduras"
+  ]
+ },
+ {
+  "id": "muga-rosado",
+  "nombre": "Muga Rosado",
+  "tipo": "rosado",
+  "origen": "Rioja · valles del Oja y del Najerilla",
+  "texto": "Rosa pálido; piel de melocotón, fruta de hueso y flor blanca. Acidez viva y final largo con notas cítricas.",
+  "imagen": "/carta/muga-rosado.jpg",
+  "datos": [
+   "Añada 2024",
+   "Garnacha y viura",
+   "16 semanas sobre lías finas"
+  ],
+  "ficha": "https://www.bodegasmuga.com/esp/los_vinos/pdfs/muga-rosado-2024-esp.pdf",
+  "credito": "Imagen: Bodegas Muga",
+  "foto": true,
+  "maridaje": [
+   "Aperitivos",
+   "Pasta y arroces",
+   "Cocina asiática suave"
+  ],
+  "expertos": [
+   {
+    "fuente": "James Suckling",
+    "nota": 91,
+    "anada": "2024",
+    "url": "https://bottlebarn.com/collections/spain/products/2024-bodegas-muga-rioja-rosado"
+   }
+  ]
+ },
+ {
+  "id": "gramona-iii-lustros",
+  "nombre": "Gramona III Lustros",
+  "tipo": "espumoso",
+  "origen": "Corpinnat · Finca Font de Jui (Penedès)",
+  "texto": "Pajizo con ribetes dorados; fruta de hueso, hierbas mediterráneas, frutos secos y pan tostado. Burbuja finísima y final mineral.",
+  "imagen": "/carta/gramona-iii-lustros.jpg",
+  "datos": [
+   "Añada 2013 · Brut Nature",
+   "70% xarel·lo · 30% macabeo",
+   "Más de 80 meses de crianza con tapón de corcho",
+   "12,5% vol. · servir a 8–10 ºC"
+  ],
+  "ficha": "https://cdn.shopify.com/s/files/1/0534/5358/6604/files/gramona_IIIlustros_esp.pdf",
+  "credito": "Imagen: Gramona",
+  "foto": true,
+  "maridaje": [
+   "Ostras y marisco",
+   "Jamón ibérico",
+   "Arroces y pescados"
+  ],
+  "expertos": [
+   {
+    "fuente": "Guía Peñín",
+    "nota": 94,
+    "anada": "2013",
+    "url": "https://cdn.shopify.com/s/files/1/0534/5358/6604/files/gramona_IIIlustros_esp.pdf"
+   },
+   {
+    "fuente": "Falstaff",
+    "nota": 94,
+    "anada": "2013",
+    "url": "https://www.falstaff.com/en/wines/gramona-2013-gramona-celler-batlle-corpinnat"
+   }
+  ]
+ },
+ {
+  "id": "recaredo-terrers",
+  "nombre": "Recaredo Terrers",
+  "tipo": "espumoso",
+  "origen": "Corpinnat · Sant Sadurní d’Anoia (Penedès)",
+  "texto": "Profundidad y transparencia, luminosidad y frescura: la expresión más mediterránea de su paisaje.",
+  "imagen": "/carta/recaredo-terrers.jpg",
+  "datos": [
+   "Añada 2021 · Brut Nature",
+   "76% xarel·lo · 16% macabeo · 8% parellada",
+   "Mínimo 50 meses de crianza con tapón de corcho",
+   "11,5% vol. · servir a 8–10 ºC"
+  ],
+  "ficha": "https://www.recaredo.com/recaredo-terrers/",
+  "fichaTexto": "Ficha oficial",
+  "credito": "Imagen: Recaredo",
+  "foto": true,
+  "maridaje": [
+   "Aperitivos",
+   "Pescado y marisco",
+   "Aves"
+  ],
+  "expertos": [
+   {
+    "fuente": "Robert Parker",
+    "nota": 94,
+    "anada": "2021",
+    "url": "https://www.enterwine.com/en/recaredo-terrers-brut-nature-2021"
+   }
+  ]
+ },
+ {
+  "id": "cignomoro-lorodue-ellosdos",
+  "nombre": "Cignomoro Lorodue Ellosdos",
+  "tipo": "vino tinto",
+  "origen": "Puglia · Italia",
+  "datos": [
+   "Sin añada (N.V.)",
+   "50 % primitivo de Manduria y 50 % tempranillo",
+   "24 meses en barrica de roble francés",
+   "15% vol."
+  ],
+  "texto": "Rubí profundo con reflejos púrpura; guinda, ciruela madura, cacao, tabaco y pimienta negra. Amplio y sedoso, de taninos pulidos y final largo, especiado y balsámico.",
+  "maridaje": [
+   "Carrillera de ternera al vino tinto",
+   "Cordero a las hierbas",
+   "Risotto de setas o trufa negra"
+  ],
+  "ficha": "https://www.cignomoro.it/prodotto/loro-due-primitivo-tempranillo-signature-collection/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/cignomoro-lorodue-ellosdos.jpg",
+  "foto": true,
+  "credito": "Imagen: CignoMoro"
+ },
+ {
+  "id": "consolation-dog-strangler-mourvedre",
+  "nombre": "Consolation Dog Strangler Mourvèdre",
+  "tipo": "vino tinto",
+  "origen": "Côtes Catalanes · Rosellón (Francia)",
+  "datos": [
+   "Añada 2020",
+   "100% mourvèdre"
+  ],
+  "imagen": "/carta/consolation-dog-strangler-mourvedre.svg"
+ },
+ {
+  "id": "ferrer-bobet-seleccio-especial-vinyes-velles",
+  "nombre": "Ferrer Bobet Selecció Especial Vinyes Velles",
+  "tipo": "vino tinto",
+  "origen": "D.O.Q. Priorat · Cataluña",
+  "datos": [
+   "Añada 2019",
+   "100% cariñena",
+   "18 meses en barricas nuevas de roble francés",
+   "14,5% vol."
+  ],
+  "ficha": "https://ferrerbobet.com/es/vinos/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/ferrer-bobet-seleccio-especial-vinyes-velles.jpg",
+  "foto": true,
+  "credito": "Imagen: Ferrer Bobet"
+ },
+ {
+  "id": "arthur-metz-grand-terroir-schiste-schieferberg-cremant-d-alsace-brut",
+  "nombre": "Arthur Metz Grand Terroir Schiste Schieferberg Crémant d'Alsace Brut",
+  "tipo": "espumoso",
+  "origen": "Alsacia · Francia",
+  "datos": [
+   "Sin añada (N.V.)",
+   "Pinot gris, pinot noir y riesling",
+   "Suelos de esquisto azul del Schieferberg"
+  ],
+  "texto": "Nariz floral y delicada, con fruta de carne blanca y bergamota. Boca limpia y amplia, de final salino con albaricoque y ciruela mirabel.",
+  "maridaje": [
+   "Salmonete a la plancha",
+   "Bogavante a la mantequilla",
+   "Ostras"
+  ],
+  "ficha": "https://www.marketplace.businessfrance.fr/arthur-metz-terroir-grand-terroir-schiste-schieferberg-brut.html",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/arthur-metz-grand-terroir-schiste-schieferberg-cremant-d-alsace-brut.svg"
+ },
+ {
+  "id": "alpasion-grand-malbec",
+  "nombre": "Alpasión Grand Malbec",
+  "tipo": "vino tinto",
+  "origen": "Valle de Uco · Mendoza (Argentina)",
+  "datos": [
+   "Añada 2019",
+   "Malbec ecológico de Los Chacayes",
+   "12 meses en barrica de roble francés"
+  ],
+  "texto": "Rojo violáceo profundo; ciruela negra madura, especias dulces, cacao, café y vainilla. Amplio y con cuerpo, de taninos firmes y sedosos y final largo.",
+  "ficha": "https://alpasion.com/wp-content/uploads/2026/11/02-Technical-Sheet-_-GRAND-MALBEC-2022.pdf",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/alpasion-grand-malbec.jpg",
+  "foto": true,
+  "credito": "Imagen: Alpasión"
+ },
+ {
+  "id": "bodegas-valduero-tierra-alta-de-2-cotas-reserva",
+  "nombre": "Bodegas Valduero Tierra Alta de 2 Cotas Reserva",
+  "tipo": "vino tinto",
+  "origen": "D.O. Ribera del Duero",
+  "datos": [
+   "Añada 2017",
+   "100% tempranillo (tinto fino)",
+   "Viñedos de bajo rendimiento"
+  ],
+  "texto": "Granate intenso y profundo; café, tabaco y madera en nariz. Boca potente y carnosa, de taninos serios y firmes.",
+  "maridaje": [
+   "Caza",
+   "Cordero asado",
+   "Quesos curados"
+  ],
+  "ficha": "https://valduero.com/products/dos-cotas-reserva",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/bodegas-valduero-tierra-alta-de-2-cotas-reserva.svg"
+ },
+ {
+  "id": "donelan-cuvee-christine-syrah",
+  "nombre": "Donelan Cuvée Christine Syrah",
+  "tipo": "vino tinto",
+  "origen": "Sonoma · California (EE. UU.)",
+  "datos": [
+   "Añada 2017",
+   "100% syrah",
+   "22 meses en barrica (43% roble nuevo)",
+   "14,4% vol."
+  ],
+  "texto": "Moras, naranja sanguina, flor blanca y café molido. Amplio y largo en boca, de taninos redondos y sedosos; el racimo entero le aporta estructura sin dureza.",
+  "maridaje": [
+   "Asado de domingo",
+   "Caza",
+   "Setas silvestres"
+  ],
+  "ficha": "https://www.donelanwines.com/wp-content/uploads/2021/05/Christine_17.pdf",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/donelan-cuvee-christine-syrah.svg"
+ },
+ {
+  "id": "revival-field-guide",
+  "nombre": "Revival Field Guide",
+  "tipo": "vino tinto",
+  "origen": "Napa Valley · California (Estados Unidos)",
+  "datos": [
+   "Añada 2017"
+  ],
+  "imagen": "/carta/revival-field-guide.svg"
+ },
+ {
+  "id": "ferrer-bobet-priorat-vinyes-velles",
+  "nombre": "Ferrer Bobet Priorat Vinyes Velles",
+  "tipo": "vino tinto",
+  "origen": "D.O.Q. Priorat · Cataluña",
+  "datos": [
+   "Añada 2019",
+   "85 % cariñena y 15 % garnacha",
+   "15 meses en barrica de roble francés",
+   "14,5% vol."
+  ],
+  "ficha": "https://ferrerbobet.com/es/vinos/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/ferrer-bobet-priorat-vinyes-velles.jpg",
+  "foto": true,
+  "credito": "Imagen: Ferrer Bobet"
+ },
+ {
+  "id": "donelan-cuvee-keltie-syrah",
+  "nombre": "Donelan Cuvée Keltie Syrah",
+  "tipo": "vino tinto",
+  "origen": "Sonoma County · California (EE. UU.)",
+  "datos": [
+   "Añada 2017",
+   "100% syrah",
+   "Unos 22 meses en barrica sin roble nuevo",
+   "80–100% racimo entero"
+  ],
+  "texto": "Nariz de té de hierbas y mora silvestre; en boca elegante, con toque de cerilla y textura cremosa. Con cuerpo y gran profundidad; conviene decantarlo.",
+  "ficha": "https://www.donelanwines.com/wp-content/uploads/2023/03/Keltie_17.pdf",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/donelan-cuvee-keltie-syrah.svg"
+ },
+ {
+  "id": "cignomoro-6-anime-puglia-rosso",
+  "nombre": "Cignomoro 6 Anime Puglia Rosso",
+  "tipo": "vino tinto",
+  "origen": "Puglia · Italia",
+  "datos": [
+   "Añada 2022",
+   "Seis variedades autóctonas de Apulia",
+   "Unos 8 meses en barrica de roble francés",
+   "14% vol."
+  ],
+  "texto": "Púrpura oscuro e intenso; grosella negra, mora, roble tostado, almendra tostada y gianduia. Suave y concentrado, con taninos delicados y buena estructura.",
+  "maridaje": [
+   "Carnes rojas sabrosas",
+   "Caza",
+   "Quesos curados"
+  ],
+  "ficha": "https://www.cignomoro.it/prodotto/6-anime-rosso-puglia-i-g-p/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/cignomoro-6-anime-puglia-rosso.jpg",
+  "foto": true,
+  "credito": "Imagen: Cignomoro"
+ },
+ {
+  "id": "la-rioja-alta-vina-ardanza-reserva",
+  "nombre": "La Rioja Alta Viña Ardanza Reserva",
+  "tipo": "vino tinto",
+  "origen": "D.O.Ca. Rioja",
+  "datos": [
+   "Añada 2020",
+   "Tempranillo (80%) y garnacha (20%)",
+   "Hasta 36 meses en barrica de roble americano",
+   "14,5% vol."
+  ],
+  "texto": "Rojo picota intenso; pimienta, clavo, nuez moscada, cedro y cacao sobre cereza confitada y arándano. Fresco, de taninos dulces y final largo.",
+  "maridaje": [
+   "Cordero asado",
+   "Carnes rojas y caza mayor",
+   "Quesos curados y ahumados"
+  ],
+  "ficha": "https://www.riojalta.com/media/Vi%C3%B1a_Ardanza_2020.pdf",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/la-rioja-alta-vina-ardanza-reserva.svg"
+ },
+ {
+  "id": "luigi-oddero-rocche-rivera-barolo",
+  "nombre": "Luigi Oddero Rocche Rivera Barolo",
+  "tipo": "vino tinto",
+  "origen": "Barolo · Piamonte (Italia)",
+  "datos": [
+   "Añada 2019",
+   "Nebbiolo de la viña Rocche Rivera (Castiglione Falletto)",
+   "Mínimo 36 meses en tonel grande de roble francés y 2 años en botella"
+  ],
+  "ficha": "https://weibel.inteco.ch/dms/Download/brochure_figliluigioddero.pdf",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/luigi-oddero-rocche-rivera-barolo.svg"
+ },
+ {
+  "id": "nyetimber-classic-cuvee-brut",
+  "nombre": "Nyetimber Classic Cuvee Brut",
+  "tipo": "espumoso",
+  "origen": "West Sussex · Inglaterra",
+  "texto": "Dorado pálido de burbuja fina; aromas tostados y especiados. En boca, miel, almendra, bollería y manzana asada, con final elegante y complejo.",
+  "datos": [
+   "Sin añada (N.V.)",
+   "Chardonnay, pinot noir y pinot meunier",
+   "Más de 3 años sobre lías",
+   "12% vol."
+  ],
+  "maridaje": [
+   "Salmón ahumado",
+   "Ostras y vieiras",
+   "Sushi"
+  ],
+  "ficha": "https://nyetimber.com/product/classic-cuvee-mv/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/nyetimber-classic-cuvee-brut.svg"
+ },
+ {
+  "id": "el-enemigo-gran-enemigo-single-vineyard-gualtallary-cabernet-franc",
+  "nombre": "El Enemigo Gran Enemigo Single Vineyard Gualtallary Cabernet Franc",
+  "tipo": "vino tinto",
+  "origen": "Gualtallary · Mendoza (Argentina)",
+  "datos": [
+   "Añada 2020",
+   "Cabernet franc y malbec"
+  ],
+  "ficha": "https://enemigowines.com/fichas/Tech%20Sheet%20Gran%20Enemigo%20Gualtallary%202022.pdf",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/el-enemigo-gran-enemigo-single-vineyard-gualtallary-cabernet-franc.jpg",
+  "foto": true,
+  "credito": "Imagen: El Enemigo"
+ },
+ {
+  "id": "lachini-vineyards-la-bestia-cabernet-sauvignon",
+  "nombre": "Lachini Vineyards La Bestia Cabernet Sauvignon",
+  "tipo": "vino tinto",
+  "origen": "Red Mountain · Washington (Estados Unidos)",
+  "datos": [
+   "Añada 2017",
+   "Cabernet sauvignon con cabernet franc"
+  ],
+  "texto": "Cabernet de Red Mountain ensamblado con cabernet franc: toques de salvia y chocolate sobre unos taninos potentes.",
+  "ficha": "https://www.lachinivineyards.com/wines",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/lachini-vineyards-la-bestia-cabernet-sauvignon.jpg",
+  "foto": true,
+  "credito": "Imagen: Lachini Vineyards"
+ },
+ {
+  "id": "sena-aconcagua-valley",
+  "nombre": "Seña Aconcagua Valley",
+  "tipo": "vino tinto",
+  "origen": "Valle del Aconcagua · Chile",
+  "datos": [
+   "Añada 2020",
+   "Cabernet sauvignon, malbec, carmenere y petit verdot",
+   "22 meses en barrica de roble francés y fudre",
+   "13,5% vol."
+  ],
+  "texto": "Granate profundo con ribetes violeta; cereza, frambuesa, violeta, eneldo y romero sobre especias dulces. Fresco y jugoso, de taninos finos y sedosos y final amplio.",
+  "ficha": "https://www.sena.cl/tf/ESP/2020_sena.pdf",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/sena-aconcagua-valley.svg"
+ },
+ {
+  "id": "domaine-eddie-feraud-chateauneuf-du-pape",
+  "nombre": "Domaine Eddie Feraud Châteauneuf-du-Pape",
+  "tipo": "vino tinto",
+  "origen": "Châteauneuf-du-Pape · Ródano (Francia)",
+  "datos": [
+   "Añada 2020"
+  ],
+  "imagen": "/carta/domaine-eddie-feraud-chateauneuf-du-pape.svg"
+ },
+ {
+  "id": "domaine-j-de-villebois-sancerre-blanc",
+  "nombre": "Domaine J. de Villebois Sancerre Blanc",
+  "tipo": "vino blanco",
+  "origen": "Sancerre · Loira (Francia)",
+  "datos": [
+   "Añada 2025",
+   "100% sauvignon blanc",
+   "Crianza en acero inoxidable sobre lías finas (3 a 6 meses)"
+  ],
+  "texto": "Amarillo pálido con reflejos verdes; yema de grosella negra, fruta exótica y cítricos. Aromático, suave y potente, con un final largo de grosella espinosa.",
+  "maridaje": [
+   "Aperitivo",
+   "Marisco",
+   "Quesos de cabra del Loira"
+  ],
+  "ficha": "https://www.jdevillebois.fr/vins/j-de-villebois/sancerre/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/domaine-j-de-villebois-sancerre-blanc.jpg",
+  "foto": true,
+  "credito": "Imagen: J. de Villebois"
+ },
+ {
+  "id": "vergelegen-v-red",
+  "nombre": "Vergelegen V Red",
+  "tipo": "vino tinto",
+  "origen": "Stellenbosch · Sudáfrica",
+  "datos": [
+   "Añada 2011",
+   "100% cabernet sauvignon",
+   "21 meses en roble francés nuevo",
+   "14,5% vol."
+  ],
+  "texto": "Casis, cereza roja, cedro, mina de lápiz y caja de puros, con frambuesa y especias al airearse. Concentrado pero elegante, de tanino fino y final largo.",
+  "ficha": "https://vergelegen.co.za/wp-content/uploads/2021/03/vergelegen-v-2011.pdf",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/vergelegen-v-red.jpg",
+  "foto": true,
+  "credito": "Imagen: Vergelegen"
+ },
+ {
+  "id": "matarromera-ribera-del-duero-reserva",
+  "nombre": "Matarromera Ribera del Duero Reserva",
+  "tipo": "vino tinto",
+  "origen": "D.O. Ribera del Duero",
+  "datos": [
+   "Añada 2020",
+   "100 % tempranillo",
+   "14 meses en barrica"
+  ],
+  "texto": "Color intenso con tonos azulados; fruta negra madura, toques minerales, cacao, especias y balsámicos. En boca, chocolate negro que evoluciona hacia cuero y tabaco de pipa.",
+  "maridaje": [
+   "Lechazo asado",
+   "Rabo de toro",
+   "Barbacoa"
+  ],
+  "ficha": "https://matarromera.es/reserva",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/matarromera-ribera-del-duero-reserva.jpg",
+  "foto": true,
+  "credito": "Imagen: Bodega Matarromera"
+ },
+ {
+  "id": "chateau-smith-haut-lafitte-pessac-leognan-grand-cru-classe",
+  "nombre": "Château Smith Haut-Lafitte Pessac-Léognan (Grand Cru Classé)",
+  "tipo": "vino tinto",
+  "origen": "Pessac-Léognan · Burdeos (Francia)",
+  "datos": [
+   "Añada 2021",
+   "63% cabernet sauvignon, 33% merlot, 3% cabernet franc, 1% petit verdot",
+   "18 meses en barrica (60% nueva)",
+   "Cultivo ecológico y biodinámico"
+  ],
+  "texto": "Nariz abierta de frambuesa, fresa, mora y casis con especias dulces, regaliz y tabaco. Boca fresca y viva, textura suave y final largo con toque ahumado mineral.",
+  "ficha": "https://www.bordeaux-tradition.com/wp-content/uploads/2018/05/Fiche-technique-SHL-rouge-2021-GB.pdf",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/chateau-smith-haut-lafitte-pessac-leognan-grand-cru-classe.svg"
+ },
+ {
+  "id": "imperium-diament-cabernet-sauvignon",
+  "nombre": "Imperium Diament Cabernet Sauvignon",
+  "tipo": "vino tinto",
+  "datos": [
+   "Añada 2021"
+  ],
+  "origen": "Stags Leap District · Napa Valley (EE. UU.)",
+  "imagen": "/carta/imperium-diament-cabernet-sauvignon.svg"
+ },
+ {
+  "id": "san-marzano-60-sessantanni-old-vines-primitivo-di-manduria",
+  "nombre": "San Marzano 60 Sessantanni Old Vines Primitivo di Manduria",
+  "tipo": "vino tinto",
+  "origen": "Primitivo di Manduria · Puglia (Italia)",
+  "datos": [
+   "Añada 2020",
+   "Primitivo de viñas en vaso de 60 años",
+   "12 meses en barrica de roble francés y americano"
+  ],
+  "texto": "Rubí intenso; ciruela pasa, mermelada de cereza y tabaco. Con cuerpo y suave, de taninos elegantes y final largo de cacao, café y vainilla.",
+  "maridaje": [
+   "Primeros platos sabrosos",
+   "Carnes rojas",
+   "Caza"
+  ],
+  "ficha": "https://sanmarzano.wine/en/sessantanni-primitivo-di-manduria-dop/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/san-marzano-60-sessantanni-old-vines-primitivo-di-manduria.svg"
+ },
+ {
+  "id": "arrocal-reserva-de-familia-tinto-fino",
+  "nombre": "Arrocal Reserva de Familia Tinto Fino",
+  "tipo": "vino tinto",
+  "origen": "D.O. Ribera del Duero",
+  "datos": [
+   "Añada 2021",
+   "100 % tinto fino (tempranillo) de viñas de 70 años",
+   "24 meses en barrica"
+  ],
+  "texto": "Cereza oscuro de capa muy alta; ciruela, zarzamora y guinda con monte bajo, vainilla y cacao. Potente y concentrado, de tanino aterciopelado y largo recorrido.",
+  "maridaje": [
+   "Guisos contundentes",
+   "Cordero asado",
+   "Carnes rojas maduradas"
+  ],
+  "ficha": "https://arrocal.com/wp-content/uploads/2018/11/FT_Arrocal_Reserva_De_Familia_Espanol.pdf",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/arrocal-reserva-de-familia-tinto-fino.jpg",
+  "foto": true,
+  "credito": "Imagen: Bodegas Arrocal"
+ },
+ {
+  "id": "vina-cobos-bramare-malbec-uco-valley",
+  "nombre": "Viña Cobos Bramare Malbec Uco Valley",
+  "tipo": "vino tinto",
+  "origen": "Valle de Uco · Mendoza (Argentina)",
+  "datos": [
+   "Añada 2023",
+   "100% malbec",
+   "18 meses en barrica francesa (20% nueva)",
+   "Viñedos a 1.000–1.200 m (San Carlos, Tupungato, Tunuyán)"
+  ],
+  "texto": "Rojo intenso con matices violáceos; fruta negra, arándano, ciruela, chocolate amargo y un toque mentolado. Boca mineral y equilibrada, de final largo.",
+  "ficha": "https://vinacobos.com/hubfs/Esp-%203%20Bramare%20Valle%20de%20Uco%20Malbec%202023.pdf",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/vina-cobos-bramare-malbec-uco-valley.jpg",
+  "foto": true,
+  "credito": "Imagen: Viña Cobos"
+ },
+ {
+  "id": "caro",
+  "nombre": "Caro",
+  "tipo": "vino tinto",
+  "origen": "Mendoza · Argentina",
+  "datos": [
+   "Añada 2021",
+   "79% malbec y 21% cabernet sauvignon",
+   "18 meses en barricas de roble francés (80% nuevas)",
+   "14,5% vol."
+  ],
+  "texto": "Nariz compleja de frutos rojos, higos y un toque de arándano. Boca redonda y equilibrada, de taninos suaves y acidez refrescante, con densidad y persistencia.",
+  "ficha": "https://pbi.nyc3.digitaloceanspaces.com/tech-sheet/bodegas-caro-caro-2021.pdf",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/caro.jpg",
+  "foto": true,
+  "credito": "Imagen: Palm Bay International"
+ },
+ {
+  "id": "chateau-pedesclaux-pauillac-grand-cru-classe",
+  "nombre": "Château Pédesclaux Pauillac (Grand Cru Classé)",
+  "tipo": "vino tinto",
+  "origen": "Pauillac · Burdeos (Francia)",
+  "datos": [
+   "Añada 2017",
+   "Cabernet sauvignon (65%), merlot (25%), cabernet franc (7%) y petit verdot (3%)",
+   "16 meses en barrica (40% nueva)",
+   "13,25% vol."
+  ],
+  "texto": "Nariz sutil de fruta roja con notas almizcladas; en boca, flores, almendra fresca y yema de casis. Final especiado y largo, de tanino mineral.",
+  "ficha": "https://www.bordeaux-tradition.com/wp-content/uploads/2018/02/Pedesclaux-2017-FT-FR.pdf",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/chateau-pedesclaux-pauillac-grand-cru-classe.jpg",
+  "foto": true,
+  "credito": "Imagen: Château Pédesclaux"
+ },
+ {
+  "id": "chateau-la-sauvageonne-terrasses-du-larzac-grand-vin-rouge",
+  "nombre": "Château La Sauvageonne Terrasses du Larzac Grand Vin Rouge",
+  "tipo": "vino tinto",
+  "origen": "Terrasses du Larzac · Languedoc (Francia)",
+  "datos": [
+   "Añada 2023",
+   "Syrah, garnacha y monastrell",
+   "12-16 meses en barrica nueva de 225 l"
+  ],
+  "texto": "Granate; garriga, grosella negra, confitura y especias, con fruta negra y pan de especias. Taninos finos y elegantes, buena viveza y final largo y cálido.",
+  "maridaje": [
+   "Carne a la parrilla",
+   "Platos típicos de la región",
+   "Quesos del Larzac"
+  ],
+  "ficha": "https://www.gerard-bertrand.com/es/products/chateau-la-sauvageonne-gran-vino-caja-individual-aop-terrasses-du-larzac-2021-magnum-1-5l-vino-tinto",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/chateau-la-sauvageonne-terrasses-du-larzac-grand-vin-rouge.jpg",
+  "foto": true,
+  "credito": "Imagen: Gérard Bertrand"
+ },
+ {
+  "id": "san-marzano-cinquanta-collezione",
+  "nombre": "San Marzano Cinquanta Collezione",
+  "tipo": "vino tinto",
+  "origen": "Puglia · Italia",
+  "datos": [
+   "Sin añada (N.V.)",
+   "Uvas tintas autóctonas del Salento",
+   "12 meses en barrica de roble francés"
+  ],
+  "texto": "Rubí con reflejos púrpura; ciruela pasa y mermelada de frutos rojos con vainilla y regaliz. Intenso, con cuerpo y suave, de final largo.",
+  "maridaje": [
+   "Primeros platos sabrosos",
+   "Carnes rojas",
+   "Caza"
+  ],
+  "ficha": "https://sanmarzano.wine/en/collezione-cinquanta-vino-rosso-ditalia/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/san-marzano-cinquanta-collezione.svg"
+ },
+ {
+  "id": "san-marzano-62-anniversario-primitivo-di-manduria-riserva",
+  "nombre": "San Marzano 62 Anniversario Primitivo di Manduria Riserva",
+  "tipo": "vino tinto",
+  "origen": "Primitivo di Manduria · Puglia (Italia)",
+  "datos": [
+   "Añada 2020",
+   "100% primitivo",
+   "18 meses en barrica de roble francés y americano"
+  ],
+  "texto": "Rubí muy intenso; ciruela, confitura de cereza, tabaco y un leve especiado. Con mucho cuerpo, suave y de taninos nobles; final de cacao, café y vainilla.",
+  "maridaje": [
+   "Carnes rojas",
+   "Caza",
+   "Primeros platos contundentes"
+  ],
+  "ficha": "https://sanmarzano.wine/anniversario-62-primitivo-di-manduria-dop-riserva/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/san-marzano-62-anniversario-primitivo-di-manduria-riserva.jpg",
+  "foto": true,
+  "credito": "Imagen: San Marzano"
+ },
+ {
+  "id": "chateau-cambon-la-pelouse-haut-medoc",
+  "nombre": "Château Cambon La Pelouse Haut-Médoc",
+  "tipo": "vino tinto",
+  "origen": "Haut-Médoc · Burdeos (Francia)",
+  "datos": [
+   "Añada 2019"
+  ],
+  "imagen": "/carta/chateau-cambon-la-pelouse-haut-medoc.svg"
+ },
+ {
+  "id": "louis-latour-grand-ardeche-chardonnay",
+  "nombre": "Louis Latour Grand Ardèche Chardonnay",
+  "tipo": "vino blanco",
+  "origen": "Ardèche · Francia",
+  "datos": [
+   "Añada 2024",
+   "100 % chardonnay",
+   "Mínimo 10 meses en barrica de roble francés (25 % nueva)"
+  ],
+  "texto": "Amarillo de reflejos dorados; vainilla y tarta de limón merengada, con limón confitado, moca y brioche tostado. Equilibrado, con un final ligeramente salino.",
+  "maridaje": [
+   "Aperitivo",
+   "Embutidos",
+   "Mariscos y pescados"
+  ],
+  "ficha": "https://ardeche.louislatour.com/en/wines/61/grand-ardeche/2024",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/louis-latour-grand-ardeche-chardonnay.jpg",
+  "foto": true,
+  "credito": "Imagen: Maison Louis Latour"
+ },
+ {
+  "id": "san-marzano-edda-bianco",
+  "nombre": "San Marzano Edda Bianco",
+  "tipo": "vino blanco",
+  "origen": "Salento · Puglia (Italia)",
+  "datos": [
+   "Añada 2024",
+   "Mayoritariamente chardonnay con blancas autóctonas de Apulia",
+   "4 meses en barrica francesa sobre lías",
+   "IGP Salento"
+  ],
+  "texto": "Amarillo pajizo con destellos dorados; flores suaves, melocotón y vainilla delicada. Acidez viva, notas salinas y minerales y final cálido y envolvente.",
+  "maridaje": [
+   "Entrantes",
+   "Primeros platos de pescado",
+   "Quesos"
+  ],
+  "ficha": "https://sanmarzano.wine/en/?p=5950",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/san-marzano-edda-bianco.svg"
+ },
+ {
+  "id": "fantini-edizione-cinque-autoctoni",
+  "nombre": "Fantini Edizione Cinque Autoctoni",
+  "tipo": "vino tinto",
+  "origen": "Abruzzo y Puglia · Italia",
+  "datos": [
+   "Sin añada (N.V.)",
+   "Cinco uvas autóctonas de Abruzzo y Apulia",
+   "12 meses en barrica (60% roble americano, 40% francés)"
+  ],
+  "texto": "Granate muy profundo; cereza, grosella negra, hierbas, canela, clavo, cacao y regaliz. Estructurado y fresco, de taninos aterciopelados y final muy largo.",
+  "maridaje": [
+   "Tabla de embutidos",
+   "Albóndigas en salsa de tomate",
+   "Carnes a la parrilla"
+  ],
+  "ficha": "https://www.fantiniwines.com/en/wines/fantini/edizione-cinque-autoctoni-21/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/fantini-edizione-cinque-autoctoni.jpg",
+  "foto": true,
+  "credito": "Imagen: Fantini Wines"
+ },
+ {
+  "id": "chateau-puy-barbey-saint-emilion-grand-cru",
+  "nombre": "Château Puy Barbey Saint-Émilion Grand Cru",
+  "tipo": "vino tinto",
+  "origen": "Saint-Émilion · Burdeos (Francia)",
+  "datos": [
+   "Añada 2023"
+  ],
+  "imagen": "/carta/chateau-puy-barbey-saint-emilion-grand-cru.svg"
+ },
+ {
+  "id": "fantini-cinque-autoctoni-collection-limited-release",
+  "nombre": "Fantini Cinque Autoctoni Collection Limited Release",
+  "tipo": "vino tinto",
+  "origen": "Abruzzo y Puglia · Italia",
+  "datos": [
+   "Sin añada (N.V.)",
+   "Uvas autóctonas de Abruzzo y Puglia",
+   "12 meses en barrica nueva de roble americano y francés"
+  ],
+  "texto": "Granate muy profundo; cereza, grosella negra, hierbas aromáticas, canela, clavo, cacao y regaliz. Gran estructura, taninos aterciopelados y final muy largo.",
+  "maridaje": [
+   "Cordero al horno",
+   "Chuletón a la parrilla",
+   "Pasta fresca con ragú"
+  ],
+  "ficha": "https://www.fantiniwines.com/it/vini/fantini/edizione-collection-20/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/fantini-cinque-autoctoni-collection-limited-release.jpg",
+  "foto": true,
+  "credito": "Imagen: Fantini Wines"
+ },
+ {
+  "id": "astrale-rosso",
+  "nombre": "Astrale Rosso",
+  "tipo": "vino tinto",
+  "origen": "Italia",
+  "datos": [
+   "Sin añada (N.V.)"
+  ],
+  "imagen": "/carta/astrale-rosso.svg"
+ },
+ {
+  "id": "chateau-prieurs-de-la-commanderie-pomerol",
+  "nombre": "Château Prieurs de la Commanderie Pomerol",
+  "tipo": "vino tinto",
+  "origen": "Pomerol · Burdeos (Francia)",
+  "datos": [
+   "Añada 2022"
+  ],
+  "imagen": "/carta/chateau-prieurs-de-la-commanderie-pomerol.svg"
+ },
+ {
+  "id": "yacochuya",
+  "nombre": "Yacochuya",
+  "tipo": "vino tinto",
+  "origen": "Cafayate · Salta (Argentina)",
+  "datos": [
+   "Añada 2021",
+   "100% malbec",
+   "Viñas de más de 70 años a 2.035 m de altitud"
+  ],
+  "texto": "Granate muy oscuro; aromas intensos de fresa y frambuesa. Fresco y tenso, de taninos densos y bien definidos, con final largo.",
+  "ficha": "https://www.rollandcollection.com/wines/yacochuya-2015/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/yacochuya.jpg",
+  "foto": true,
+  "credito": "Imagen: Rolland Collection"
+ },
+ {
+  "id": "cantina-diomede-canace-nero-di-troia",
+  "nombre": "Cantina Diomede Canace Nero di Troia",
+  "tipo": "vino tinto",
+  "origen": "Puglia · Italia",
+  "datos": [
+   "Añada 2024",
+   "100 % nero di Troia, con pasificación parcial en la cepa",
+   "8 meses en depósito de cemento y 12 en barrica francesa",
+   "13,5% vol."
+  ],
+  "texto": "Rojo con matices violáceos; especias, cacao, café, regaliz y fruta roja madura. Suave y aterciopelado, de tanino elegante y final especiado.",
+  "maridaje": [
+   "Carnes rojas",
+   "Quesos curados",
+   "Caza"
+  ],
+  "ficha": "https://cantinadiomede.it/canace-2/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/cantina-diomede-canace-nero-di-troia.jpg",
+  "foto": true,
+  "credito": "Imagen: Cantina Diomede"
+ },
+ {
+  "id": "famille-ducourt-reserve-de-famille-bordeaux",
+  "nombre": "Famille Ducourt Réserve de Famille Bordeaux",
+  "tipo": "vino tinto",
+  "origen": "Burdeos · Francia",
+  "datos": [
+   "Añada 2016",
+   "Merlot y cabernet sauvignon",
+   "Crianza en barrica de roble francés",
+   "AOC Bordeaux"
+  ],
+  "texto": "Rojo profundo de reflejos oscuros; fruta negra, vainilla de la madera y especias. Elegante, de taninos potentes pero fundidos y final largo.",
+  "maridaje": [
+   "Carnes rojas a la parrilla o en salsa",
+   "Caza",
+   "Postres de chocolate"
+  ],
+  "ficha": "https://www.ducourt.com/marques-et-chateaux/reserve-de-famille/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/famille-ducourt-reserve-de-famille-bordeaux.svg"
+ },
+ {
+  "id": "bodegas-olarra-cerro-anon-rioja-gran-reserva",
+  "nombre": "Bodegas Olarra Cerro Añon Rioja Gran Reserva",
+  "tipo": "vino tinto",
+  "origen": "D.O.Ca. Rioja",
+  "datos": [
+   "Añada 2020",
+   "Tempranillo, mazuelo y graciano",
+   "Más de dos años y medio en barrica de roble francés y americano"
+  ],
+  "texto": "Capa oscura y profunda con ribete rubí; frutos rojos, notas ahumadas y especias que evolucionan a tabaco y cuero. Amplio, redondo y muy elegante.",
+  "ficha": "https://www.grupobodegasolarra.com/wp-content/uploads/2018/01/Ficha_de_Cata_CERRO-ANON-GRAN-RESERVA.pdf",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/bodegas-olarra-cerro-anon-rioja-gran-reserva.jpg",
+  "foto": true,
+  "credito": "Imagen: Bodegas Olarra"
+ },
+ {
+  "id": "varvaglione-papale-linea-oro-primitivo-di-manduria",
+  "nombre": "Varvaglione Papale Linea Oro Primitivo di Manduria",
+  "tipo": "vino tinto",
+  "origen": "Primitivo di Manduria · Puglia (Italia)",
+  "datos": [
+   "Añada 2021",
+   "Primitivo",
+   "Crianza en barricas, tonneaux y toneles"
+  ],
+  "texto": "Rojo intenso; fruta roja madura, clavo y guinda en licor, con almendra tostada y café. En boca, tanino maduro y aterciopelado.",
+  "maridaje": [
+   "Carnes rojas",
+   "Caza"
+  ],
+  "ficha": "https://varvaglione.com/papale-linea-oro/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/varvaglione-papale-linea-oro-primitivo-di-manduria.jpg",
+  "foto": true,
+  "credito": "Imagen: Varvaglione"
+ },
+ {
+  "id": "santi-nobile-cento-x-cento-appassimento-primitivo",
+  "nombre": "Santi Nobile Cento X Cento Appassimento Primitivo",
+  "tipo": "vino tinto",
+  "origen": "Puglia · Italia",
+  "datos": [
+   "Añada 2025"
+  ],
+  "imagen": "/carta/santi-nobile-cento-x-cento-appassimento-primitivo.svg"
+ },
+ {
+  "id": "castello-finoto-brunello-di-montalcino",
+  "nombre": "Castello Finoto Brunello di Montalcino",
+  "tipo": "vino tinto",
+  "origen": "Montalcino · Toscana (Italia)",
+  "datos": [
+   "Añada 2021",
+   "100% sangiovese"
+  ],
+  "imagen": "/carta/castello-finoto-brunello-di-montalcino.svg"
+ },
+ {
+  "id": "tenuta-ulisse-limited-edition-10-vendemmie-rosso",
+  "nombre": "Tenuta Ulisse Limited Edition 10 Vendemmie Rosso",
+  "tipo": "vino tinto",
+  "origen": "Abruzzo · Italia",
+  "datos": [
+   "Sin añada (N.V.)",
+   "Parte del vino criado 12 meses en barrica de roble francés"
+  ],
+  "texto": "Rojo rubí elegante; ciruelas, mermelada de cereza y tabaco con un toque especiado. Corpulento y suave, de taninos finos, con recuerdos de cacao, café y vainilla.",
+  "maridaje": [
+   "Carnes rojas",
+   "Caza",
+   "Primeros platos contundentes"
+  ],
+  "ficha": "https://www.tenutaulisse.it/vino/10-vendemmie/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/tenuta-ulisse-limited-edition-10-vendemmie-rosso.svg"
+ },
+ {
+  "id": "luigi-bosca-los-nobles-malbec",
+  "nombre": "Luigi Bosca Los Nobles Malbec",
+  "tipo": "vino tinto",
+  "origen": "Luján de Cuyo · Mendoza (Argentina)",
+  "datos": [
+   "Añada 2021",
+   "Malbec con petit verdot (field blend de viñas antiguas)",
+   "Finca Los Nobles, Vistalba"
+  ],
+  "texto": "Rojo violáceo con reflejos rubí; frutilla, cereza y tostados especiados. Profundo, amplio y jugoso, de taninos sedosos y final persistente.",
+  "ficha": "https://luigibosca.com/nuestros-vinos/coleccion-legado/malbec-2/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/luigi-bosca-los-nobles-malbec.jpg",
+  "foto": true,
+  "credito": "Imagen: Luigi Bosca"
+ },
+ {
+  "id": "hudelot-noellat-clos-de-vougeot-grand-cru",
+  "nombre": "Hudelot-Noëllat Clos de Vougeot Grand Cru",
+  "tipo": "vino tinto",
+  "origen": "Clos de Vougeot · Borgoña (Francia)",
+  "datos": [
+   "Añada 2013",
+   "100 % pinot noir",
+   "16 meses en barrica de roble (50 % nueva)"
+  ],
+  "texto": "De viñas de unos 60 años en suelos arcillo-calcáreos; la bodega lo define como un vino de mucha finura y bella estructura.",
+  "ficha": "https://www.domaine-hudelot-noellat.com/#!/vins/clos-de-vougeot",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/hudelot-noellat-clos-de-vougeot-grand-cru.jpg",
+  "foto": true,
+  "credito": "Imagen: Domaine Hudelot-Noëllat"
+ },
+ {
+  "id": "m-chapoutier-ermitage-le-pavillon",
+  "nombre": "M. Chapoutier Ermitage \"Le Pavillon\"",
+  "tipo": "vino tinto",
+  "origen": "Hermitage · Ródano (Francia)",
+  "datos": [
+   "Añada 2021",
+   "100% syrah de viñas de unos 65 años",
+   "18–20 meses en barrica (30% nueva)",
+   "Selección parcelaria de unas 4 ha"
+  ],
+  "texto": "Rojo granate intenso con ribetes violáceos; alquitrán, ahumados, frambuesa, mora, nuez y regaliz. Potente y aterciopelado, con final largo de tabaco y cacao.",
+  "ficha": "https://www.chapoutier.com/media/produit_ft_import/FT_FacSpera_Le_Pavillon.pdf",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/m-chapoutier-ermitage-le-pavillon.svg"
+ },
+ {
+  "id": "catena-zapata-nicolas-catena-zapata",
+  "nombre": "Catena Zapata Nicolás Catena Zapata",
+  "tipo": "vino tinto",
+  "origen": "Mendoza · Argentina",
+  "datos": [
+   "Añada 2020",
+   "54% cabernet sauvignon, 25% cabernet franc y 21% malbec",
+   "18 meses en barrica de roble francés",
+   "13,9% vol."
+  ],
+  "texto": "Púrpura profundo; moras, cerezas y ciruelas negras con vainilla, chocolate negro, aceituna verde y mineralidad. Complejo y concentrado, de taninos firmes y final largo.",
+  "maridaje": [
+   "Chuletón a la parrilla"
+  ],
+  "ficha": "https://catenazapata.com/nicolas-catena-zapata-2020/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/catena-zapata-nicolas-catena-zapata.jpg",
+  "foto": true,
+  "credito": "Imagen: Trialto"
+ },
+ {
+  "id": "gaja-conteisa-langhe",
+  "nombre": "Gaja Conteisa Barolo",
+  "tipo": "vino tinto",
+  "origen": "Barolo · Piamonte (Italia)",
+  "datos": [
+   "Añada 2017",
+   "Nebbiolo",
+   "30 meses en roble"
+  ],
+  "texto": "Nariz expresiva, con un dulzor casi melado y notas frescas de cereza, mora y fruta negra. Pleno y aterciopelado, de taninos dulces y persistentes.",
+  "ficha": "https://wilsondaniels.com/wine/conteisa-barolo-dop/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/gaja-conteisa-langhe.jpg",
+  "foto": true,
+  "credito": "Imagen: Wilson Daniels (importador de Gaja)"
+ },
+ {
+  "id": "klein-constantia-vin-de-constance-natural-sweet",
+  "nombre": "Klein Constantia Vin de Constance (Natural Sweet)",
+  "tipo": "otro",
+  "origen": "Constantia · Sudáfrica",
+  "datos": [
+   "Añada 2016",
+   "Muscat de Frontignan",
+   "Unos tres años de crianza",
+   "14% vol."
+  ],
+  "texto": "Mermelada de naranja amarga, madreselva, frangipani y jengibre; mango seco, vainilla y piel de cítricos. Dulce, con cuerpo y gran acidez; final fresco y largo.",
+  "ficha": "https://www.kleinconstantia.com/product/vin-de-constance-2016/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/klein-constantia-vin-de-constance-natural-sweet.jpg",
+  "foto": true,
+  "credito": "Imagen: Klein Constantia"
+ },
+ {
+  "id": "el-enemigo-gran-enemigo-single-vineyard-chacayes-cabernet-franc",
+  "nombre": "El Enemigo Gran Enemigo Single Vineyard Chacayes Cabernet Franc",
+  "tipo": "vino tinto",
+  "origen": "Los Chacayes · Valle de Uco, Mendoza (Argentina)",
+  "datos": [
+   "Añada 2019",
+   "85% cabernet franc y 15% malbec",
+   "Viñedo a 1.100 m en Los Chacayes, Tunuyán",
+   "Suelo aluvial con caliza"
+  ],
+  "ficha": "https://enemigowines.com/fichas/Tech%20Sheet%20Gran%20Enemigo%20Chacayes%202022.pdf",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/el-enemigo-gran-enemigo-single-vineyard-chacayes-cabernet-franc.svg"
+ },
+ {
+  "id": "tenuta-ulisse-don-antonio",
+  "nombre": "Tenuta Ulisse Don Antonio",
+  "tipo": "vino tinto",
+  "origen": "Abruzzo · Italia",
+  "datos": [
+   "Sin añada (N.V.)",
+   "Montepulciano",
+   "Parte del vino criado en barrica y después en botella"
+  ],
+  "texto": "Rojo intenso, casi impenetrable; mora, ciruela y frambuesa con vainilla, cacao y regaliz. Dinámico y sedoso, de frescura viva y gran persistencia.",
+  "maridaje": [
+   "Carnes blancas y rojas con salsas especiadas",
+   "Quesos curados",
+   "Caza"
+  ],
+  "ficha": "https://www.tenutaulisse.it/vino/don-antonio/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/tenuta-ulisse-don-antonio.svg"
+ },
+ {
+  "id": "waterford-estate-the-jem",
+  "nombre": "Waterford Estate The Jem",
+  "tipo": "vino tinto",
+  "origen": "Stellenbosch · Sudáfrica",
+  "datos": [
+   "Añada 2017",
+   "Cabernet sauvignon (50%), shiraz (23%) y otras seis variedades",
+   "20 meses en roble francés (35% nuevo)",
+   "14,1% vol."
+  ],
+  "texto": "Fruta negra y roja, fynbos, vainilla, violeta y clavo. Equilibrado, de taninos aterciopelados y acidez viva, con final mineral.",
+  "ficha": "https://cdn.prod.website-files.com/673aabee9ababb22e62e1708/6848309fc12cf015f6de8bab_2017_The%20Jem.pdf",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/waterford-estate-the-jem.jpg",
+  "foto": true,
+  "credito": "Imagen: Waterford Estate"
+ },
+ {
+  "id": "e-guigal-cote-rotie-la-landonne",
+  "nombre": "E. Guigal Côte-Rôtie La Landonne",
+  "tipo": "vino tinto",
+  "origen": "Côte-Rôtie · Ródano (Francia)",
+  "datos": [
+   "Añada 2006",
+   "100 % syrah",
+   "40 meses en barrica nueva"
+  ],
+  "texto": "Rojo casi negro; fruta negra pequeña, regaliz, tostados y especias orientales. Ataque potente, gran estructura tánica, rico y concentrado.",
+  "maridaje": [
+   "Faisán",
+   "Perdiz",
+   "Liebre"
+  ],
+  "ficha": "https://www.guigal.com/en/wines/cote-rotie-la-landonne/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/e-guigal-cote-rotie-la-landonne.jpg",
+  "foto": true,
+  "credito": "Imagen: E. Guigal"
+ },
+ {
+  "id": "bruno-paillard-n-p-u-rose-champagne-nec-plus-ultra",
+  "nombre": "Bruno Paillard N.P.U Rosé Champagne (Nec Plus Ultra)",
+  "tipo": "espumoso",
+  "origen": "Champagne · Francia",
+  "datos": [
+   "Añada 2009"
+  ],
+  "imagen": "/carta/bruno-paillard-n-p-u-rose-champagne-nec-plus-ultra.svg"
+ },
+ {
+  "id": "beyerskloof-kriekbult-pinotage",
+  "nombre": "Beyerskloof Kriekbult Pinotage",
+  "tipo": "vino tinto",
+  "origen": "Stellenbosch · Sudáfrica",
+  "datos": [
+   "Añada 2023"
+  ],
+  "imagen": "/carta/beyerskloof-kriekbult-pinotage.svg"
+ },
+ {
+  "id": "keet-first-verse",
+  "nombre": "Keet First Verse",
+  "tipo": "vino tinto",
+  "origen": "Stellenbosch · Sudáfrica",
+  "datos": [
+   "Añada 2021",
+   "Cabernet franc, cabernet sauvignon, merlot, malbec y petit verdot"
+  ],
+  "texto": "Ensamblaje bordelés: especias y tanino fino del cabernet franc, ciruela y frutos rojos del merlot, mora y casis del cabernet sauvignon.",
+  "maridaje": [
+   "Aves",
+   "Carnes rojas",
+   "Atún sellado"
+  ],
+  "ficha": "https://www.keetwines.co.za/wine",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/keet-first-verse.jpg",
+  "foto": true,
+  "credito": "Imagen: Keet Wines"
+ },
+ {
+  "id": "m-chapoutier-ermitage-de-l-oree",
+  "nombre": "M. Chapoutier Ermitage \"De l'Orée\"",
+  "tipo": "vino blanco",
+  "origen": "Hermitage · Ródano (Francia)",
+  "datos": [
+   "Añada 2020",
+   "100 % marsanne",
+   "11 meses sobre lías en fudre, demi-muid y acero",
+   "14% vol."
+  ],
+  "texto": "Amarillo dorado intenso; fruta madura, piel de limón confitada, brioche y praliné. Amplio y fresco, con almendra tostada y final salino.",
+  "maridaje": [
+   "Foie gras",
+   "Bogavante y cangrejo de río",
+   "Aves en salsa"
+  ],
+  "ficha": "https://www.chapoutier.com/en/shop/de-loree/2020/49",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/m-chapoutier-ermitage-de-l-oree.jpg",
+  "foto": true,
+  "credito": "Imagen: M. Chapoutier"
+ },
+ {
+  "id": "yacochuya-2019",
+  "nombre": "Yacochuya 2019",
+  "tipo": "vino tinto",
+  "origen": "Cafayate · Salta (Argentina)",
+  "datos": [
+   "Añada 2019"
+  ],
+  "imagen": "/carta/yacochuya-2019.svg"
+ },
+ {
+  "id": "chateau-martet-reserve-de-famille",
+  "nombre": "Château Martet Réserve de Famille",
+  "tipo": "vino tinto",
+  "origen": "Sainte-Foy Côtes de Bordeaux · Burdeos (Francia)",
+  "datos": [
+   "Añada 2020",
+   "100% merlot",
+   "18 meses en barricas nuevas (tonelería Radoux)"
+  ],
+  "texto": "Merlot de alta gama con la profundidad y la complejidad de los grandes burdeos, criado en barrica nueva.",
+  "ficha": "https://www.chateaumartet.com/pages/nos-vins",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/chateau-martet-reserve-de-famille.jpg",
+  "foto": true,
+  "credito": "Imagen: Château Martet"
+ },
+ {
+  "id": "quinta-de-s-jose-grande-reserva",
+  "nombre": "Quinta de S. José Grande Reserva",
+  "tipo": "vino tinto",
+  "origen": "Douro · Portugal",
+  "datos": [
+   "Añada 2020"
+  ],
+  "imagen": "/carta/quinta-de-s-jose-grande-reserva.svg"
+ },
+ {
+  "id": "zuccardi-finca-piedra-infinita-malbec",
+  "nombre": "Zuccardi Finca Piedra Infinita Malbec",
+  "tipo": "vino tinto",
+  "origen": "Paraje Altamira · Valle de Uco, Mendoza (Argentina)",
+  "datos": [
+   "Añada 2019",
+   "100 % malbec",
+   "Fermentado y criado en depósitos de hormigón",
+   "14% vol."
+  ],
+  "texto": "Malbec de montaña de suelos pedregosos y calcáreos de Paraje Altamira. Añada fresca: buena acidez natural, taninos firmes y fruta precisa, sin sobremadurez.",
+  "ficha": "https://zuccardiwines.com/wp-content/uploads/2024/06/FT-ESP-FINCA-PIEDRA-INFINITA-2019.pdf",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/zuccardi-finca-piedra-infinita-malbec.svg"
+ },
+ {
+  "id": "vina-cobos-bramare-malbec-lujan-de-cuyo",
+  "nombre": "Viña Cobos Bramare Malbec Lujan de Cuyo",
+  "tipo": "vino tinto",
+  "origen": "Luján de Cuyo · Mendoza (Argentina)",
+  "datos": [
+   "Añada 2023",
+   "Malbec",
+   "18 meses en barrica de roble francés (20% nueva)",
+   "Sin clarificar"
+  ],
+  "texto": "Rubí profundo de tonos violáceos; fruta roja, ciruela, grafito y toques florales. Redondo y jugoso, equilibrado, de taninos dulces.",
+  "ficha": "https://vinacobos.com/bramare-lujan-de-cuyo?hsLang=en",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/vina-cobos-bramare-malbec-lujan-de-cuyo.jpg",
+  "foto": true,
+  "credito": "Imagen: Viña Cobos"
+ },
+ {
+  "id": "abeja-heather-hill-cabernet-sauvignon",
+  "nombre": "Abeja Heather Hill Cabernet Sauvignon",
+  "tipo": "vino tinto",
+  "origen": "Washington · EE. UU.",
+  "datos": [
+   "Añada 2022"
+  ],
+  "imagen": "/carta/abeja-heather-hill-cabernet-sauvignon.svg"
+ },
+ {
+  "id": "pulenta-estate-gran-cabernet-franc-xi",
+  "nombre": "Pulenta Estate Gran Cabernet Franc (XI)",
+  "tipo": "vino tinto",
+  "origen": "Mendoza · Argentina",
+  "datos": [
+   "Añada 2021",
+   "100% cabernet franc",
+   "12 meses en barrica de roble francés (60% nueva)",
+   "14% vol."
+  ],
+  "texto": "Rojo rubí profundo; pimiento fresco y asado, eucalipto y pimienta. Entrada amable de taninos maduros y suaves, con volumen elegante y final persistente.",
+  "ficha": "https://pulentaestate.com.ar/wp-content/uploads/2026/04/PULENTA-GRAN-CABERNET-FRANC-2021.pdf",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/pulenta-estate-gran-cabernet-franc-xi.jpg",
+  "foto": true,
+  "credito": "Imagen: Pulenta Estate"
+ },
+ {
+  "id": "muratie-family-reserve-martin-melck-cabernet-sauvignon",
+  "nombre": "Muratie Family Reserve Martin Melck Cabernet Sauvignon",
+  "tipo": "vino tinto",
+  "origen": "Stellenbosch · Sudáfrica",
+  "datos": [
+   "Añada 2022",
+   "100 % cabernet sauvignon",
+   "22 meses en barrica nueva de roble francés",
+   "14,37% vol."
+  ],
+  "texto": "Con cuerpo y opulento; moras, grosellas y ciruelas de concentración casi de crème de cassis, con madera bien integrada y especias exóticas.",
+  "ficha": "https://www.muratie.co.za/wp-content/uploads/2025/11/Martin-Melck-Cabernet-Sauvignon-Family-Reserve-2022.pdf",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/muratie-family-reserve-martin-melck-cabernet-sauvignon.jpg",
+  "foto": true,
+  "credito": "Imagen: Muratie Wine Estate"
+ },
+ {
+  "id": "errazuriz-don-maximiano-founder-s-reserve",
+  "nombre": "Errazuriz Don Maximiano Founder's Reserve",
+  "tipo": "vino tinto",
+  "origen": "Valle del Aconcagua · Chile",
+  "datos": [
+   "Añada 2021",
+   "63% cabernet sauvignon, 22% malbec, 8% carmenere y 7% petit verdot",
+   "22 meses en barrica francesa (70% nueva)",
+   "13,5% vol."
+  ],
+  "texto": "Púrpura intenso de ribete violeta; arándanos, fresa y mora con nuez moscada, caramelo y vainilla. Boca amplia de chocolate amargo, tabaco y regaliz, de taninos pulidos.",
+  "ficha": "https://backoffice.errazuriz.com/wp-content/uploads/2025/03/2021_Errazuriz_Don_Maximiano_Founder_s_Reserve_eng.pdf",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/errazuriz-don-maximiano-founder-s-reserve.svg"
+ },
+ {
+  "id": "pahlmeyer-proprietary-red",
+  "nombre": "Pahlmeyer Proprietary Red",
+  "tipo": "vino tinto",
+  "origen": "Napa Valley · California (EE. UU.)",
+  "datos": [
+   "Añada 2021",
+   "88% cabernet sauvignon, 9% merlot, 1,5% petit verdot y 1,5% malbec",
+   "20 meses en barricas Taransaud casi todas nuevas",
+   "14,9% vol."
+  ],
+  "texto": "Arándano rojo y boysenberry con pimienta verde, cuero y sotobosque. Boca tensa de ciruela, casis y regaliz; taninos pulidos y final de mora y nuez moscada.",
+  "ficha": "https://www.pahlmeyer.com/vintage/2021-pahlmeyer-proprietary-red/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/pahlmeyer-proprietary-red.jpg",
+  "foto": true,
+  "credito": "Imagen: Pahlmeyer"
+ },
+ {
+  "id": "rolland-val-de-flores-single-vineyard-malbec",
+  "nombre": "Rolland Val de Flores Single Vineyard Malbec",
+  "tipo": "vino tinto",
+  "origen": "Valle de Uco · Mendoza (Argentina)",
+  "datos": [
+   "Añada 2021",
+   "100% malbec"
+  ],
+  "texto": "Púrpura con reflejos rubí; cereza y arándano con un toque de pimienta. Taninos densos pero untuosos y sedosos, y final largo que recuerda al pan de jengibre.",
+  "ficha": "https://www.bodegarolland.com/ficha-val-de-flores/",
+  "fichaTexto": "Más información",
+  "imagen": "/carta/rolland-val-de-flores-single-vineyard-malbec.jpg",
+  "foto": true,
+  "credito": "Imagen: Rolland Collection"
+ },
+ {
+  "id": "domaine-comelade-le-barral-rivesaltes-ambre",
+  "nombre": "Domaine Comelade Le Barral Rivesaltes Ambré",
+  "tipo": "otro",
+  "origen": "Rivesaltes · Rosellón (Francia)",
+  "datos": [
+   "Añada 1992"
+  ],
+  "imagen": "/carta/domaine-comelade-le-barral-rivesaltes-ambre.svg"
+ }
 ]
