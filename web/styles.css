@@ -116,6 +116,7 @@ h3{font-size:20px;font-weight:600;margin-bottom:6px}
 .split{display:flex;flex-wrap:wrap;gap:40px 80px}
 .split > :first-child{flex:1 1 320px}
 .split > :last-child{flex:2 1 460px}
+.diario-img{display:block;width:100%;height:auto;margin-top:28px;border-radius:14px}
 
 
 /* steps */
