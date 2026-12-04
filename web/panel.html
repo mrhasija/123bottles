@@ -8,7 +8,7 @@
 <link rel="icon" href="/icono-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/icono-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/styles.css?v=202612041027">
+<link rel="stylesheet" href="/styles.css?v=202612041100">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="/cuenta.js"></script>
 <script src="/panel.js" defer></script>
@@ -51,7 +51,7 @@
   </section>
 
   <section class="card" id="anadir">
-    <h2>Añadir botella</h2>
+    <h2 data-form-titulo>Añadir botella</h2>
     <form id="f-botella" class="grid-form" novalidate>
       <div class="field wide foto-pick">
         <input id="b-foto" type="file" accept="image/*" capture="environment" class="oculto" data-foto-camara>
@@ -89,7 +89,7 @@
         <ul class="etiquetas etiquetados" data-etiquetados aria-label="Socios etiquetados"></ul>
         <label class="check" data-compartir-sitio hidden><input type="checkbox" name="compartir_sitio"> Compartir también el sitio con los socios etiquetados (tu nota y tu comentario no se comparten)</label></div>
       <div class="field"><label for="b-place">Dónde</label><input id="b-place" name="place" maxlength="120" placeholder="Casa, restaurante…"></div>
-      <div class="wide row"><button type="submit" class="pill wax">Guardar en mi diario</button><p class="form-msg" aria-live="polite"></p></div>
+      <div class="wide row"><button type="submit" class="pill wax" data-guardar>Guardar en mi diario</button><button type="button" class="pill outline" data-cancelar-edicion hidden>Cancelar</button><p class="form-msg" aria-live="polite"></p></div>
     </form>
   </section>
 

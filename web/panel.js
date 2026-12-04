@@ -321,6 +321,46 @@
     else if (e.key === 'Escape') cerrarU();
   });
 
+  // ── Editar una botella del diario: se carga en el formulario y al guardar se cambia en vez de añadir otra ──
+  let editando = null;
+  const tituloForm = $('[data-form-titulo]'), botonGuardar = $('[data-guardar]'), botonCancelar = $('[data-cancelar-edicion]');
+  function vaciarFormulario() {
+    fb.reset(); medidorNota.limpiar(); quitarFoto(); $('[data-sabor]').open = false; pintarSabor(); limitarMaridaje();
+    etiquetados.clear(); pintarEtiquetados();
+    delete fb.dataset.ref; delete fb.dataset.invitacion;
+    fb.drunk_on.value = new Date().toISOString().slice(0, 10);
+  }
+  function salirEdicion() {
+    editando = null;
+    tituloForm.textContent = 'Añadir botella'; botonGuardar.textContent = 'Guardar en mi diario'; botonCancelar.hidden = true;
+  }
+  function editar(b) {
+    vaciarFormulario();
+    editando = b;
+    tituloForm.textContent = 'Editar botella'; botonGuardar.textContent = 'Guardar cambios'; botonCancelar.hidden = false;
+    fb.name.value = b.name || '';
+    fb.anada.value = b.anada || '';
+    if (KINDS.includes(b.kind)) fb.kind.value = b.kind;
+    pintarSabor();
+    fb.drunk_on.value = b.drunk_on;
+    medidorNota.poner(Number(b.score));
+    ['cuerpo', 'dulzor', 'acidez'].forEach(c => { const i = b[c] && fb.querySelector('input[name=' + c + '][value="' + b[c] + '"]'); if (i) i.checked = true; });
+    listaAromas(b.aromas).forEach(a => { const i = [...aromasBox.querySelectorAll('input')].find(x => x.value === a); if (i) i.checked = true; });
+    limitarAromas();
+    if (b.cuerpo || b.dulzor || b.acidez || b.aromas) $('[data-sabor]').open = true;
+    listaAromas(b.maridaje).forEach(m => { const i = [...maridajeBox.querySelectorAll('input')].find(x => x.value === m); if (i) i.checked = true; });
+    limitarMaridaje();
+    fb.notes.value = b.notes || '';
+    fb.resena_publica.checked = !!b.resena_publica;
+    fb.with_whom.value = b.with_whom || '';
+    fb.place.value = b.place || '';
+    if (b.ref_id) fb.dataset.ref = b.ref_id;
+    say(fb.querySelector('.form-msg'), 'Cambia lo que quieras de «' + b.name + '» y pulsa «Guardar cambios».' + (b.photo_path ? ' Si no eliges otra foto, se queda la que tenías.' : ''));
+    $('#anadir').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    medidorNota.enfocar();
+  }
+  botonCancelar.addEventListener('click', () => { vaciarFormulario(); salirEdicion(); say(fb.querySelector('.form-msg'), ''); });
+
   fb.addEventListener('submit', async e => {
     e.preventDefault();
     const msg = fb.querySelector('.form-msg');
@@ -355,17 +395,23 @@
     }
     // Si la base de datos todavía no tiene las columnas nuevas, se guarda sin ellas (primero sin la añada, luego sin lo demás).
     const falta = e => e && (e.code === 'PGRST204' || e.code === '42703');
-    const nuevos = { ...(anada ? { anada } : {}), ...(maridaje ? { maridaje } : {}) };
-    let { data: nueva, error } = await sb.from('bottles').insert({ ...fila, ...extra, ...nuevos }).select('id').single();
-    if (falta(error) && nuevos.maridaje) { delete nuevos.maridaje; ({ data: nueva, error } = await sb.from('bottles').insert({ ...fila, ...extra, ...nuevos }).select('id').single()); }
-    if (falta(error) && nuevos.anada) ({ data: nueva, error } = await sb.from('bottles').insert({ ...fila, ...extra }).select('id').single());
-    if (falta(error)) ({ data: nueva, error } = await sb.from('bottles').insert(fila).select('id').single());
+    const edit = editando;
+    // Al editar se guardan también los vacíos (para poder borrar la añada o el maridaje).
+    const nuevos = edit ? { anada: anada || null, maridaje: maridaje || null } : { ...(anada ? { anada } : {}), ...(maridaje ? { maridaje } : {}) };
+    const guardar = datos => edit
+      ? sb.from('bottles').update(datos).eq('id', edit.id).select('id').single()
+      : sb.from('bottles').insert(datos).select('id').single();
+    let { data: nueva, error } = await guardar({ ...fila, ...extra, ...nuevos });
+    if (falta(error) && 'maridaje' in nuevos) { delete nuevos.maridaje; ({ data: nueva, error } = await guardar({ ...fila, ...extra, ...nuevos })); }
+    if (falta(error) && 'anada' in nuevos) ({ data: nueva, error } = await guardar({ ...fila, ...extra }));
+    if (falta(error)) ({ data: nueva, error } = await guardar(fila));
     if (error) {
       if (fila.photo_path) await sb.storage.from('fotos').remove([fila.photo_path]);
       // La base de datos aún no acepta medios puntos (falta pegar el SQL nuevo en Supabase).
       if (error.code === '22P02' && !Number.isInteger(fila.score)) return say(msg, 'Los medios puntos aún no están activados. De momento pon una nota entera.', 'err');
       return say(msg, 'No se ha podido guardar: ' + error.message, 'err');
     }
+    if (edit && fila.photo_path && edit.photo_path) await sb.storage.from('fotos').remove([edit.photo_path]);
     // Avisar a los socios etiquetados en «Con quién»
     let avisados = [];
     if (etiquetados.size && nueva) {
@@ -376,15 +422,13 @@
       if (ei && sitio && (ei.code === 'PGRST204' || ei.code === '42703')) ({ error: ei } = await sb.from('invitaciones').insert(filas.map(({ place, ...f }) => f)));
       if (!ei) avisados = [...etiquetados.values()];
     }
-    etiquetados.clear(); pintarEtiquetados();
     // Si venía de una invitación, ya está respondida
     if (fb.dataset.invitacion) { await sb.from('invitaciones').delete().eq('id', fb.dataset.invitacion); delete fb.dataset.invitacion; cargarInvitaciones(); }
     // Si venía de «Mi bar», ya la ha abierto: sale del bar.
-    const deLista = fb.dataset.ref;
-    if (deLista) { await sb.from('por_descorchar').delete().eq('ref_id', deLista).eq('user_id', uid); delete fb.dataset.ref; }
-    fb.reset(); medidorNota.limpiar(); quitarFoto(); $('[data-sabor]').open = false; pintarSabor(); limitarMaridaje();
-    fb.drunk_on.value = new Date().toISOString().slice(0, 10);
-    say(msg, (deLista ? 'Probada y guardada en tu diario.' : 'Guardada en tu diario.') +
+    const deLista = !edit && fb.dataset.ref;
+    if (deLista) await sb.from('por_descorchar').delete().eq('ref_id', deLista).eq('user_id', uid);
+    vaciarFormulario(); salirEdicion();
+    say(msg, (edit ? 'Cambios guardados.' : deLista ? 'Probada y guardada en tu diario.' : 'Guardada en tu diario.') +
       (avisados.length ? ' Hemos avisado a ' + avisados.map(u => '@' + u).join(', ') + ' para que la puntúe.' : ''), 'ok');
     await Promise.all([cargarDiario(), cargarStats(), deLista && cargarLista()]);
   });
@@ -447,7 +491,9 @@
         b.notes && el('p', { class: 'nt' }, b.notes, b.resena_publica ? el('small', { class: 'pub' }, ' · reseña pública') : null),
         listaAromas(b.aromas).length ? el('ul', { class: 'etiquetas mini' }, listaAromas(b.aromas).map(a => el('li', {}, a))) : null,
         b.maridaje && el('p', { class: 'maridado' }, '🍽 Con ' + listaAromas(b.maridaje).join(', ')),
-        el('button', { type: 'button', class: 'del', 'aria-label': 'Borrar ' + b.name, onclick: () => borrar(b) }, 'Borrar')
+        el('p', { class: 'acc-fila' },
+          el('button', { type: 'button', class: 'del editar', 'aria-label': 'Editar ' + b.name, onclick: () => editar(b) }, 'Editar'),
+          el('button', { type: 'button', class: 'del', 'aria-label': 'Borrar ' + b.name, onclick: () => borrar(b) }, 'Borrar'))
       ),
       el('div', { class: 'col-nota' }, fotoBotella(b, fotos.get(b.photo_path), refDeBotella(b, carta)), notaSocio(b.score, 'Tu nota'), el('span', { class: 'palabra-nota' }, palabraNota(b.score)))
     )));
@@ -558,6 +604,7 @@
     const { error } = await sb.from('bottles').delete().eq('id', b.id);
     if (error) return alert('No se ha podido borrar: ' + error.message);
     if (b.photo_path) await sb.storage.from('fotos').remove([b.photo_path]);
+    if (editando && editando.id === b.id) { vaciarFormulario(); salirEdicion(); say(fb.querySelector('.form-msg'), ''); }
     await Promise.all([cargarDiario(), cargarStats()]);
   }
 
