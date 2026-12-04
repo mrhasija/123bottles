@@ -388,6 +388,9 @@ fieldset.field legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0
 .aromas-pick legend{font-size:15px;font-weight:500;padding:0}
 .aromas-pick legend small{color:var(--muted);font-weight:400}
 .etiquetas.elegir label{cursor:pointer}
+.maridaje-pick{border:0;padding:0;margin:0}
+.maridaje-pick legend{font-size:15px;font-weight:500;margin-bottom:8px}
+.maridado{margin-top:8px;font-size:14px;color:var(--ink-2)}
 .etiquetas.elegir input{position:absolute;opacity:0;width:1px;height:1px}
 .etiquetas.elegir span{display:block;background:var(--paper);border:1.5px solid var(--line-2);border-radius:999px;padding:6px 14px;font-size:14px}
 .etiquetas.elegir input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--water)}

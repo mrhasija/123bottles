@@ -15,12 +15,14 @@
   document.title = ref.nombre + ' — 123bottles';
 
   const vacio = { data: [] };
-  const [notas, aromasR, resenasR, bar] = await Promise.all([
+  const [notas, aromasR, resenasR, bar, maridR] = await Promise.all([
     cargarNotas(),
     sb ? sb.from('aromas_comunidad').select('aroma,veces').eq('ref_id', id).order('veces', { ascending: false }).limit(8) : vacio,
     sb ? sb.from('resenas').select('*').eq('ref_id', id).order('created_at', { ascending: false }).limit(30) : vacio,
-    estadoBar()
+    estadoBar(),
+    sb ? sb.from('maridajes_comunidad').select('plato,veces').eq('ref_id', id).order('veces', { ascending: false }).limit(8) : vacio
   ]);
+  const maridados = !maridR || maridR.error ? [] : maridR.data || [];
   const nota = notas.get(id) || null;
   const aromas = aromasR.error ? [] : aromasR.data || [];
   const resenas = resenasR.error ? [] : resenasR.data || [];
@@ -75,9 +77,12 @@
           el('h3', {}, 'Aromas que más se citan'),
           el('ul', { class: 'etiquetas' }, aromas.map(a => el('li', {}, a.aroma, el('small', {}, ' ×' + a.veces))))) : null
       ),
-      ref.maridaje && ref.maridaje.length ? el('div', { class: 'card bloque' },
+      (ref.maridaje && ref.maridaje.length) || maridados.length ? el('div', { class: 'card bloque' },
         el('h2', {}, 'Va bien con'),
-        el('ul', { class: 'maridaje' }, ref.maridaje.map(m => el('li', {}, m)))) : null
+        ref.maridaje && ref.maridaje.length ? el('ul', { class: 'maridaje' }, ref.maridaje.map(m => el('li', {}, m))) : null,
+        maridados.length ? el('div', {},
+          el('h3', {}, 'Los socios la han maridado con'),
+          el('ul', { class: 'etiquetas' }, maridados.map(m => el('li', {}, m.plato, el('small', {}, ' ×' + m.veces))))) : null) : null
     ),
     el('section', {},
       el('h2', {}, 'Reseñas de los socios'),

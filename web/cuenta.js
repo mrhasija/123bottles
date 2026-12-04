@@ -165,6 +165,11 @@ function columnaExpertos(ref) {
     el('span', { class: 'et' }, 'Expertos'),
     xs.length ? xs.map(chipExperto) : el('span', { class: 'sin', title: 'Sin puntuaciones de expertos para esta botella' }, '—'));
 }
+// Con qué se puede maridar un vino (se guardan como texto separado por comas, igual que los aromas).
+const MARIDAJES = ['sin comida', 'aperitivo', 'jamón y embutidos', 'quesos frescos', 'quesos curados', 'marisco', 'pescado blanco',
+  'pescado azul', 'sushi', 'arroces', 'pasta', 'pizza', 'verduras', 'setas', 'aves', 'cerdo', 'ternera', 'cordero', 'caza',
+  'barbacoa', 'guisos', 'comida picante', 'comida asiática', 'postres', 'chocolate'];
+
 // Lo que significa cada nota (igual que el medidor de la portada).
 const PALABRA_NOTA = ['', 'Ni regalada', 'Mala', 'Floja', 'Regular', 'Aprobada', 'Correcta', 'Buena', 'Muy buena', 'Excelente', 'Inolvidable'];
 // Esquina derecha: la nota del socio.

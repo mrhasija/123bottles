@@ -173,6 +173,7 @@ alter table public.bottles add column if not exists cuerpo smallint check (cuerp
 alter table public.bottles add column if not exists dulzor smallint check (dulzor between 1 and 5);
 alter table public.bottles add column if not exists acidez smallint check (acidez between 1 and 5);
 alter table public.bottles add column if not exists anada smallint check (anada between 1900 and 2100);
+alter table public.bottles add column if not exists maridaje text check (char_length(maridaje) <= 200 and maridaje ~ '^[a-záéíóúñ ]+(,[a-záéíóúñ ]+){0,5}$');
 alter table public.bottles add column if not exists aromas text check (char_length(aromas) <= 200 and aromas ~ '^[a-záéíóúñ ]+(,[a-záéíóúñ ]+){0,7}$');
 create index if not exists bottles_ref_idx on public.bottles (ref_id);
 
@@ -205,7 +206,7 @@ create or replace view public.aromas_comunidad as
 -- Reseñas: solo los comentarios que el socio ha marcado como públicos.
 create or replace view public.resenas as
   select b.id, p.username, nullif(p.display_name, '') as display_name, b.ref_id, b.name, b.kind,
-         b.score, b.notes, b.drunk_on, b.aromas, b.created_at, b.anada
+         b.score, b.notes, b.drunk_on, b.aromas, b.created_at, b.anada, b.maridaje
   from public.bottles b join public.profiles p on p.id = b.user_id
   where p.is_public and b.resena_publica and b.notes is not null;
 
@@ -260,7 +261,7 @@ create or replace view public.muro as
          case when b.resena_publica then b.notes end as resena,
          (select count(*) from public.brindis x where x.bottle_id = b.id)::int as salud,
          exists (select 1 from public.brindis x where x.bottle_id = b.id and x.user_id = auth.uid()) as mio,
-         b.anada
+         b.anada, b.maridaje
   from public.bottles b join public.profiles p on p.id = b.user_id
   where p.is_public
     and b.user_id in (select s.seguido from public.seguimientos s where s.seguidor = auth.uid());
@@ -302,3 +303,13 @@ create or replace view public.invitaciones_mias as
   where i.para = auth.uid();
 revoke all on public.invitaciones_mias from anon, authenticated;
 grant select on public.invitaciones_mias to authenticated;
+
+-- Con qué maridan los socios cada botella de La Biblioteca (solo perfiles públicos).
+create or replace view public.maridajes_comunidad as
+  select t.ref_id, t.plato, count(*)::int as veces
+  from (select b.ref_id, regexp_split_to_table(b.maridaje, ',') as plato
+        from public.bottles b join public.profiles p on p.id = b.user_id
+        where p.is_public and b.ref_id is not null and b.maridaje is not null) t
+  group by t.ref_id, t.plato;
+revoke all on public.maridajes_comunidad from anon, authenticated;
+grant select on public.maridajes_comunidad to anon, authenticated;
